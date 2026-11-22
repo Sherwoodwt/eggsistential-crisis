@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xr2nbehopw4o"]
 
 [ext_resource type="Script" uid="uid://cvqjyatcgtn5u" path="res://scripts/main_area.gd" id="1_ws57a"]
+[ext_resource type="AudioStream" uid="uid://ppx5818sx6xn" path="res://sounds/lose_game.wav" id="2_m2k7s"]
 [ext_resource type="Texture2D" uid="uid://f0vt5fuf4be4" path="res://sprites/empty_rating.png" id="2_rfkww"]
 [ext_resource type="AudioStream" uid="uid://clf07a7mlb2dr" path="res://sounds/fail.wav" id="2_w1l53"]
 [ext_resource type="Texture2D" uid="uid://eqex7qjox75q" path="res://sprites/full_rating.png" id="3_w1l53"]
@@ -44,11 +45,15 @@
 [ext_resource type="Texture2D" uid="uid://dknpbbcbyom35" path="res://sprites/ugly_duckling.png" id="40_n343i"]
 [ext_resource type="Texture2D" uid="uid://dbhh8udxn7t5x" path="res://sprites/toothfairy.png" id="41_qp8qj"]
 [ext_resource type="PackedScene" uid="uid://ci0um4xxfcfj5" path="res://scenes/cashier.tscn" id="42_4khfn"]
+[ext_resource type="Texture2D" uid="uid://bhjtyyoxj4ord" path="res://sprites/muffin_man.png" id="44_j5kjo"]
+[ext_resource type="Texture2D" uid="uid://b4r70p1raoy1q" path="res://sprites/easter_bunny.png" id="45_lcc8y"]
+[ext_resource type="Texture2D" uid="uid://fxuo8mlqbq74" path="res://sprites/saint_patrick.png" id="46_ggshf"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_5yv1l"]
 
 [node name="MainArea" type="Node2D" unique_id=1126588430]
 script = ExtResource("1_ws57a")
+game_lost_sound = ExtResource("2_m2k7s")
 metadata/_edit_horizontal_guides_ = [-36.0]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1309884900]
@@ -82,7 +87,7 @@ text = "SCORE: 0123
 "
 horizontal_alignment = 2
 
-[node name="Health" type="TextureProgressBar" parent="CanvasLayer" unique_id=484231487]
+[node name="Reputation" type="TextureProgressBar" parent="CanvasLayer" unique_id=484231487]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -92,8 +97,8 @@ offset_right = 91.0
 offset_bottom = 136.0
 grow_vertical = 0
 scale = Vector2(0.5, 0.5)
-max_value = 5.0
-value = 5.0
+max_value = 10.0
+value = 10.0
 fill_mode = 3
 texture_under = ExtResource("2_rfkww")
 texture_progress = ExtResource("3_w1l53")
@@ -123,7 +128,6 @@ scale = Vector2(0.655, 0.655)
 position = Vector2(-0.9999695, 88)
 scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("8_ppkft")
-debug_mode = true
 ticket_prefab = ExtResource("9_gsl5m")
 breads = Array[PackedScene]([ExtResource("10_6etr0"), ExtResource("11_f56yk")])
 sauces = Array[PackedScene]([ExtResource("12_msh6b"), ExtResource("13_y8gw5")])
@@ -207,7 +211,7 @@ script = ExtResource("33_1lii2")
 min_time = 10.0
 max_time = 20.0
 customer_scene = ExtResource("34_dd4ty")
-customer_sprites = Array[Texture2D]([ExtResource("35_phwb7"), ExtResource("36_imbu8"), ExtResource("37_6mohm"), ExtResource("38_n5f0a"), ExtResource("39_w02cq"), ExtResource("40_n343i"), ExtResource("41_qp8qj")])
+customer_sprites = Array[Texture2D]([ExtResource("35_phwb7"), ExtResource("36_imbu8"), ExtResource("37_6mohm"), ExtResource("38_n5f0a"), ExtResource("39_w02cq"), ExtResource("40_n343i"), ExtResource("41_qp8qj"), ExtResource("44_j5kjo"), ExtResource("45_lcc8y"), ExtResource("46_ggshf")])
 
 [node name="Timer" type="Timer" parent="CustomerGenerator" unique_id=290292201]
 autostart = true

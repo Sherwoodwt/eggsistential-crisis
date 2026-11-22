@@ -8,6 +8,7 @@ extends Node2D
 @onready var fail_screen_button: Button = $CanvasLayer/FailScreen/VBoxContainer/Button
 @onready var fail_screen: Control = $CanvasLayer/FailScreen
 
+
 var game: Node
 
 func _ready():

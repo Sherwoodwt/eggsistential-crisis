@@ -65,4 +65,3 @@ func remove_ticket(ticket: Ticket):
 	var i = tickets.find(ticket)
 	tickets[i].queue_free()
 	tickets.remove_at(i)
-	print("deleting ticket")

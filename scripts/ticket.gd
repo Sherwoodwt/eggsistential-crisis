@@ -89,13 +89,15 @@ func clear_sandwich():
 	for item in items.get_children():
 		item.queue_free()
 
+# checks and sets match score
+# score == 2 - difference_count
 func check_ready(sandwiches: Array[Bread]):
 	if !for_order or sent: return
-	var best_score: int = -1
+	var best_score := -50
 	var best_sandwich: Bread = null
 	for sand in sandwiches:
-		var score := sandwich.compare_differences(sand)
-		if best_sandwich == null or score < best_score:
+		var score := 2 - sandwich.compare_differences(sand)
+		if best_sandwich == null or score > best_score:
 			best_score = score
 			best_sandwich = sand
 	if best_sandwich:
@@ -104,7 +106,7 @@ func check_ready(sandwiches: Array[Bread]):
 		material = highlight
 	else:
 		sandwich_match = null
-		sandwich_match_score = -1
+		sandwich_match_score = -50
 		material = null
 
 # TODO: Calculate based on ingredient cost

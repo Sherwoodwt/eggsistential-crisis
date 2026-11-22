@@ -26,33 +26,36 @@ func do_action():
 		var price := ticket.get_price()
 		Globals.money += price
 		var text := ""
-		var score := 2 - ticket.sandwich_match_score # TODO: What to do about this
+		var score := ticket.sandwich_match_score
 		var color := Color.GREEN
 		var sound: AudioStream = null
 		if score == 2:
 			text = "Perfect!"
 			sound = yay_sound
 		elif score == 1:
-			text = "Good"
+			text = "Thanks"
 			color = Color.YELLOW
 			sound = boo_sound
 		elif score == 0:
-			text = "Okay"
-			color = Color.ORANGE
+			text = "???"
+			color = Color.YELLOW
 			sound = boo_sound
 		elif score < 0 and score > -5:
-			text = "Wrong!"
+			text = "This is all wrong!"
 			color = Color.RED
 			sound = fail_sound
 		elif score <= -5:
-			text = "Inedible!"
+			text = "Unbelievable!"
 			color = Color.DARK_RED
 			sound = fail_sound
-		var log = "%s %s%d" % [text, "+" if score >= 0 else "", score]
-		audio.stream = cash_sound
-		audio.play()
-		add_child(GuiLogger.print("$%.2f" % price))
-		await get_tree().create_timer(2).timeout
+			price = 0 # override price to 0
+		
+		var log = "%s" % [text, "+" if score >= 0 else "", score]
+		if score > -5:
+			add_child(GuiLogger.print("$%.2f" % price))
+			audio.stream = cash_sound
+			audio.play()
+			await get_tree().create_timer(2).timeout
 		audio.stream = sound
 		audio.play()
 		add_child(GuiLogger.print(log, color))
