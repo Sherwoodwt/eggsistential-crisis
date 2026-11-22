@@ -22,6 +22,7 @@ cook_methods = Array[ExtResource("2_5q6io")]([SubResource("Resource_nepv3")])
 id = "cheese"
 label = "Cheese"
 is_edible = true
+likelihood = 3
 hover_sprite = ExtResource("2_rhrb3")
 placed_sprite = ExtResource("2_rhrb3")
 icon_sprite = ExtResource("2_rhrb3")

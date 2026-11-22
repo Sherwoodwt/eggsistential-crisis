@@ -12,6 +12,7 @@ signal done_cookin(ingredient: Ingredient)
 @export var label: String
 @export var is_edible: bool
 @export var is_sauce: bool
+@export var likelihood: int
 
 @export var hover_sprite: Texture2D
 @export var placed_sprite: Texture2D

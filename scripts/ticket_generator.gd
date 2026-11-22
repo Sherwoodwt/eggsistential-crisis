@@ -11,11 +11,23 @@ const MAX_TOPPINGS := 6
 @export var breads: Array[PackedScene]
 @export var sauces: Array[PackedScene]
 @export var eggs: Array[PackedScene]
-@export var toppings: Array[PackedScene]
+@export var topping_scenes: Array[PackedScene]
 
+# instances of ingredients
+# id: PackedScene
+var toppings: Dictionary
+# ids of toppings, weighted
+var topping_raffle: Array[String]
 var tickets: Array[Ticket]
 
 func _ready():
+	toppings = {}
+	for scene in topping_scenes:
+		var inst := scene.instantiate() as Ingredient
+		toppings[inst.id] = scene # add packed scene
+		for i in range(inst.likelihood):
+			topping_raffle.append(inst.id)
+		inst.queue_free()
 	SignalBus.sale_made.connect(_handle_sale)
 	SignalBus.ticket_expired.connect(remove_ticket)
 
@@ -45,9 +57,10 @@ func random_sandwich() -> Bread:
 		return bread
 	###
 	var topping_count = randi_range(0, MAX_TOPPINGS)
-	var topping_copy = toppings.duplicate(true)
+	var topping_copy: Array[String] = topping_raffle.duplicate()
 	for i in range(topping_count):
-		var topping = topping_copy.pop_at(randi_range(0, topping_copy.size()-1)).instantiate()
+		var raffle: String = topping_copy.pop_at(randi_range(0, topping_copy.size()-1))
+		var topping = toppings[raffle].instantiate()
 		for ing in bread.ingredients:
 			if ing.similar_ingredients.any(func(sim): return sim == topping.id):
 				topping = ing.duplicate()

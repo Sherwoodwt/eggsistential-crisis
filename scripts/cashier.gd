@@ -50,7 +50,7 @@ func do_action():
 			sound = fail_sound
 			price = 0 # override price to 0
 		
-		var log = "%s" % [text, "+" if score >= 0 else "", score]
+		var log = "%s" % text
 		if score > -5:
 			add_child(GuiLogger.print("$%.2f" % price))
 			audio.stream = cash_sound

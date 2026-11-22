@@ -25,6 +25,7 @@ cook_methods = Array[ExtResource("2_ip4ux")]([SubResource("Resource_e4sdr")])
 id = "tomato"
 label = "Tomato"
 is_edible = true
+likelihood = 2
 hover_sprite = ExtResource("4_1bi57")
 placed_sprite = ExtResource("4_1bi57")
 icon_sprite = ExtResource("4_1bi57")

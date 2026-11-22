@@ -132,7 +132,7 @@ ticket_prefab = ExtResource("9_gsl5m")
 breads = Array[PackedScene]([ExtResource("10_6etr0"), ExtResource("11_f56yk")])
 sauces = Array[PackedScene]([ExtResource("12_msh6b"), ExtResource("13_y8gw5")])
 eggs = Array[PackedScene]([ExtResource("14_16ywg"), ExtResource("15_jfjvf"), ExtResource("16_wpbe2")])
-toppings = Array[PackedScene]([ExtResource("17_iw6wy"), ExtResource("18_c8lg5"), ExtResource("19_hn3sa"), ExtResource("20_lhjoq"), ExtResource("21_dtwf3"), ExtResource("22_t2cd6"), ExtResource("23_snjlb"), ExtResource("24_6ba64"), ExtResource("25_2s0o4"), ExtResource("26_ntb3m")])
+topping_scenes = Array[PackedScene]([ExtResource("19_hn3sa"), ExtResource("20_lhjoq"), ExtResource("21_dtwf3"), ExtResource("22_t2cd6"), ExtResource("23_snjlb"), ExtResource("24_6ba64"), ExtResource("25_2s0o4"), ExtResource("26_ntb3m"), ExtResource("17_iw6wy"), ExtResource("18_c8lg5")])
 
 [node name="Tickets" type="Control" parent="TicketGenerator" unique_id=511661331]
 layout_mode = 3
@@ -202,8 +202,8 @@ position = Vector2(-27, 273)
 
 [node name="CustomerWindow" parent="." unique_id=759986310 node_paths=PackedStringArray("ticket_generator") instance=ExtResource("32_mx7y2")]
 position = Vector2(-437, -210)
-ticket_generator = NodePath("../TicketGenerator")
 wait_time = 30.0
+ticket_generator = NodePath("../TicketGenerator")
 
 [node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632]
 position = Vector2(0, 88)

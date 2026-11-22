@@ -19,6 +19,7 @@ cook_methods = Array[ExtResource("2_ex6ol")]([SubResource("Resource_7m18n")])
 id = "crispy_onion"
 label = "On Crsp"
 is_edible = true
+likelihood = 1
 hover_sprite = ExtResource("2_7hn2d")
 placed_sprite = ExtResource("2_7hn2d")
 icon_sprite = ExtResource("2_7hn2d")

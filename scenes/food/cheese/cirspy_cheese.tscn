@@ -19,6 +19,7 @@ cook_methods = Array[ExtResource("2_8240h")]([SubResource("Resource_1hadq")])
 id = "crispy_cheese"
 label = "Chs Crsp"
 is_edible = true
+likelihood = 1
 hover_sprite = ExtResource("2_hwgep")
 placed_sprite = ExtResource("2_hwgep")
 icon_sprite = ExtResource("2_hwgep")

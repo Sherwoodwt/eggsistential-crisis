@@ -19,6 +19,7 @@ cook_methods = Array[ExtResource("2_xyt1r")]([SubResource("Resource_movi1")])
 id = "bacon"
 label = "Bacon"
 is_edible = true
+likelihood = 3
 hover_sprite = ExtResource("2_syvfo")
 placed_sprite = ExtResource("2_syvfo")
 icon_sprite = ExtResource("2_syvfo")
