@@ -12,6 +12,7 @@ const LINE_MOVED_AMOUNT := 10.0
 
 @export var ticket_generator: TicketGenerator
 @export var wait_time: float
+@export var phrases: Array[String]
 
 var line: Array[Customer]
 
@@ -25,7 +26,7 @@ func _ready():
 func do_action():
 	if line.size() and ticket_generator.has_room() and not timer.paused:
 		timer.paused = true
-		add_child(GuiLogger.print("Gimme a sandwich"))
+		add_child(GuiLogger.print(phrases.pick_random()))
 		highlight.hide()
 		ticket_generator.take_order(line[0])
 		line.remove_at(0)

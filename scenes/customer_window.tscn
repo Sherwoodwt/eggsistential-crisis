@@ -13,6 +13,7 @@ size = Vector2(120, 120)
 visible = true
 script = ExtResource("2_3tb6q")
 wait_time = 0.0
+phrases = Array[String](["One sandwich please", "You know my pick", "I've been wanting to try this place", "Thank you!", "At least I didn't have to wait too long", "One please", "I'll have a... uh....", "Gimme my usual", "Let's see...", "I'll try something new today", "Make it quick!", "I'm in a bit of a hurry", "Hey, nice setup you got here", "Egg sandwich please", "Hey", "Hello", "Just egg sandwiches, huh?", "Thanks", "They all look so good", "Good day egg monger!", "I hope it's worth the wait", "This one looks good"])
 
 [node name="Timer" type="Timer" parent="." index="0" unique_id=2039726343]
 
