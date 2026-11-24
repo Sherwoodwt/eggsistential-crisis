@@ -78,7 +78,7 @@ func _input(event: InputEvent) -> void:
 		if progress.value == progress.max_value:
 			audio.stream = done_sound
 			audio.play()
-			ingredient.cook(self)
+			ingredient.cook(self.id)
 			ingredient.done_cookin.connect(func(i): i.visible = false)
 			sprite.texture = full_bowl_sprite
 			progress.hide()

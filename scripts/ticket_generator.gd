@@ -19,6 +19,8 @@ var toppings: Dictionary
 # ids of toppings, weighted
 var topping_raffle: Array[String]
 var tickets: Array[Ticket]
+# temporary max which increases to actual MAX_TOPPINGS
+var topping_cap: int = 2
 
 func _ready():
 	toppings = {}
@@ -56,7 +58,7 @@ func random_sandwich() -> Bread:
 	if debug_mode:
 		return bread
 	###
-	var topping_count = randi_range(0, MAX_TOPPINGS)
+	var topping_count = randi_range(0, topping_cap)
 	var topping_copy: Array[String] = topping_raffle.duplicate()
 	for i in range(topping_count):
 		var raffle: String = topping_copy.pop_at(randi_range(0, topping_copy.size()-1))
@@ -70,6 +72,8 @@ func random_sandwich() -> Bread:
 func _handle_sale(ticket: Ticket):
 	if ticket in tickets:
 		remove_ticket(ticket)
+	if Globals.served_count > 2 * topping_cap:
+		topping_cap = min(topping_cap + 1, MAX_TOPPINGS)
 
 func has_room() -> bool:
 	return tickets.size() < MAX_TICKETS

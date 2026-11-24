@@ -30,8 +30,8 @@ func _ready():
 	timer.timeout.connect(finish_cookin)
 	sprite.texture = placed_sprite
 
-func cook(cooker: Dropzone):
-	var i = cook_methods.find_custom(func(c): return c.cooker == cooker.id)
+func cook(cook_method: String):
+	var i = cook_methods.find_custom(func(c): return c.cooker == cook_method)
 	if i < 0:
 		return
 	method = cook_methods[i]

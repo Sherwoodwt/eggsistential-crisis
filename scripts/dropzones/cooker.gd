@@ -22,7 +22,7 @@ func _ready():
 func _on_dropped():
 	smoke.emitting = true
 	progress.visible = true
-	ingredient.cook(self)
+	ingredient.cook(self.id)
 
 func _on_grabbed():
 	ingredient.stop_cookin()
@@ -56,6 +56,6 @@ func set_ingredient(ing: Ingredient):
 		for connection in ingredient.done_cookin.get_connections():
 			ing.done_cookin.disconnect(connection["callable"])
 		ing.done_cookin.connect(done_cookin)
-		ing.cook(self)
+		ing.cook(self.id)
 		progress.max_value = ing.timer.wait_time
 		smoke.emitting = true

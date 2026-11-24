@@ -9,6 +9,7 @@ extends Node
 @export var customer_sprites: Array[Texture2D]
 
 func _ready():
+	SignalBus.sale_made.connect(func(t): _adjust_times())
 	timer.timeout.connect(make_customer)
 	make_customer() # first one
 	_random_timer()
@@ -21,3 +22,8 @@ func make_customer():
 func _random_timer():
 	timer.wait_time = randf_range(min_time, max_time)
 	timer.start()
+
+func _adjust_times():
+	if Globals.served_count == 5: # level up one time
+		min_time = 8.0
+		max_time = 14.0

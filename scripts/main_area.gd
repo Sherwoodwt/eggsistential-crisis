@@ -8,8 +8,6 @@ extends Node
 
 @export var game_lost_sound: AudioStream
 
-var sale_count := 0
-
 func _ready():
 	Globals.reputation = ui_reputation.max_value
 	SignalBus.sale_made.connect(_refresh)
@@ -17,8 +15,8 @@ func _ready():
 	SignalBus.ticket_expired.connect(func(t): _handle_expire())
 
 func _refresh(ticket: Ticket):
-	sale_count += 1
-	ui_served.text = "SERVED: %d" % sale_count
+	Globals.served_count += 1
+	ui_served.text = "SERVED: %d" % Globals.served_count
 	ui_money.text = "$%.2f" % Globals.money
 	var score := ticket.sandwich_match_score
 	_change_reputation(score - 1)

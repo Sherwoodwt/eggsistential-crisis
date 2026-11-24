@@ -20,15 +20,11 @@
 [ext_resource type="PackedScene" uid="uid://bjfknp1grsf2x" path="res://scenes/food/egg/scrambled_egg.tscn" id="15_jfjvf"]
 [ext_resource type="PackedScene" uid="uid://cx2m1kqi3phcx" path="res://scenes/food/egg/cirspy_scrambled_egg.tscn" id="16_wpbe2"]
 [ext_resource type="PackedScene" uid="uid://2i3rfon2nkok" path="res://scenes/food/tomato/tomato.tscn" id="17_iw6wy"]
-[ext_resource type="PackedScene" uid="uid://dwu1cipul15o7" path="res://scenes/food/tomato/cooked_tomato.tscn" id="18_c8lg5"]
 [ext_resource type="PackedScene" uid="uid://c531njn0bcka7" path="res://scenes/food/bacon/bacon.tscn" id="19_hn3sa"]
 [ext_resource type="PackedScene" uid="uid://ocga3p5fnsqb" path="res://scenes/food/bacon/crispy_bacon.tscn" id="20_lhjoq"]
 [ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/food/cheese/cheese.tscn" id="21_dtwf3"]
 [ext_resource type="PackedScene" uid="uid://ccoulh85pmhfp" path="res://scenes/food/cheese/melted_cheese.tscn" id="22_t2cd6"]
-[ext_resource type="PackedScene" uid="uid://c05bnk2quv4fo" path="res://scenes/food/cheese/cirspy_cheese.tscn" id="23_snjlb"]
 [ext_resource type="PackedScene" uid="uid://bxcmhejtvf7vx" path="res://scenes/food/onion/onion.tscn" id="24_6ba64"]
-[ext_resource type="PackedScene" uid="uid://ciixqctc18p0k" path="res://scenes/food/onion/cooked_onion.tscn" id="25_2s0o4"]
-[ext_resource type="PackedScene" uid="uid://1sysgxxq2va8" path="res://scenes/food/onion/crispy_onion.tscn" id="26_ntb3m"]
 [ext_resource type="PackedScene" uid="uid://bhuknbsq0bggq" path="res://scenes/dropzones/ingredient_container.tscn" id="27_3d88f"]
 [ext_resource type="PackedScene" uid="uid://ddsnxiwns2guq" path="res://scenes/food/bacon/raw_bacon.tscn" id="28_5y2qq"]
 [ext_resource type="PackedScene" uid="uid://iol6wwxsgbtg" path="res://scenes/food/egg/egg.tscn" id="29_ffiuj"]
@@ -132,7 +128,7 @@ ticket_prefab = ExtResource("9_gsl5m")
 breads = Array[PackedScene]([ExtResource("10_6etr0"), ExtResource("11_f56yk")])
 sauces = Array[PackedScene]([ExtResource("12_msh6b"), ExtResource("13_y8gw5")])
 eggs = Array[PackedScene]([ExtResource("14_16ywg"), ExtResource("15_jfjvf"), ExtResource("16_wpbe2")])
-topping_scenes = Array[PackedScene]([ExtResource("19_hn3sa"), ExtResource("20_lhjoq"), ExtResource("21_dtwf3"), ExtResource("22_t2cd6"), ExtResource("23_snjlb"), ExtResource("24_6ba64"), ExtResource("25_2s0o4"), ExtResource("26_ntb3m"), ExtResource("17_iw6wy"), ExtResource("18_c8lg5")])
+topping_scenes = Array[PackedScene]([ExtResource("19_hn3sa"), ExtResource("20_lhjoq"), ExtResource("21_dtwf3"), ExtResource("22_t2cd6"), ExtResource("24_6ba64"), ExtResource("17_iw6wy")])
 
 [node name="Tickets" type="Control" parent="TicketGenerator" unique_id=511661331]
 layout_mode = 3
@@ -178,11 +174,11 @@ ingredient_scene = ExtResource("10_6etr0")
 position = Vector2(-466, 207)
 
 [node name="IngredientContainer3" parent="." unique_id=1816807359 instance=ExtResource("27_3d88f")]
-position = Vector2(56, 10)
+position = Vector2(120, 10)
 ingredient_scene = ExtResource("17_iw6wy")
 
 [node name="IngredientContainer6" parent="." unique_id=777425780 instance=ExtResource("27_3d88f")]
-position = Vector2(120, 10)
+position = Vector2(56, 10)
 ingredient_scene = ExtResource("21_dtwf3")
 
 [node name="IngredientContainer7" parent="." unique_id=1455765072 instance=ExtResource("27_3d88f")]
@@ -202,8 +198,8 @@ position = Vector2(-27, 273)
 
 [node name="CustomerWindow" parent="." unique_id=759986310 node_paths=PackedStringArray("ticket_generator") instance=ExtResource("32_mx7y2")]
 position = Vector2(-437, -210)
-wait_time = 30.0
 ticket_generator = NodePath("../TicketGenerator")
+wait_time = 30.0
 
 [node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632]
 position = Vector2(0, 88)
