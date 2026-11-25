@@ -41,7 +41,7 @@ func add_ingredient(ingredient: Ingredient):
 	ingredient.reparent(ingredient_spot)
 	var random_variance := Vector2(randf_range(-.1, .1), randf_range(-.1, .1))
 	ingredient.global_position = ingredient_spot.global_position + random_variance
-	ingredient.sprite.z_index = 1
+	ingredient.z_index = 1
 
 # copies ingredients from self to to
 func copy_ingredients(to: Bread) -> void:

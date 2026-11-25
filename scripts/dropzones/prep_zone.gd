@@ -14,11 +14,12 @@ func set_ingredient(ingredient: Ingredient):
 		(self.ingredient as Bread).add_ingredient(ingredient)
 	else:
 		self.ingredient = ingredient
+	# TODO: ingredient.dropzone = self ??
 
 func _ready():
 	super()
 	placed.connect(_on_placed)
-	moved.connect(_on_moved)
+	moved.connect(func(d): _on_moved())
 
 func _on_placed():
 	if self.ingredient is Bread:

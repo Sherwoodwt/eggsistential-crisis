@@ -7,7 +7,7 @@ extends Dropzone
 func _ready():
 	super()
 	placed.connect(_on_placed)
-	moved.connect(_on_moved)
+	moved.connect(func(d): _on_moved())
 	dropped.connect(_on_dropped)
 	SignalBus.ticket_highlighted.connect(_on_highlight)
 	SignalBus.ticket_unhighlighted.connect(_on_unhighlight)

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_ww8iu"]
 [ext_resource type="Texture2D" uid="uid://bpg5f55o66lga" path="res://sprites/burnt_toast_icon.png" id="3_76rf7"]
 [ext_resource type="Texture2D" uid="uid://d4mwdi5gne3i1" path="res://sprites/burnt_toast.png" id="3_o4fji"]
+[ext_resource type="PackedScene" uid="uid://cy41k733loq8k" path="res://scenes/dropzones/stacked_ingredient.tscn" id="5_8gif2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o4fji"]
 size = Vector2(64, 32)
@@ -24,3 +25,6 @@ shape = SubResource("RectangleShape2D_o4fji")
 
 [node name="ingredient_spot" type="Node2D" parent="." index="3" unique_id=535823400]
 position = Vector2(-17, 0)
+
+[node name="StackedIngredient" parent="." index="5" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("5_8gif2")]
+parent_ingredient = NodePath("..")

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dujf0lkldbdeb" path="res://sprites/scrambled_egg.png" id="2_ip6a0"]
 [ext_resource type="PackedScene" uid="uid://cx2m1kqi3phcx" path="res://scenes/food/egg/cirspy_scrambled_egg.tscn" id="3_m25mu"]
 [ext_resource type="AudioStream" uid="uid://d35b2gfwd5piu" path="res://sounds/cook1.wav" id="4_m25mu"]
+[ext_resource type="PackedScene" uid="uid://cy41k733loq8k" path="res://scenes/dropzones/stacked_ingredient.tscn" id="6_p08f0"]
 
 [sub_resource type="Resource" id="Resource_eiewd"]
 script = ExtResource("2_hfkwi")
@@ -29,3 +30,6 @@ texture = ExtResource("2_ip6a0")
 
 [node name="Timer" parent="." index="1" unique_id=1188006534]
 wait_time = 0.1
+
+[node name="StackedIngredient" parent="." index="4" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("6_p08f0")]
+parent_ingredient = NodePath("..")

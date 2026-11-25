@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bfvk7f6c62ysd" path="res://sprites/bread_container_full.png" id="6_otahj"]
 [ext_resource type="Texture2D" uid="uid://begtpdh5ljpur" path="res://sprites/bread_container_half.png" id="7_kknea"]
 [ext_resource type="Texture2D" uid="uid://wdql01c8x3wi" path="res://sprites/bread_container_last.png" id="8_cleni"]
+[ext_resource type="PackedScene" uid="uid://cy41k733loq8k" path="res://scenes/dropzones/stacked_ingredient.tscn" id="11_xgcu2"]
 
 [sub_resource type="Resource" id="Resource_lgeo7"]
 script = ExtResource("2_o421x")
@@ -20,7 +21,7 @@ finish_sound = ExtResource("5_npva1")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g5umn"]
-size = Vector2(34, 29)
+size = Vector2(34, 30.5)
 
 [node name="SlicedBread" unique_id=579245693 instance=ExtResource("1_otahj")]
 script = ExtResource("1_g5umn")
@@ -40,7 +41,12 @@ similar_ingredients = Array[String](["sliced_toast"])
 texture = ExtResource("5_o421x")
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_g5umn")
 
 [node name="ingredient_spot" type="Node2D" parent="." index="3" unique_id=1631052587]
 position = Vector2(-17, 0)
+
+[node name="StackedIngredient" parent="." index="5" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("11_xgcu2")]
+position = Vector2(-17, 0)
+parent_ingredient = NodePath("..")

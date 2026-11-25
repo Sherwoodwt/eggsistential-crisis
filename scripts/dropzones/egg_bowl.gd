@@ -21,7 +21,7 @@ const STIRRING_WIDTH := 20.0
 func _ready():
 	super()
 	placed.connect(_add_egg)
-	moved.connect(_pour)
+	moved.connect(func(d): _pour())
 	dropped.connect(_on_dropped)
 
 func _add_egg():

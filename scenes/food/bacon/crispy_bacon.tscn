@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://brkoff4yl5ab" path="res://sprites/cirspy_bacon.png" id="2_v2adx"]
 [ext_resource type="PackedScene" uid="uid://brnq8i2pxx2t7" path="res://scenes/food/bacon/burnt_bacon.tscn" id="3_8yxj8"]
 [ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="4_8yxj8"]
+[ext_resource type="PackedScene" uid="uid://cy41k733loq8k" path="res://scenes/dropzones/stacked_ingredient.tscn" id="6_xhoga"]
 
 [sub_resource type="Resource" id="Resource_78fbx"]
 script = ExtResource("2_8dk5r")
@@ -27,3 +28,6 @@ similar_ingredients = Array[String](["bacon"])
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_v2adx")
+
+[node name="StackedIngredient" parent="." index="4" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("6_xhoga")]
+parent_ingredient = NodePath("..")

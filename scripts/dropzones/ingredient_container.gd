@@ -17,7 +17,7 @@ func _ready():
 	
 	ingredient.visible = false
 	grabbed.connect(pickup_ingredient)
-	moved.connect(on_moved)
+	moved.connect(func(d): on_moved())
 	dropped.connect(on_dropped)
 	add_child(ingredient)
 
