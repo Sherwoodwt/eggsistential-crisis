@@ -11,8 +11,8 @@ func can_place(ingredient: Ingredient) -> bool:
 	return super(ingredient) and parent_ingredient.is_cooking()
 
 # override, sets the initial connection when cheese is added
-func set_ingredient(ingredient: Ingredient):
-	super(ingredient)
+func set_ingredient(ing: Ingredient):
+	super(ing)
 	_reset_connection(parent_ingredient.dropzone.grabbed, _on_grabbed)
 	_reset_connection(parent_ingredient.dropzone.moved, _on_moved)
 	_reset_connection(parent_ingredient.dropzone.dropped, _on_dropped)
@@ -27,6 +27,11 @@ func _on_moved(previous: Dropzone):
 	parent_ingredient.dropzone.dropped.connect(_on_dropped)
 	if parent_ingredient.dropzone.id == "stove":
 		ingredient.cook(id)
+	elif parent_ingredient.dropzone.id == "prep_zone" \
+		and parent_ingredient.dropzone.ingredient is Bread:
+		var parent_sandwich := parent_ingredient.dropzone.ingredient as Bread
+		parent_sandwich.add_ingredient(ingredient)
+		queue_free()
 
 #override
 func done_cookin(result: Ingredient):
@@ -38,8 +43,9 @@ func done_cookin(result: Ingredient):
 func parent_done_cookin(result: Ingredient):
 	# See if it has any StackedIngredient child and pass ingredient along
 	var children = result.get_children().filter(func(c): return c is StackedIngredient)
-	if children.size():
+	if children.size() and ingredient:
 		var new_stack := children[0] as StackedIngredient
-		new_stack.ingredient = ingredient
 		ingredient.dropzone = new_stack
+		new_stack.set_ingredient(ingredient)
 		ingredient.reparent(new_stack)
+		parent_ingredient = result

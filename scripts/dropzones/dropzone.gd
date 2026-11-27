@@ -57,10 +57,15 @@ func point_overlap(point: Vector2) -> Dropzone:
 	query.collide_with_bodies = false
 	query.collision_mask = collision_layer
 	var results: Array[Dictionary] = get_world_2d().direct_space_state.intersect_point(query)
-	var result = results.find_custom(func(r): return r["collider"] is Dropzone and r["collider"].get_parent() != ingredient)
-	if result < 0:
-		return null
-	return results[result]["collider"] as Dropzone
+	var dropzones = results\
+		.filter(func(r): return r["collider"] is Dropzone and r["collider"].get_parent() != ingredient)\
+		.map(func(r): return r["collider"] as Dropzone)
+	var result: Dropzone
+	for drop in dropzones:
+		var dropzone := drop as Dropzone
+		if not result or not dropzone.ingredient:
+			result = dropzone
+	return result
 
 # Called on mouse input
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -68,8 +73,8 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if Input.is_action_just_pressed("click") and not dragging and ingredient:
 		dragging = true
 		ingredient.global_position = get_global_mouse_position()
-		if ingredient is Bread:
-			ingredient.sprite.move_to_front()
+		#if ingredient is Bread:
+			#ingredient.sprite.move_to_front()
 		ingredient.z_index = 10
 		ingredient.sprite.texture = ingredient.hover_sprite
 		grabbed.emit()

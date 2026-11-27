@@ -57,5 +57,6 @@ func finish_cookin():
 	# if play on cook instead, what to do about burnt ingredients different sound and start cooking sound
 	instance.audio.stream = method.finish_sound
 	instance.audio.play()
+	instance.dropzone = dropzone
 	done_cookin.emit(instance)
 	queue_free.call_deferred()
