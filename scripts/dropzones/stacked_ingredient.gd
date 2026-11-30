@@ -1,6 +1,8 @@
 class_name StackedIngredient
 extends Cooker
 
+@onready var collider: CollisionShape2D = $CollisionShape2D
+
 @export var parent_ingredient: Ingredient
 
 func _ready():
@@ -26,12 +28,14 @@ func _on_moved(previous: Dropzone):
 	parent_ingredient.dropzone.moved.connect(_on_moved)
 	parent_ingredient.dropzone.dropped.connect(_on_dropped)
 	if parent_ingredient.dropzone.id == "stove":
+		collider.disabled = false
 		ingredient.cook(id)
 	elif parent_ingredient.dropzone.id == "prep_zone" \
 		and parent_ingredient.dropzone.ingredient is Bread:
 		var parent_sandwich := parent_ingredient.dropzone.ingredient as Bread
 		parent_sandwich.add_ingredient(ingredient)
-		queue_free()
+		#queue_free()
+		collider.disabled = true
 
 #override
 func done_cookin(result: Ingredient):

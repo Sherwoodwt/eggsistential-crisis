@@ -38,12 +38,12 @@ func cook(cook_method: String):
 	var i = cook_methods.find_custom(func(c): return c.cooker == cook_method)
 	if i < 0:
 		return
+	var same := method == cook_methods[i]
 	method = cook_methods[i]
-	if timer.paused:
-		timer.paused = false
-	else:
+	if not same:
 		timer.wait_time = method.cook_time
 		timer.start()
+	timer.paused = false
 
 func stop_cookin():
 	timer.paused = true

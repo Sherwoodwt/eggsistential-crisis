@@ -50,22 +50,17 @@ func set_ingredient(ingredient: Ingredient):
 	audio.play()
 
 # Determines if the point overlaps with a dropzone, used for placing
-func point_overlap(point: Vector2) -> Dropzone:
+func point_overlap(point: Vector2) -> Array[Dropzone]:
 	var query = PhysicsPointQueryParameters2D.new()
 	query.position = point
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 	query.collision_mask = collision_layer
 	var results: Array[Dictionary] = get_world_2d().direct_space_state.intersect_point(query)
-	var dropzones = results\
-		.filter(func(r): return r["collider"] is Dropzone and r["collider"].get_parent() != ingredient)\
+	# don't target self stacked ingredient
+	return results \
+		.filter(func(r): return r["collider"] is Dropzone and r["collider"].get_parent() != ingredient) \
 		.map(func(r): return r["collider"] as Dropzone)
-	var result: Dropzone
-	for drop in dropzones:
-		var dropzone := drop as Dropzone
-		if not result or not dropzone.ingredient:
-			result = dropzone
-	return result
 
 # Called on mouse input
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -96,8 +91,11 @@ func _input(event: InputEvent) -> void:
 		ingredient.sprite.texture = ingredient.placed_sprite
 		ingredient.z_index = 0
 		dragging = false
-		var dropzone = point_overlap(get_global_mouse_position())
-		if dropzone and dropzone.can_place(ingredient): # not a dropzone belonging to this ingredient
+		var dropzones = point_overlap(get_global_mouse_position())
+		# TODO: Maybe break this out if dropzones could use it
+		var i = dropzones.find_custom(func(d): return d.can_place(ingredient))
+		var dropzone = dropzones[i] as Dropzone if i >= 0 else null
+		if dropzone:
 			ingredient.reparent(dropzone)
 			ingredient.scale = dropzone.scale
 			ingredient.global_position = dropzone.global_position
@@ -110,6 +108,7 @@ func _input(event: InputEvent) -> void:
 			ingredient.z_index = 0
 			dropped.emit()
 			SignalBus.ingredient_dropped.emit()
+	# obsolete deselect logic
 	#elif is_deselect and dragging:
 		#dragging = false
 		#ingredient.global_position = global_position
