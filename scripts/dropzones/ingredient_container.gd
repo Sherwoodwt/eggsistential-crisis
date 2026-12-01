@@ -12,6 +12,8 @@ func can_place(ing: Ingredient) -> bool:
 
 func _ready():
 	super()
+	if not ingredient_scene:
+		return
 	ingredient = ingredient_scene.instantiate() as Ingredient
 	sprite.texture = ingredient.full_container_sprite
 	
@@ -26,6 +28,7 @@ func pickup_ingredient():
 	highlight.visible = true
 
 func on_moved():
+	SignalBus.ingredient_used.emit(self)
 	amount -= 1
 	if amount >= 0:
 		ingredient = ingredient_scene.instantiate() as Ingredient

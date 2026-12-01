@@ -21,10 +21,9 @@ scale = Vector2(1.25, 1.25)
 [node name="IngredientList" parent="." index="3" unique_id=367528924 instance=ExtResource("3_7qnf8")]
 visible = false
 z_index = 5
-offset_left = -77.0
-offset_top = -122.0
-offset_right = 68.0
-offset_bottom = 125.0
-scale = Vector2(0.5, 0.5)
+offset_left = -146.0
+offset_top = -181.0
+offset_right = -1.0
+offset_bottom = -16.0
 time = 0.0
 for_order = false

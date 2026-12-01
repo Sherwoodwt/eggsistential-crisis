@@ -3,6 +3,7 @@ extends Node
 signal new_customer(customer: Customer)
 signal sale_made(ticket: Ticket)
 
+signal ingredient_used(container: IngredientContainer)
 signal ingredient_grabbed(ingredient: Ingredient)
 signal ingredient_dropped
 

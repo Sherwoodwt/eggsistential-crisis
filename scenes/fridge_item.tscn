@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bxavyvahq3ttp"]
+
+[ext_resource type="Script" uid="uid://hjdb0ha44r8f" path="res://scripts/fridge_item.gd" id="1_4uhe0"]
+[ext_resource type="Texture2D" uid="uid://dt8ugc7y4knpd" path="res://sprites/sliced_bread_icon.png" id="2_4mn67"]
+
+[node name="FridgeItem" type="HBoxContainer" unique_id=851348251]
+modulate = Color(1, 1, 1, 0.44705883)
+script = ExtResource("1_4uhe0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=847894976]
+layout_mode = 2
+texture = ExtResource("2_4mn67")
+
+[node name="Name" type="Label" parent="." unique_id=946030299]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "qwWEQRAERT"
+
+[node name="Quantity" type="Label" parent="." unique_id=2053434422]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "x / X"

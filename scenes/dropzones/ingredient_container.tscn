@@ -5,16 +5,21 @@
 [ext_resource type="Texture2D" uid="uid://dbud3xiu1aw4b" path="res://sprites/container.png" id="2_v0rxn"]
 
 [node name="IngredientContainer" unique_id=1394619472 instance=ExtResource("1_u5mfx")]
+scale = Vector2(1.4, 1.4)
 script = ExtResource("1_coqhe")
 capacity = 24
 amount = 24
 ingredient_scene = null
 id = "container"
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+scale = Vector2(0.99999994, 0.99999994)
+
 [node name="Highlight" parent="." index="1" unique_id=624597074]
 scale = Vector2(3, 3)
 autoplay = ""
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="2" unique_id=1352951151]
+position = Vector2(0, -4)
 scale = Vector2(2, 2)
 texture = ExtResource("2_v0rxn")

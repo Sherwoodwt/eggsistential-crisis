@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bfd50qvog3wo7"]
+
+[ext_resource type="Script" uid="uid://bt261aoxnyex3" path="res://scripts/fridge.gd" id="1_husjh"]
+[ext_resource type="Texture2D" uid="uid://cc8buwwqmv4fp" path="res://sprites/freezer.png" id="1_ipvyg"]
+[ext_resource type="Texture2D" uid="uid://l8ytwfhteqq" path="res://sprites/freezer_highlight.png" id="3_c4248"]
+[ext_resource type="Texture2D" uid="uid://djeqd8g8wnrmd" path="res://sprites/freezer_open.png" id="4_i0i1l"]
+[ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="5_i0i1l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(32, 32)
+
+[node name="Fridge" type="Area2D" unique_id=845141967]
+script = ExtResource("1_husjh")
+closed_sprite = ExtResource("1_ipvyg")
+highlight_sprite = ExtResource("3_c4248")
+open_sprite = ExtResource("4_i0i1l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942458839]
+scale = Vector2(2.8, 2.8)
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2058345994]
+scale = Vector2(2.8, 2.8)
+texture = ExtResource("1_ipvyg")
+
+[node name="Menu" type="NinePatchRect" parent="." unique_id=1448388385]
+visible = false
+z_index = 10
+z_as_relative = false
+offset_left = -46.0
+offset_top = -243.0
+offset_right = 158.0
+offset_bottom = -40.87915
+texture = ExtResource("5_i0i1l")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Menu" unique_id=1368634361]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 194.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/ScrollContainer" unique_id=557649757]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/ScrollContainer/MarginContainer" unique_id=521289908]
+layout_mode = 2
+size_flags_horizontal = 3

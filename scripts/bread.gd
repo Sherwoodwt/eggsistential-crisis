@@ -1,7 +1,11 @@
 class_name Bread
 extends Ingredient
 
+const VARIANCE := 5.0
+
 @onready var ingredient_spot: Node2D = $ingredient_spot
+
+@export var requires_top: bool # require another seperate slice to complete sando or no
 
 const MAX_DIFFERENCE_TO_MATCH := 3
 
@@ -39,7 +43,7 @@ func toggle_prepping(prepping: bool):
 func add_ingredient(ingredient: Ingredient):
 	ingredients.push_back(ingredient)
 	ingredient.reparent(ingredient_spot)
-	var random_variance := Vector2(randf_range(-.1, .1), randf_range(-.1, .1))
+	var random_variance := Vector2(randf_range(-VARIANCE, VARIANCE), randf_range(-VARIANCE, VARIANCE))
 	ingredient.global_position = ingredient_spot.global_position + random_variance
 	ingredient.z_index = 1
 

@@ -19,6 +19,7 @@
 load_path = "res://.godot/imported/fried_egg.png-3ab098abf8f03f5de551dcdaa8ba54ff.ctex"
 
 [node name="EggBowl" unique_id=1394619472 instance=ExtResource("1_o4jko")]
+scale = Vector2(1.4, 1.4)
 script = ExtResource("2_1bkv6")
 crack_sound = ExtResource("3_15y3j")
 stir_sound = ExtResource("4_n7fkb")

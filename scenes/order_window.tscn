@@ -23,10 +23,10 @@ shape = SubResource("RectangleShape2D_5yv1l")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=208199175]
 
 [node name="LineCount" type="Label" parent="." unique_id=1414232710]
-offset_left = 16.053513
-offset_top = 103.678925
-offset_right = 91.05351
-offset_bottom = 126.678925
+offset_left = 17.391304
+offset_top = -122.408035
+offset_right = 92.391304
+offset_bottom = -99.408035
 text = "IN LINE: 0"
 horizontal_alignment = 2
 

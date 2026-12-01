@@ -33,10 +33,10 @@ scale = Vector2(5, 5)
 [node name="CustomerSpot" type="Node2D" parent="." index="5" unique_id=1414993167]
 
 [node name="LineCount" type="Label" parent="." index="6" unique_id=686081358]
-offset_left = -86.0
-offset_top = 110.0
-offset_right = -11.0
-offset_bottom = 133.0
+offset_left = -90.0
+offset_top = -128.0
+offset_right = -15.0
+offset_bottom = -105.0
 text = "IN LINE: 0"
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." index="7" unique_id=1410416653]
