@@ -22,6 +22,7 @@ size = Vector2(64, 34)
 
 [node name="SlicedToast" unique_id=579245693 instance=ExtResource("1_a8a30")]
 script = ExtResource("1_47wlh")
+requires_top = false
 cook_methods = Array[ExtResource("2_n8mpr")]([SubResource("Resource_o421x")])
 id = "sliced_toast"
 label = "Toast"
@@ -41,4 +42,5 @@ shape = SubResource("RectangleShape2D_5yv1l")
 position = Vector2(-17, 0)
 
 [node name="StackedIngredient" parent="." index="5" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("8_1age5")]
+position = Vector2(-17, 0)
 parent_ingredient = NodePath("..")

@@ -15,7 +15,7 @@ signal moved(previous: Dropzone) # item moved away from this zone, includes refe
 
 var disabled: bool
 var dragging: bool # dropzone's ingredient being moved
-var hovering: bool # cursor overlapping area
+var entered: bool # cursor overlapping area
 var ingredient: Ingredient
 
 var currently_held: Ingredient
@@ -31,12 +31,14 @@ func _on_ingredient_dropped():
 	hover_animation.hide()
 
 func _on_mouse_entered():
+	entered = true
 	if currently_held != null and can_place(currently_held):
 		currently_held.hide()
 		hover_animation.texture = currently_held.placed_sprite
 		hover_animation.show()
 
 func _on_mouse_exited():
+	entered = false
 	if currently_held:
 		currently_held.show()
 		hover_animation.hide()
@@ -62,10 +64,15 @@ func point_overlap(point: Vector2) -> Array[Dropzone]:
 		.filter(func(r): return r["collider"] is Dropzone and r["collider"].get_parent() != ingredient) \
 		.map(func(r): return r["collider"] as Dropzone)
 
-# Called on mouse input
-func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if disabled or not grabbable: return
-	if Input.is_action_just_pressed("click") and not dragging and ingredient:
+
+func _physics_process(delta: float) -> void:
+	if dragging:
+		ingredient.global_position = get_global_mouse_position()
+
+func _input(event: InputEvent) -> void:
+	if disabled: return
+	if Input.is_action_just_pressed("click") and entered and grabbable and not dragging and ingredient:
+		get_viewport().set_input_as_handled()
 		dragging = true
 		ingredient.global_position = get_global_mouse_position()
 		#if ingredient is Bread:
@@ -74,17 +81,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		ingredient.sprite.texture = ingredient.hover_sprite
 		grabbed.emit()
 		SignalBus.ingredient_grabbed.emit(ingredient)
-
-func _physics_process(delta: float) -> void:
-	if dragging:
-		ingredient.global_position = get_global_mouse_position()
-
-# Handle place (move to new spot), drop (place in invalid spot), deselect
-func _input(event: InputEvent) -> void:
-	if disabled: return
-	var is_drop = Input.is_action_just_released("click")
-	#var is_deselect = Input.is_action_just_pressed("deselect")
-	if is_drop and dragging:
+	elif Input.is_action_just_released("click") and dragging:
 		hover_animation.hide()
 		if currently_held:
 			currently_held.show()

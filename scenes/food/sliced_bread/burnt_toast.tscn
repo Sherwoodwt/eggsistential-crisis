@@ -11,6 +11,7 @@ size = Vector2(64, 32)
 
 [node name="BurntToast" unique_id=579245693 instance=ExtResource("1_o4fji")]
 script = ExtResource("2_ww8iu")
+requires_top = false
 id = "burnt_toast"
 label = "Burnt Toast"
 hover_sprite = ExtResource("3_76rf7")
@@ -27,4 +28,5 @@ shape = SubResource("RectangleShape2D_o4fji")
 position = Vector2(-17, 0)
 
 [node name="StackedIngredient" parent="." index="5" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("5_8gif2")]
+position = Vector2(-17, 0)
 parent_ingredient = NodePath("..")

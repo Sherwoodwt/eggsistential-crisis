@@ -51,4 +51,5 @@ position = Vector2(-16, 0)
 position = Vector2(-11, 9)
 
 [node name="StackedIngredient" parent="." index="5" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("11_xgcu2")]
+position = Vector2(-16, 0)
 parent_ingredient = NodePath("..")

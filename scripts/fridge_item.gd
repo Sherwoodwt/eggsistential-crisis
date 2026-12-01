@@ -1,9 +1,9 @@
 class_name FridgeItem
-extends Control
+extends PanelContainer
 
-@onready var icon: TextureRect = $TextureRect
-@onready var label: Label = $Name
-@onready var quantity: Label = $Quantity
+@onready var icon: TextureRect = $Hbox/TextureRect
+@onready var label: Label = $Hbox/Name
+@onready var quantity: Label = $Hbox/Quantity
 
 @export var container: IngredientContainer
 
@@ -20,9 +20,13 @@ func _ready():
 
 func _on_mouse_entered():
 	entered = true
+	if not disabled:
+		_set_highlight(true)
 
 func _on_mouse_exited():
 	entered = false
+	if not disabled:
+		_set_highlight(false)
 
 func _input(event: InputEvent) -> void:
 	if disabled: return
@@ -42,5 +46,11 @@ func _update_text():
 	disabled = diff == 0
 	if disabled:
 		modulate = Color(modulate, .5)
+		_set_highlight(false)
 	else:
 		modulate = Color(modulate, 1.0)
+
+func _set_highlight(on: bool):
+	var style = get_theme_stylebox("panel").duplicate() as StyleBoxTexture
+	style.modulate_color = Color(style.modulate_color, 1.0 if on else 0.0)
+	add_theme_stylebox_override("panel", style)

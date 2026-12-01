@@ -49,24 +49,19 @@ func can_place(ingredient: Ingredient) -> bool:
 	return ingredient.id == "egg" and self.ingredient == null
 
 # override for grabbing spoon
-func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _input(event: InputEvent) -> void:
+	if _holding_spoon and Input.is_action_just_released("click"):
+		_holding_spoon = false
 	if _done_stirring: # when can you pick it up
-		super(viewport, event, shape_idx)
-	else:
-		if Input.is_action_just_pressed("click") and ingredient:
+		super(event)
+	elif Input.is_action_just_pressed("click") and ingredient:
 			audio.stream = stir_sound
 			_holding_spoon = true
 			_start_point = get_global_mouse_position().x
 			_last_point = 0
 			_current_stir_sprite = 2
 			sprite.texture = bowl_stir_sprites[_current_stir_sprite]
-
-# override
-func _input(event: InputEvent) -> void:
-	super(event)
-	if _holding_spoon and Input.is_action_just_released("click"):
-		_holding_spoon = false
-	if _holding_spoon and event is InputEventMouseMotion and not _done_stirring: # stir
+	elif _holding_spoon and event is InputEventMouseMotion and not _done_stirring: # stir
 		var mouse_diff := (event as InputEventMouseMotion).relative.x
 		if mouse_diff and not audio.playing:
 			audio.play()
