@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/ticket.tscn" id="3_7qnf8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_071lp"]
-size = Vector2(32, 32)
+size = Vector2(41.92, 41.92)
 
 [node name="CounterSection" unique_id=1394619472 instance=ExtResource("1_071lp")]
 script = ExtResource("2_x6nun")
@@ -16,7 +16,6 @@ shape = SubResource("RectangleShape2D_071lp")
 
 [node name="Highlight" parent="." index="1" unique_id=624597074]
 position = Vector2(7.1525574e-07, 4.7683716e-07)
-scale = Vector2(1.25, 1.25)
 
 [node name="IngredientList" parent="." index="3" unique_id=367528924 instance=ExtResource("3_7qnf8")]
 visible = false

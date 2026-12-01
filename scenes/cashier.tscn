@@ -21,3 +21,6 @@ texture = ExtResource("2_yvugg")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="3" unique_id=2053475790]
 stream = ExtResource("4_xw6i5")
+
+[node name="SpeechSpot" type="Node2D" parent="." index="4" unique_id=311376585]
+position = Vector2(-158, -52)

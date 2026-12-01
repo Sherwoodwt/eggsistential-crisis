@@ -5,6 +5,7 @@ const LINE_MOVED_AMOUNT := 10.0
 
 @onready var timer: Timer = $Timer
 @onready var customer_spot: Node2D = $CustomerSpot
+@onready var speech_spot: Node2D = $SpeechSpot
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var highlight: AnimatedSprite2D = $Highlight
 @onready var ui_linecount = $LineCount
@@ -26,7 +27,7 @@ func _ready():
 func do_action():
 	if line.size() and ticket_generator.has_room() and not timer.paused:
 		timer.paused = true
-		add_child(GuiLogger.print(phrases.pick_random()))
+		speech_spot.add_child(GuiLogger.print(phrases.pick_random()))
 		highlight.hide()
 		ticket_generator.take_order(line[0])
 		line.remove_at(0)
@@ -67,7 +68,7 @@ func _abandon_line():
 		var cust: Customer = line[0]
 		line.remove_at(0)
 		cust.queue_free()
-		add_child(GuiLogger.print("$%@&!", Color.RED))
+		speech_spot.add_child(GuiLogger.print("$%@&!", Color.RED))
 		if line.size() == 0:
 			timer.stop()
 	_refresh()

@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cvqjyatcgtn5u" path="res://scripts/main_area.gd" id="1_ws57a"]
 [ext_resource type="AudioStream" uid="uid://ppx5818sx6xn" path="res://sounds/lose_game.wav" id="2_m2k7s"]
-[ext_resource type="Texture2D" uid="uid://f0vt5fuf4be4" path="res://sprites/empty_rating.png" id="2_rfkww"]
 [ext_resource type="AudioStream" uid="uid://clf07a7mlb2dr" path="res://sounds/fail.wav" id="2_w1l53"]
-[ext_resource type="Texture2D" uid="uid://eqex7qjox75q" path="res://sprites/full_rating.png" id="3_w1l53"]
 [ext_resource type="PackedScene" uid="uid://bg10admtciej8" path="res://scenes/stove.tscn" id="4_j5kjo"]
+[ext_resource type="Texture2D" uid="uid://bdmu13yslgpal" path="res://sprites/empty_rating_horizontal.png" id="4_lcc8y"]
 [ext_resource type="PackedScene" uid="uid://bqn7u1u5nqp5f" path="res://scenes/menus/pause_menu.tscn" id="4_rfkww"]
+[ext_resource type="Texture2D" uid="uid://c3qs5s5fnedhu" path="res://sprites/full_rating_horizontal.png" id="5_ggshf"]
 [ext_resource type="PackedScene" uid="uid://cxcgtxhkrj6np" path="res://scenes/prep_area.tscn" id="5_lcc8y"]
 [ext_resource type="PackedScene" uid="uid://cps5phybvh0hl" path="res://scenes/order_window.tscn" id="6_ggshf"]
 [ext_resource type="PackedScene" uid="uid://bbiey0godthw7" path="res://scenes/counter.tscn" id="7_m2k7s"]
@@ -91,17 +91,17 @@ horizontal_alignment = 2
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 27.0
-offset_top = -184.0
-offset_right = 91.0
-offset_bottom = 136.0
+offset_left = 16.0
+offset_top = -632.0
+offset_right = 80.0
+offset_bottom = -312.0
 grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 max_value = 10.0
 value = 10.0
 fill_mode = 3
-texture_under = ExtResource("2_rfkww")
-texture_progress = ExtResource("3_w1l53")
+texture_under = ExtResource("4_lcc8y")
+texture_progress = ExtResource("5_ggshf")
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1692395480 instance=ExtResource("4_rfkww")]
 visible = false
@@ -114,11 +114,9 @@ scale = Vector2(1, 1)
 
 [node name="Counter" parent="." unique_id=490754155 instance=ExtResource("7_m2k7s")]
 position = Vector2(472, -5.0000095)
-scale = Vector2(0.655, 0.655)
 
 [node name="TicketGenerator" type="Node2D" parent="." unique_id=1710143925]
 position = Vector2(-0.9999695, 88)
-scale = Vector2(0.99999994, 0.99999994)
 script = ExtResource("8_ppkft")
 ticket_prefab = ExtResource("9_gsl5m")
 breads = Array[PackedScene]([ExtResource("10_6etr0"), ExtResource("11_f56yk")])

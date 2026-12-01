@@ -1,6 +1,7 @@
 extends Clickzone
 
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var speech_spot: Node2D = $SpeechSpot
 
 @export var counter: Counter
 @export var cash_sound: AudioStream
@@ -52,11 +53,11 @@ func do_action():
 		
 		var log = "%s" % text
 		if score > -5:
-			add_child(GuiLogger.print("$%.2f" % price))
+			speech_spot.add_child(GuiLogger.print("$%.2f" % price))
 			audio.stream = cash_sound
 			audio.play()
 			await get_tree().create_timer(2).timeout
 		audio.stream = sound
 		audio.play()
-		add_child(GuiLogger.print(log, color))
+		speech_spot.add_child(GuiLogger.print(log, color))
 		SignalBus.sale_made.emit(ticket)
