@@ -26,13 +26,11 @@ signal done_cookin(ingredient: Ingredient)
 
 var method: CookMethod
 var dropzone: Dropzone
+var cooking: bool
 
 func _ready():
 	timer.timeout.connect(finish_cookin)
 	sprite.texture = placed_sprite
-
-func is_cooking() -> bool:
-	return not timer.paused
 
 func cook(cook_method: String):
 	var i = cook_methods.find_custom(func(c): return c.cooker == cook_method)
@@ -44,15 +42,21 @@ func cook(cook_method: String):
 		timer.wait_time = method.cook_time
 		timer.start()
 	timer.paused = false
+	cooking = true
 
 func stop_cookin():
 	timer.paused = true
+	cooking = false
 
 func finish_cookin():
 	var instance = method.cooked_ingredient.instantiate() as Ingredient
 	add_sibling(instance)
 	if self is Bread and instance is Bread:
 		(self as Bread).copy_ingredients(instance as Bread)
+	if method.cooker == "bread":
+		# removed previous from bread list
+		var bread := dropzone.ingredient as Bread
+		bread.ingredients.remove_at(bread.ingredients.find(self))
 	# TODO: hacky, avoids removing the ingredient that is trying to play the sound
 	# if play on cook instead, what to do about burnt ingredients different sound and start cooking sound
 	instance.audio.stream = method.finish_sound

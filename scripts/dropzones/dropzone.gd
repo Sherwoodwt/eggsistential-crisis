@@ -59,11 +59,9 @@ func point_overlap(point: Vector2) -> Array[Dropzone]:
 	query.collide_with_bodies = false
 	query.collision_mask = collision_layer
 	var results: Array[Dictionary] = get_world_2d().direct_space_state.intersect_point(query)
-	# don't target self stacked ingredient
 	return results \
-		.filter(func(r): return r["collider"] is Dropzone and r["collider"].get_parent() != ingredient) \
+		.filter(func(r): return r["collider"] is Dropzone) \
 		.map(func(r): return r["collider"] as Dropzone)
-
 
 func _physics_process(delta: float) -> void:
 	if dragging:

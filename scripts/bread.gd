@@ -16,6 +16,21 @@ func _ready():
 	super()
 	ingredients.push_front(self)
 
+func cook(cook_method: String):
+	super(cook_method)
+	for ing in ingredients:
+		var i = ing.cook_methods.find_custom(func(c): return c.cooker == "bread")
+		if i >= 0:
+			ing.cook("bread")
+			ing.done_cookin.connect(func(i): add_ingredient(i))
+
+func stop_cookin():
+	super()
+	for ing in ingredients:
+		var i = ing.cook_methods.find_custom(func(c): return c.cooker == "bread")
+		if i >= 0:
+			ing.stop_cookin()
+
 # returns count representing differences between breads ingredients
 func compare_differences(bread: Bread) -> int:
 	var differences = 0
@@ -46,6 +61,9 @@ func add_ingredient(ingredient: Ingredient):
 	var random_variance := Vector2(randf_range(-VARIANCE, VARIANCE), randf_range(-VARIANCE, VARIANCE))
 	ingredient.global_position = ingredient_spot.global_position + random_variance
 	ingredient.z_index = 1
+	if cooking and ingredient.cook_methods.find_custom(func(c): return c.cooker == "bread"):
+		ingredient.cook("bread")
+		ingredient.done_cookin.connect(func(i): add_ingredient(i))
 
 # copies ingredients from self to to
 func copy_ingredients(to: Bread) -> void:

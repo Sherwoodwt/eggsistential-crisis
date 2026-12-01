@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_v05wh"]
 [ext_resource type="Texture2D" uid="uid://umlfw3dny0nl" path="res://sprites/burnt_bacon.png" id="2_vif5l"]
-[ext_resource type="PackedScene" uid="uid://cy41k733loq8k" path="res://scenes/dropzones/stacked_ingredient.tscn" id="3_vif5l"]
 
 [node name="BurntBacon" unique_id=579245693 instance=ExtResource("1_v05wh")]
 id = "burnt_bacon"
@@ -13,6 +12,3 @@ icon_sprite = ExtResource("2_vif5l")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_vif5l")
-
-[node name="StackedIngredient" parent="." index="4" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("3_vif5l")]
-parent_ingredient = NodePath("..")

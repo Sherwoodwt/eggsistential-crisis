@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_odwr8"]
 [ext_resource type="Texture2D" uid="uid://bava8d2dl0ff1" path="res://sprites/burnt_fried_egg.png" id="2_odwr8"]
-[ext_resource type="PackedScene" uid="uid://cy41k733loq8k" path="res://scenes/dropzones/stacked_ingredient.tscn" id="3_0aqxi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_odwr8"]
 radius = 17.029387
@@ -19,6 +18,3 @@ texture = ExtResource("2_odwr8")
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
 shape = SubResource("CircleShape2D_odwr8")
-
-[node name="StackedIngredient" parent="." index="4" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("3_0aqxi")]
-parent_ingredient = NodePath("..")

@@ -11,7 +11,9 @@ extends Dropzone
 
 func can_place(ing: Ingredient) -> bool:
 	var index = ing.cook_methods.find_custom(func(m): return m.cooker == id)
-	return !ingredient and index >= 0
+	if not ingredient and index >= 0:
+		return true
+	return ingredient is Bread and ing is not Bread
   
 func _ready():
 	super()
@@ -31,6 +33,7 @@ func _on_grabbed():
 	smoke.emitting = false
 
 func _on_moved(previous: Dropzone):
+	_reset_connection(ingredient.done_cookin)
 	ingredient = null
 
 func _process(delta: float) -> void:
@@ -39,24 +42,31 @@ func _process(delta: float) -> void:
 		progress.value = ingredient.timer.wait_time - ingredient.timer.time_left
 
 func done_cookin(result: Ingredient):
-	set_ingredient(result)
+	ingredient = result
 	progress.hide()
-	highlight.visible = result.is_edible
+	highlight.visible = ingredient.is_edible
+	ingredient.cook(self.id)
+	progress.max_value = ingredient.timer.wait_time
 
 func set_ingredient(ing: Ingredient):
 	if not ingredient: # only do it when placed, not when cooked into a new thing
 		audio.stream = cook_sound
-		audio.play()
-	ingredient = ing
-	ingredient.dropzone = self
-	_reset_connection(ingredient.done_cookin, done_cookin)
-	ingredient.cook(self.id)
-	progress.max_value = ingredient.timer.wait_time
+	audio.play()
+	ing.dropzone = self
 	smoke.emitting = true
+	if ingredient is Bread:
+		(ingredient as Bread).add_ingredient(ing)
+	else:
+		if ing is Bread:
+			for i in (ing as Bread).ingredients:
+				i.dropzone = self
+		ingredient = ing
+		ingredient.done_cookin.connect(done_cookin)
+		ingredient.cook(self.id)
+		progress.max_value = ingredient.timer.wait_time
 
-func _reset_connection(target_signal: Signal, callable: Callable) -> void:
+func _reset_connection(target_signal: Signal) -> void:
 	for connection in target_signal.get_connections():
 		var caller := (connection["callable"] as Callable).get_object() 
 		if caller is Cooker and caller.id == self.id:
 			target_signal.disconnect(connection["callable"])
-	target_signal.connect(callable)

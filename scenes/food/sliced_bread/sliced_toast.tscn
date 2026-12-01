@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://72a47y5ykqwp" path="res://scenes/food/sliced_bread/burnt_toast.tscn" id="3_47wlh"]
 [ext_resource type="Texture2D" uid="uid://dm6ysx0qxe73b" path="res://sprites/sliced_toast_icon.png" id="4_a8a30"]
 [ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="5_1pfvo"]
-[ext_resource type="PackedScene" uid="uid://cy41k733loq8k" path="res://scenes/dropzones/stacked_ingredient.tscn" id="8_1age5"]
 
 [sub_resource type="Resource" id="Resource_o421x"]
 script = ExtResource("2_n8mpr")
@@ -22,7 +21,6 @@ size = Vector2(64, 34)
 
 [node name="SlicedToast" unique_id=579245693 instance=ExtResource("1_a8a30")]
 script = ExtResource("1_47wlh")
-requires_top = false
 cook_methods = Array[ExtResource("2_n8mpr")]([SubResource("Resource_o421x")])
 id = "sliced_toast"
 label = "Toast"
@@ -31,6 +29,7 @@ hover_sprite = ExtResource("4_a8a30")
 placed_sprite = ExtResource("2_ts1dx")
 icon_sprite = ExtResource("4_a8a30")
 similar_ingredients = Array[String](["sliced_bread"])
+requires_top = false
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_ts1dx")
@@ -38,9 +37,5 @@ texture = ExtResource("2_ts1dx")
 [node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
 shape = SubResource("RectangleShape2D_5yv1l")
 
-[node name="ingredient_spot" type="Node2D" parent="." index="3" unique_id=1281100279]
-position = Vector2(-17, 0)
-
-[node name="StackedIngredient" parent="." index="5" unique_id=611069271 node_paths=PackedStringArray("parent_ingredient") instance=ExtResource("8_1age5")]
-position = Vector2(-17, 0)
-parent_ingredient = NodePath("..")
+[node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=1579949467]
+position = Vector2(-16, 0)
