@@ -8,29 +8,30 @@
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1853354067]
 modulate = Color(0.37413925, 0.37413928, 0.37413922, 1)
-scale = Vector2(256, 128)
+position = Vector2(-1.5258789e-05, 4.7683716e-06)
+scale = Vector2(360.00003, 179.99998)
 texture = SubResource("CanvasTexture_5yv1l")
 
 [node name="StoveSection9" parent="." unique_id=1317198394 instance=ExtResource("1_bocw4")]
-position = Vector2(-96, -32)
+position = Vector2(-135, -45)
 
 [node name="StoveSection10" parent="." unique_id=49793370 instance=ExtResource("1_bocw4")]
-position = Vector2(-32, -32)
+position = Vector2(-45, -45)
 
 [node name="StoveSection11" parent="." unique_id=1557493620 instance=ExtResource("1_bocw4")]
-position = Vector2(32, -32)
+position = Vector2(45, -45)
 
 [node name="StoveSection12" parent="." unique_id=757548975 instance=ExtResource("1_bocw4")]
-position = Vector2(96, -32)
+position = Vector2(135, -45)
 
 [node name="StoveSection15" parent="." unique_id=688488294 instance=ExtResource("1_bocw4")]
-position = Vector2(-96, 32)
+position = Vector2(-135, 45)
 
 [node name="StoveSection16" parent="." unique_id=1106661832 instance=ExtResource("1_bocw4")]
-position = Vector2(-32, 32)
+position = Vector2(-45, 45)
 
 [node name="StoveSection17" parent="." unique_id=1371259755 instance=ExtResource("1_bocw4")]
-position = Vector2(32, 32)
+position = Vector2(45, 45)
 
 [node name="StoveSection18" parent="." unique_id=379428190 instance=ExtResource("1_bocw4")]
-position = Vector2(96, 32)
+position = Vector2(135, 45)

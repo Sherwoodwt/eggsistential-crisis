@@ -35,6 +35,7 @@ func _ready():
 func cook(cook_method: String):
 	var i = cook_methods.find_custom(func(c): return c.cooker == cook_method)
 	if i < 0:
+		timer.stop()
 		return
 	var same := method == cook_methods[i]
 	method = cook_methods[i]

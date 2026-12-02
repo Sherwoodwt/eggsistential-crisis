@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_7ok3v"]
 [ext_resource type="Texture2D" uid="uid://8q5hgkf1dp0q" path="res://sprites/burnt_onion_slice.png" id="2_8bj12"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ngpi"]
+radius = 23.0
+height = 46.0
+
 [node name="BurntOnion" unique_id=579245693 instance=ExtResource("1_7ok3v")]
 id = "burnt_onion"
 label = "Burnt Onion"
@@ -12,3 +16,6 @@ icon_sprite = ExtResource("2_8bj12")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_8bj12")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("CapsuleShape2D_5ngpi")

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://l8ytwfhteqq" path="res://sprites/freezer_highlight.png" id="3_c4248"]
 [ext_resource type="Texture2D" uid="uid://djeqd8g8wnrmd" path="res://sprites/freezer_open.png" id="4_i0i1l"]
 [ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="5_i0i1l"]
+[ext_resource type="PackedScene" uid="uid://23knctddjng5" path="res://scenes/highlight.tscn" id="5_npr5r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
 size = Vector2(32, 32)
@@ -18,6 +19,10 @@ open_sprite = ExtResource("4_i0i1l")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942458839]
 scale = Vector2(2.8, 2.8)
 shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="Highlight" parent="." unique_id=624597074 instance=ExtResource("5_npr5r")]
+visible = false
+scale = Vector2(3.5, 3.5)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2058345994]
 scale = Vector2(2.8, 2.8)

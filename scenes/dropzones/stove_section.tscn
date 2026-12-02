@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://brmov1wu88jgi" path="res://sprites/full_health.png" id="4_obhj3"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="5_obhj3"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ki4sc"]
+size = Vector2(90, 90)
+
 [sub_resource type="Curve" id="Curve_j3umr"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7919075, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -32,23 +35,30 @@ cook_sound = ExtResource("5_obhj3")
 stack_sound = ExtResource("4_ki4sc")
 id = "stove"
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+shape = SubResource("RectangleShape2D_ki4sc")
+
+[node name="Highlight" parent="." index="1" unique_id=624597074]
+scale = Vector2(3, 3)
+
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." index="2" unique_id=882331475]
 visible = false
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = -31.0
-offset_top = -28.0
-offset_right = 33.0
-offset_bottom = 164.0
+offset_left = -44.0
+offset_top = -42.0
+offset_right = 20.0
+offset_bottom = 150.0
 grow_vertical = 2
-scale = Vector2(0.04, 0.295)
+scale = Vector2(0.04, 0.44)
 step = 0.1
 fill_mode = 3
 texture_under = ExtResource("3_gmac3")
 texture_progress = ExtResource("4_obhj3")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4" unique_id=2115637438]
+visible = false
 z_index = 2
 position = Vector2(0, -5)
 emitting = false

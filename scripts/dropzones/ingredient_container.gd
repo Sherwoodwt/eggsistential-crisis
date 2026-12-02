@@ -5,6 +5,7 @@ extends Dropzone
 
 @export var capacity: int
 @export var amount: int
+@export var refill_amount: int
 @export var ingredient_scene: PackedScene
 
 func can_place(ing: Ingredient) -> bool:
@@ -28,9 +29,20 @@ func pickup_ingredient():
 	highlight.visible = true
 
 func on_moved():
-	SignalBus.ingredient_used.emit(self)
-	amount -= 1
-	if amount >= 0:
+	amount = max(amount - 1, 0)
+	_refresh()
+
+func on_dropped():
+	ingredient.visible = false
+	highlight.visible = false
+
+func refill():
+	amount = min(amount + refill_amount, capacity)
+	_refresh()
+
+func _refresh():
+	if amount > 0:
+		SignalBus.ingredient_used.emit(self)
 		ingredient = ingredient_scene.instantiate() as Ingredient
 		add_child(ingredient)
 		ingredient.visible = false
@@ -42,7 +54,3 @@ func on_moved():
 		sprite.texture = ingredient.last_container_sprite
 	if amount == 0:
 		sprite.texture = ingredient.empty_container_sprite
-
-func on_dropped():
-	ingredient.visible = false
-	highlight.visible = false

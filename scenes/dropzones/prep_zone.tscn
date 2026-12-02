@@ -2,7 +2,30 @@
 
 [ext_resource type="PackedScene" uid="uid://s426u62r6glt" path="res://scenes/dropzones/dropzone.tscn" id="1_3o3fd"]
 [ext_resource type="Script" uid="uid://owmeou866ixr" path="res://scripts/dropzones/prep_zone.gd" id="2_jd8ga"]
+[ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/ticket.tscn" id="3_1femp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_020qh"]
+size = Vector2(90, 90)
 
 [node name="PrepZone" unique_id=1394619472 instance=ExtResource("1_3o3fd")]
 script = ExtResource("2_jd8ga")
 id = "prep_zone"
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+shape = SubResource("RectangleShape2D_020qh")
+
+[node name="Highlight" parent="." index="1" unique_id=624597074]
+scale = Vector2(3, 3)
+
+[node name="HoverAnimation" parent="." index="2" unique_id=1775807012]
+scale = Vector2(1.5, 1.5)
+
+[node name="IngredientList" parent="." index="4" unique_id=367528924 instance=ExtResource("3_1femp")]
+visible = false
+z_index = 5
+offset_left = -146.0
+offset_top = -181.0
+offset_right = -1.0
+offset_bottom = -16.0
+time = 0.0
+for_order = false

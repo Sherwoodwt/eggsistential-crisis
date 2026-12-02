@@ -15,11 +15,13 @@
 [ext_resource type="Texture2D" uid="uid://cimi3t1fithvk" path="res://sprites/bowl_stir4.png" id="7_n7fkb"]
 [ext_resource type="Texture2D" uid="uid://bb7rxts0j2pfw" path="res://sprites/bowl_stir5.png" id="8_anw2p"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7fkb"]
+size = Vector2(90, 90)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ci120"]
 load_path = "res://.godot/imported/fried_egg.png-3ab098abf8f03f5de551dcdaa8ba54ff.ctex"
 
 [node name="EggBowl" unique_id=1394619472 instance=ExtResource("1_o4jko")]
-scale = Vector2(1.4, 1.4)
 script = ExtResource("2_1bkv6")
 crack_sound = ExtResource("3_15y3j")
 stir_sound = ExtResource("4_n7fkb")
@@ -29,11 +31,17 @@ bowl_stir_sprites = Array[Texture2D]([ExtResource("8_anw2p"), ExtResource("7_n7f
 full_bowl_sprite = ExtResource("5_kogu8")
 id = "egg_bowl"
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+shape = SubResource("RectangleShape2D_n7fkb")
+
+[node name="Highlight" parent="." index="1" unique_id=624597074]
+scale = Vector2(3, 3)
+
 [node name="HoverAnimation" parent="." index="2" unique_id=1775807012]
 texture = SubResource("CompressedTexture2D_ci120")
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="3" unique_id=1561672415]
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 texture = ExtResource("2_cr7oc")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." index="4" unique_id=409416238]

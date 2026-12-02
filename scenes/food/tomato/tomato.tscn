@@ -17,8 +17,9 @@ cook_time = 4.0
 finish_sound = ExtResource("4_5ngpi")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5yv1l"]
-radius = 11.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ngpi"]
+radius = 23.0
+height = 46.0
 
 [node name="Tomato" unique_id=579245693 instance=ExtResource("1_2v7d2")]
 cook_methods = Array[ExtResource("2_ip4ux")]([SubResource("Resource_e4sdr")])
@@ -38,4 +39,4 @@ similar_ingredients = Array[String](["cooked_tomato"])
 texture = ExtResource("4_1bi57")
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
-shape = SubResource("CapsuleShape2D_5yv1l")
+shape = SubResource("CapsuleShape2D_5ngpi")

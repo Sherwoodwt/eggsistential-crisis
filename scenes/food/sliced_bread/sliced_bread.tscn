@@ -19,11 +19,12 @@ cook_time = 12.0
 finish_sound = ExtResource("5_npva1")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5umn"]
-size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(94, 47)
 
 [node name="SlicedBread" unique_id=579245693 instance=ExtResource("1_otahj")]
 script = ExtResource("1_g5umn")
+requires_top = false
 cook_methods = Array[ExtResource("2_o421x")]([SubResource("Resource_lgeo7")])
 id = "sliced_bread"
 label = "Bread"
@@ -35,19 +36,15 @@ full_container_sprite = ExtResource("6_otahj")
 half_container_sprite = ExtResource("7_kknea")
 last_container_sprite = ExtResource("8_cleni")
 similar_ingredients = Array[String](["sliced_toast"])
-requires_top = false
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("5_o421x")
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
-shape = SubResource("RectangleShape2D_g5umn")
+shape = SubResource("RectangleShape2D_5yv1l")
 
 [node name="AudioStreamPlayer2D" parent="." index="3" unique_id=2016676308]
 position = Vector2(-11, 9)
 
 [node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=313749081]
-position = Vector2(-16, 0)
-
-[node name="ingredient_spot2" type="Node2D" parent="." index="5" unique_id=518238895]
 position = Vector2(-16, 0)

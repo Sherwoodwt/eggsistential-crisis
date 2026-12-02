@@ -19,7 +19,7 @@ func can_place(ingredient: Ingredient) -> bool:
 func _on_placed():
 	var bread = self.ingredient as Bread
 	bread.sprite.texture = wrapping
-	bread.global_scale = global_scale
+	#bread.global_scale = global_scale
 	for ing in bread.ingredients:
 		ing.visible = ing == bread
 

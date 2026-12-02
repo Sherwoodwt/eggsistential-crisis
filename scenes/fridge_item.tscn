@@ -32,8 +32,14 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 text = "qwWEQRAERT"
 
+[node name="WillTake" type="Label" parent="Hbox" unique_id=1082562609]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83137256, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "-34"
+
 [node name="Quantity" type="Label" parent="Hbox" unique_id=2053434422]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-text = "x / X"
+text = "X"

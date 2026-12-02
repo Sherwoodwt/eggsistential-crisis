@@ -55,15 +55,17 @@ func toggle_prepping(prepping: bool):
 		if ing != self:
 			ing.position = ingredient_spot.position if prepping else Vector2.ZERO
 
-func add_ingredient(ingredient: Ingredient):
+func add_ingredient(ingredient: Ingredient, no_variance: bool = false):
 	ingredients.push_back(ingredient)
 	ingredient.reparent(ingredient_spot)
-	var random_variance := Vector2(randf_range(-VARIANCE, VARIANCE), randf_range(-VARIANCE, VARIANCE))
+	var random_variance := Vector2.ZERO
+	if not no_variance:
+		random_variance = Vector2(randf_range(-VARIANCE, VARIANCE), randf_range(-VARIANCE, VARIANCE))
 	ingredient.global_position = ingredient_spot.global_position + random_variance
 	ingredient.z_index = 1
 	if cooking and ingredient.cook_methods.find_custom(func(c): return c.cooker == "bread"):
 		ingredient.cook("bread")
-		ingredient.done_cookin.connect(func(i): add_ingredient(i))
+		ingredient.done_cookin.connect(func(i): add_ingredient(i, true))
 
 # copies ingredients from self to to
 func copy_ingredients(to: Bread) -> void:

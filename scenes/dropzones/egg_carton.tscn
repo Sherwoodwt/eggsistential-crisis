@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b3m1q45tufqcj"]
+
+[ext_resource type="PackedScene" uid="uid://bhuknbsq0bggq" path="res://scenes/dropzones/ingredient_container.tscn" id="1_rhgpf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pavu"]
+size = Vector2(90, 81)
+
+[node name="EggCarton" unique_id=1394619472 instance=ExtResource("1_rhgpf")]
+refill_amount = 12
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+position = Vector2(0, -4.500002)
+shape = SubResource("RectangleShape2D_1pavu")

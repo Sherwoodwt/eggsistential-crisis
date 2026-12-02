@@ -45,6 +45,7 @@ func done_cookin(result: Ingredient):
 	ingredient = result
 	progress.hide()
 	highlight.visible = ingredient.is_edible
+	ingredient.done_cookin.connect(done_cookin)
 	ingredient.cook(self.id)
 	progress.max_value = ingredient.timer.wait_time
 
@@ -68,5 +69,5 @@ func set_ingredient(ing: Ingredient):
 func _reset_connection(target_signal: Signal) -> void:
 	for connection in target_signal.get_connections():
 		var caller := (connection["callable"] as Callable).get_object() 
-		if caller is Cooker and caller.id == self.id:
+		if caller is Cooker and caller == self:
 			target_signal.disconnect(connection["callable"])

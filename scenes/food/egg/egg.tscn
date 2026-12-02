@@ -27,7 +27,8 @@ cook_time = 0.1
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5yv1l"]
-radius = 11.0
+radius = 18.0
+height = 50.0
 
 [node name="Egg" unique_id=579245693 instance=ExtResource("1_t62lf")]
 cook_methods = Array[ExtResource("2_6phm8")]([SubResource("Resource_l64r8"), SubResource("Resource_fse4d")])

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bava8d2dl0ff1" path="res://sprites/burnt_fried_egg.png" id="2_odwr8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_odwr8"]
-radius = 17.029387
+radius = 26.019224
 
 [node name="BurntEgg" unique_id=579245693 instance=ExtResource("1_odwr8")]
 id = "burnt_egg"

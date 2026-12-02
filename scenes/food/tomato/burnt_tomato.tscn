@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_jmhup"]
 [ext_resource type="Texture2D" uid="uid://2nokkm1o0tjd" path="res://sprites/tomato_slice_overcooked.png" id="2_cfnp7"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nrnsd"]
+radius = 25.0
+height = 50.0
+
 [node name="BurntTomato" unique_id=579245693 instance=ExtResource("1_jmhup")]
 id = "burnt_tomato"
 label = "Tom Burnt"
@@ -12,3 +16,7 @@ icon_sprite = ExtResource("2_cfnp7")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_cfnp7")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+position = Vector2(-2, -2)
+shape = SubResource("CapsuleShape2D_nrnsd")

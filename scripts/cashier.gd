@@ -25,7 +25,6 @@ func do_action():
 		animator.hide()
 		# TODO: Money transaction here
 		var price := ticket.get_price()
-		Globals.money += price
 		var text := ""
 		var score := ticket.sandwich_match_score
 		var color := Color.GREEN
@@ -51,6 +50,7 @@ func do_action():
 			sound = fail_sound
 			price = 0 # override price to 0
 		
+		Globals.money += price
 		var log = "%s" % text
 		if score > -5:
 			speech_spot.add_child(GuiLogger.print("$%.2f" % price))

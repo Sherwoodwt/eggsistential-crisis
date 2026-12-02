@@ -26,6 +26,7 @@ visible = false
 visible = false
 modulate = Color(1, 1, 1, 0.6862745)
 material = SubResource("ShaderMaterial_5yv1l")
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("4_wbbka")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2130142318]

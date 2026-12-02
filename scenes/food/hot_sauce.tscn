@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://cjf1xf3prfcb1" path="res://sprites/hot_sauce_last.png" id="5_snlqo"]
 [ext_resource type="Texture2D" uid="uid://dk1xr4vngo6ls" path="res://sprites/hot_sauce_empty.png" id="6_wspwu"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k1ken"]
+size = Vector2(22, 48)
+
 [node name="HotSauce" unique_id=579245693 instance=ExtResource("1_t8m4s")]
 id = "hot_sauce"
 label = "Hot Sauce"
@@ -20,3 +23,9 @@ full_container_sprite = ExtResource("2_k1ken")
 half_container_sprite = ExtResource("4_njitl")
 last_container_sprite = ExtResource("5_snlqo")
 empty_container_sprite = ExtResource("6_wspwu")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("2_k1ken")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_k1ken")

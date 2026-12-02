@@ -4,22 +4,30 @@
 [ext_resource type="PackedScene" uid="uid://s426u62r6glt" path="res://scenes/dropzones/dropzone.tscn" id="1_u5mfx"]
 [ext_resource type="Texture2D" uid="uid://dbud3xiu1aw4b" path="res://sprites/container.png" id="2_v0rxn"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ag2yw"]
+size = Vector2(90, 48)
+
 [node name="IngredientContainer" unique_id=1394619472 instance=ExtResource("1_u5mfx")]
-scale = Vector2(1.4, 1.4)
 script = ExtResource("1_coqhe")
-capacity = 24
-amount = 24
+capacity = 12
+amount = 12
+refill_amount = 6
 ingredient_scene = null
 id = "container"
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+position = Vector2(0, -21)
 scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_ag2yw")
 
 [node name="Highlight" parent="." index="1" unique_id=624597074]
-scale = Vector2(3, 3)
+scale = Vector2(4, 4)
 autoplay = ""
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="2" unique_id=1352951151]
-position = Vector2(0, -4)
-scale = Vector2(2, 2)
+position = Vector2(-1.4285715, -2.857143)
+scale = Vector2(3, 3)
 texture = ExtResource("2_v0rxn")
+
+[node name="HoverAnimation" parent="." index="3" unique_id=1775807012]
+scale = Vector2(2, 2)

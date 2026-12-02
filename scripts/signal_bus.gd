@@ -16,4 +16,5 @@ signal ticket_ready(ticket: Ticket)
 signal customer_expired(customer: Customer)
 signal ticket_expired(ticket: Ticket)
 signal lose
+signal go_to_score
 signal quit

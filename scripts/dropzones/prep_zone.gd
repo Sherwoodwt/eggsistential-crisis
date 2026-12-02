@@ -1,6 +1,8 @@
 class_name PrepZone
 extends Dropzone
 
+@onready var ingredient_list: Ticket = $IngredientList
+
 func can_place(ing: Ingredient) -> bool:
 	if !ingredient:
 		return !ing.is_sauce
@@ -13,6 +15,17 @@ func set_ingredient(ingredient: Ingredient):
 	else:
 		self.ingredient = ingredient
 	ingredient.dropzone = self
+
+func _on_mouse_entered():
+	super()
+	if ingredient is Bread and not currently_held:
+		ingredient_list.show()
+		ingredient_list.set_sandwich(ingredient)
+
+func _on_mouse_exited():
+	super()
+	ingredient_list.hide()
+	ingredient_list.clear_sandwich()
 
 func _ready():
 	super()

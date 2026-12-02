@@ -29,3 +29,6 @@ texture = ExtResource("2_ip6a0")
 
 [node name="Timer" parent="." index="1" unique_id=1188006534]
 wait_time = 0.1
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+position = Vector2(-1, 3)

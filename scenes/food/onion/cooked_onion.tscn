@@ -14,6 +14,10 @@ cook_time = 10.0
 finish_sound = ExtResource("4_2sqhn")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ngpi"]
+radius = 23.0
+height = 46.0
+
 [node name="CookedOnion" unique_id=579245693 instance=ExtResource("1_bjxmt")]
 cook_methods = Array[ExtResource("2_b8lx6")]([SubResource("Resource_8ool0")])
 id = "cooked_onion"
@@ -27,3 +31,6 @@ similar_ingredients = Array[String](["crispy_onion", "onion"])
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_impdh")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("CapsuleShape2D_5ngpi")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmqcy53ub07a5"]
 
 [ext_resource type="Script" uid="uid://cmtbpud7bm7pq" path="res://scripts/menus/main_menu.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://hkm84mj3o8sh" path="res://scripts/menus/fail_screen.gd" id="3_lnu2h"]
 
 [node name="Game" type="Node2D" unique_id=1280515239]
 script = ExtResource("1_uwrxv")
@@ -48,11 +49,15 @@ grow_vertical = 2
 layout_mode = 2
 text = "New Game"
 
+[node name="Button3" type="Button" parent="CanvasLayer/MainMenu/VBoxContainer" unique_id=1849098622]
+layout_mode = 2
+text = "High Scores"
+
 [node name="Button2" type="Button" parent="CanvasLayer/MainMenu/VBoxContainer" unique_id=1733232542]
 layout_mode = 2
 text = "Quit"
 
-[node name="FailScreen" type="Control" parent="CanvasLayer" unique_id=1526362074]
+[node name="ScoreScreen" type="Control" parent="CanvasLayer" unique_id=1526362074]
 process_mode = 3
 visible = false
 top_level = true
@@ -63,7 +68,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/FailScreen" unique_id=1113742389]
+[node name="Label" type="Label" parent="CanvasLayer/ScoreScreen" unique_id=1113742389]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -74,10 +79,26 @@ offset_right = 286.0
 offset_bottom = 131.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 64
-text = "Failed"
+text = "High Scores"
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/FailScreen" unique_id=181501052]
+[node name="Panel" type="Panel" parent="CanvasLayer/ScoreScreen" unique_id=301500728]
+propagate_maximum_size = true
+layout_mode = 1
+offset_left = 307.5
+offset_top = 212.75
+offset_right = 844.5
+offset_bottom = 435.25
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/ScoreScreen/Panel" unique_id=1099596050]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ScoreScreen" unique_id=181501052]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -91,6 +112,79 @@ offset_bottom = 252.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="CanvasLayer/FailScreen/VBoxContainer" unique_id=509667323]
+[node name="Button" type="Button" parent="CanvasLayer/ScoreScreen/VBoxContainer" unique_id=509667323]
 layout_mode = 2
 text = "Back to Menu"
+
+[node name="FailScreen" type="Control" parent="CanvasLayer" unique_id=252441752]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_lnu2h")
+
+[node name="Label" type="Label" parent="CanvasLayer/FailScreen" unique_id=428930250]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -285.0
+offset_top = 43.0
+offset_right = 286.0
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "Failed"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/FailScreen" unique_id=580155813]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -97.0
+offset_right = 19.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "$3000"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/FailScreen" unique_id=1459040112]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = -15.5
+offset_right = 187.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/FailScreen" unique_id=1713916280]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.0
+offset_top = 212.0
+offset_right = 57.0
+offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/FailScreen/VBoxContainer" unique_id=1539993217]
+layout_mode = 2
+text = "Enter"

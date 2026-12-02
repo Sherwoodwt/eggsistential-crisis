@@ -92,7 +92,7 @@ func _input(event: InputEvent) -> void:
 		var dropzone = dropzones[i] as Dropzone if i >= 0 else null
 		if dropzone:
 			ingredient.reparent(dropzone)
-			ingredient.scale = dropzone.scale
+			#ingredient.scale = dropzone.scale
 			ingredient.global_position = dropzone.global_position
 			dropzone.set_ingredient(ingredient)
 			dropzone.placed.emit()

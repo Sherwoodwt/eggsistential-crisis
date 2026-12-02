@@ -3,6 +3,7 @@ extends PanelContainer
 
 @onready var icon: TextureRect = $Hbox/TextureRect
 @onready var label: Label = $Hbox/Name
+@onready var will_take_amount: Label = $Hbox/WillTake
 @onready var quantity: Label = $Hbox/Quantity
 
 @export var container: IngredientContainer
@@ -31,7 +32,7 @@ func _on_mouse_exited():
 func _input(event: InputEvent) -> void:
 	if disabled: return
 	if entered and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		container.amount = min(container.amount + (container.capacity / 2), container.capacity)
+		container.refill()
 		_update_text()
 
 func _check_update(container: IngredientContainer):
@@ -42,7 +43,9 @@ func _update_text():
 	var diff = container.capacity - container.amount
 	icon.texture = _ingredient.icon_sprite
 	label.text = _ingredient.label
-	quantity.text = "%d / X" % diff
+	var will_take = min(container.refill_amount, container.capacity - container.amount)
+	will_take_amount.text = "-%d" % will_take
+	quantity.text = "Inf"
 	disabled = diff == 0
 	if disabled:
 		modulate = Color(modulate, .5)

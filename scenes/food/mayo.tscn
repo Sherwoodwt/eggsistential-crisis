@@ -8,7 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://c1kxgcgebdemu" path="res://sprites/mayo_container_last.png" id="6_22loq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5yv1l"]
-radius = 11.0
+radius = 20.0
+height = 42.0
 
 [node name="Mayo" unique_id=579245693 instance=ExtResource("1_plo38")]
 id = "mayo"
@@ -22,8 +23,9 @@ full_container_sprite = ExtResource("2_hksnw")
 half_container_sprite = ExtResource("5_plo38")
 last_container_sprite = ExtResource("6_22loq")
 
-[node name="CollisionShape2D" parent="." index="1" unique_id=288463560]
-shape = SubResource("CapsuleShape2D_5yv1l")
-
-[node name="Sprite2D" parent="." index="2" unique_id=1397792290]
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_yo0g6")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_5yv1l")

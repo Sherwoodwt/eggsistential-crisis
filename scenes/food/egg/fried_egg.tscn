@@ -15,7 +15,7 @@ finish_sound = ExtResource("4_tc3t7")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5yv1l"]
-radius = 15.033297
+radius = 23.021729
 
 [node name="FriedEgg" unique_id=579245693 instance=ExtResource("1_gbq58")]
 cook_methods = Array[ExtResource("2_gbq58")]([SubResource("Resource_6phm8")])

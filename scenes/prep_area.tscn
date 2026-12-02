@@ -8,29 +8,30 @@
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1241310325]
 modulate = Color(0.7529412, 0.74509805, 0.74509805, 1)
-scale = Vector2(256, 128)
+position = Vector2(-5.841255e-06, -1.0728836e-06)
+scale = Vector2(360, 180)
 texture = SubResource("CanvasTexture_l64r8")
 
 [node name="PrepZone" parent="." unique_id=1394619472 instance=ExtResource("1_0apxy")]
-position = Vector2(-96, -32)
+position = Vector2(-135, -45)
 
 [node name="PrepZone2" parent="." unique_id=327790341 instance=ExtResource("1_0apxy")]
-position = Vector2(-96, 32)
+position = Vector2(-135, 45)
 
 [node name="PrepZone3" parent="." unique_id=1561336360 instance=ExtResource("1_0apxy")]
-position = Vector2(-32, -32)
+position = Vector2(-45, -45)
 
 [node name="PrepZone4" parent="." unique_id=736426165 instance=ExtResource("1_0apxy")]
-position = Vector2(-32, 32)
+position = Vector2(-45, 45)
 
 [node name="PrepZone5" parent="." unique_id=174636996 instance=ExtResource("1_0apxy")]
-position = Vector2(32, -32)
+position = Vector2(45, -45)
 
 [node name="PrepZone6" parent="." unique_id=1927539072 instance=ExtResource("1_0apxy")]
-position = Vector2(32, 32)
+position = Vector2(45, 45)
 
 [node name="PrepZone7" parent="." unique_id=790399975 instance=ExtResource("1_0apxy")]
-position = Vector2(96, -32)
+position = Vector2(135, -45)
 
 [node name="PrepZone8" parent="." unique_id=1351946084 instance=ExtResource("1_0apxy")]
-position = Vector2(96, 32)
+position = Vector2(135, 45)
