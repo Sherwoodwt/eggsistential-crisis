@@ -174,14 +174,14 @@ scale = Vector2(178, 87)
 texture = SubResource("CanvasTexture_w1l53")
 
 [node name="EggCarton" parent="." unique_id=1624508887 instance=ExtResource("26_m2k7s")]
-position = Vector2(-384, 196)
+position = Vector2(-384, 199)
 ingredient_scene = ExtResource("29_ffiuj")
 
 [node name="EggBowl" parent="." unique_id=831779814 instance=ExtResource("30_e5qi5")]
-position = Vector2(-474, 196)
+position = Vector2(-474, 199)
 
 [node name="Fridge" parent="." unique_id=845141967 node_paths=PackedStringArray("containers") instance=ExtResource("28_j5kjo")]
-position = Vector2(-474, 284)
+position = Vector2(-480, 282)
 item_scene = ExtResource("35_16ywg")
 containers = [NodePath("../EggCarton"), NodePath("../Meat2"), NodePath("../Bread2"), NodePath("../Cheese"), NodePath("../Tomato"), NodePath("../Onion"), NodePath("../Mayo"), NodePath("../HotSauce")]
 

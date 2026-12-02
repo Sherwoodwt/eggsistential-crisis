@@ -54,3 +54,7 @@ scale = Vector2(0.04, 0.295)
 fill_mode = 3
 texture_under = ExtResource("6_kogu8")
 texture_progress = ExtResource("7_63qpi")
+
+[node name="Dull" parent="." index="5" unique_id=339949395]
+position = Vector2(8.6426735e-07, 5.9604645e-08)
+scale = Vector2(90, 89.99999)

@@ -64,6 +64,10 @@ position = Vector2(0, -5)
 emitting = false
 process_material = SubResource("ParticleProcessMaterial_l64r8")
 
-[node name="AudioStreamPlayer2D" parent="." index="5" unique_id=2130142318]
+[node name="Dull" parent="." index="5" unique_id=339949395]
+position = Vector2(-2.3841858e-06, -2.3841858e-06)
+scale = Vector2(89.99999, 89.99999)
+
+[node name="AudioStreamPlayer2D" parent="." index="6" unique_id=2130142318]
 stream = ExtResource("5_obhj3")
 volume_db = -11.361

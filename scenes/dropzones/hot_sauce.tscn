@@ -18,3 +18,7 @@ shape = SubResource("RectangleShape2D_pwp7i")
 [node name="Sprite2D" parent="." index="2" unique_id=1352951151]
 position = Vector2(0, -1)
 texture = ExtResource("3_w242y")
+
+[node name="Dull" parent="." index="4" unique_id=339949395]
+position = Vector2(-4.7683716e-07, -1.0000005)
+scale = Vector2(30, 90)

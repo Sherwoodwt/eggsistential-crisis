@@ -32,13 +32,19 @@ func _ready():
 	timer.timeout.connect(finish_cookin)
 	sprite.texture = placed_sprite
 
-func cook(cook_method: String):
+func get_method(cook_method: String) -> CookMethod:
 	var i = cook_methods.find_custom(func(c): return c.cooker == cook_method)
 	if i < 0:
+		return null
+	return cook_methods[i]
+
+func cook(cook_method: String):
+	var m := get_method(cook_method)
+	if not m:
 		timer.stop()
 		return
-	var same := method == cook_methods[i]
-	method = cook_methods[i]
+	var same := method == m
+	method = m
 	if not same:
 		timer.wait_time = method.cook_time
 		timer.start()

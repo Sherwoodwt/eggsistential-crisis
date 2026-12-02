@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://23knctddjng5" path="res://scenes/highlight.tscn" id="5_npr5r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
-size = Vector2(32, 32)
+size = Vector2(28.214283, 27.142857)
 
 [node name="Fridge" type="Area2D" unique_id=845141967]
 script = ExtResource("1_husjh")
@@ -17,6 +17,7 @@ highlight_sprite = ExtResource("3_c4248")
 open_sprite = ExtResource("4_i0i1l")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1942458839]
+position = Vector2(0.5000007, -0.99999905)
 scale = Vector2(2.8, 2.8)
 shape = SubResource("RectangleShape2D_5yv1l")
 
@@ -25,7 +26,7 @@ visible = false
 scale = Vector2(3.5, 3.5)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2058345994]
-scale = Vector2(2.8, 2.8)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("1_ipvyg")
 
 [node name="Menu" type="NinePatchRect" parent="." unique_id=1448388385]

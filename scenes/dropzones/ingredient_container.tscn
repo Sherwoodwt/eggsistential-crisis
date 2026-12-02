@@ -31,3 +31,7 @@ texture = ExtResource("2_v0rxn")
 
 [node name="HoverAnimation" parent="." index="3" unique_id=1775807012]
 scale = Vector2(2, 2)
+
+[node name="Dull" parent="." index="4" unique_id=339949395]
+position = Vector2(-5.2452087e-06, -22.5)
+scale = Vector2(89.99999, 49)

@@ -14,6 +14,14 @@ func can_place(ing: Ingredient) -> bool:
 	if not ingredient and index >= 0:
 		return true
 	return ingredient is Bread and ing is not Bread
+
+func _on_ingredient_grabbed(ing: Ingredient):
+	super(ing)
+	var method = ing.get_method(self.id)
+	if ingredient is Bread:
+		method = ing.get_method("bread") # TODO: Scream
+	if not method or method.alternative:
+		dull.show()
   
 func _ready():
 	super()

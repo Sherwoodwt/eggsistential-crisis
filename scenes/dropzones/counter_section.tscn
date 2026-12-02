@@ -26,3 +26,7 @@ offset_right = -1.0
 offset_bottom = -16.0
 time = 0.0
 for_order = false
+
+[node name="Dull" parent="." index="4" unique_id=339949395]
+position = Vector2(-4.7683716e-07, -4.7683716e-07)
+scale = Vector2(42, 42)

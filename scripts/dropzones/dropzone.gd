@@ -8,6 +8,7 @@ signal moved(previous: Dropzone) # item moved away from this zone, includes refe
 
 @onready var highlight: AnimatedSprite2D = $Highlight
 @onready var hover_animation: Sprite2D = $HoverAnimation
+@onready var dull: Node2D = $Dull
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 @export var id: String
@@ -21,14 +22,20 @@ var ingredient: Ingredient
 var currently_held: Ingredient
 
 func _ready():
-	SignalBus.ingredient_grabbed.connect(func(i): currently_held = i)
+	SignalBus.ingredient_grabbed.connect(_on_ingredient_grabbed)
 	SignalBus.ingredient_dropped.connect(_on_ingredient_dropped)
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 
+func _on_ingredient_grabbed(ing: Ingredient):
+	currently_held = ing
+	if not can_place(ing):
+		dull.show()
+
 func _on_ingredient_dropped():
 	currently_held = null
 	hover_animation.hide()
+	dull.hide()
 
 func _on_mouse_entered():
 	entered = true

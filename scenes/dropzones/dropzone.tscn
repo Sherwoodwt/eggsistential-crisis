@@ -12,6 +12,8 @@ size = Vector2(64, 64)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5yv1l"]
 shader = ExtResource("3_w64jn")
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_wbbka"]
+
 [node name="Dropzone" type="Area2D" unique_id=1394619472]
 script = ExtResource("1_b56ip")
 metadata/_custom_type_script = "uid://cgwon0x2yxwar"
@@ -28,6 +30,13 @@ modulate = Color(1, 1, 1, 0.6862745)
 material = SubResource("ShaderMaterial_5yv1l")
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("4_wbbka")
+
+[node name="Dull" type="Sprite2D" parent="." unique_id=339949395]
+visible = false
+modulate = Color(0.22670749, 0.22670749, 0.22670746, 0.4392157)
+z_index = 10
+scale = Vector2(64, 64)
+texture = SubResource("CanvasTexture_wbbka")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2130142318]
 stream = ExtResource("5_wbbka")
