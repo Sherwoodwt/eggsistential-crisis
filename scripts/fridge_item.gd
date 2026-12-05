@@ -7,6 +7,8 @@ extends PanelContainer
 @onready var quantity: Label = $Hbox/Quantity
 
 @export var container: IngredientContainer
+@export var ingredient_scene: PackedScene # could be different than container
+@export var prep_zone: CuttingBoard # if set, put ingredient here instead. Block if occupied. NOT A REAL prep_zone, RENAME THOSE
 
 var _ingredient: Ingredient
 var disabled: bool
@@ -16,7 +18,7 @@ func _ready():
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	SignalBus.ingredient_used.connect(_check_update)
-	_ingredient = container.ingredient_scene.instantiate()
+	_ingredient = ingredient_scene.instantiate()
 	_update_text()
 
 func _on_mouse_entered():
@@ -32,8 +34,15 @@ func _on_mouse_exited():
 func _input(event: InputEvent) -> void:
 	if disabled: return
 	if entered and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		container.refill()
-		_update_text()
+		if prep_zone:
+			if not prep_zone.ingredient:
+				var inst := ingredient_scene.instantiate() as Ingredient
+				add_child(inst)
+				prep_zone.container = container
+				prep_zone.place_ingredient(inst)
+		else:
+			container.refill()
+			_update_text()
 
 func _check_update(container: IngredientContainer):
 	if self.container == container:

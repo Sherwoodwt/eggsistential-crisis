@@ -98,13 +98,8 @@ func _input(event: InputEvent) -> void:
 		var i = dropzones.find_custom(func(d): return d.can_place(ingredient))
 		var dropzone = dropzones[i] as Dropzone if i >= 0 else null
 		if dropzone:
-			ingredient.reparent(dropzone)
-			#ingredient.scale = dropzone.scale
-			ingredient.global_position = dropzone.global_position
-			dropzone.set_ingredient(ingredient)
-			dropzone.placed.emit()
+			dropzone.place_ingredient(ingredient)
 			moved.emit(self)
-			SignalBus.ingredient_dropped.emit()
 		else:
 			ingredient.global_position = global_position
 			ingredient.z_index = 0
@@ -116,3 +111,11 @@ func _input(event: InputEvent) -> void:
 		#ingredient.global_position = global_position
 		#ingredient.sprite = 0
 		#dropped.emit()
+
+func place_ingredient(ingredient: Ingredient):
+	ingredient.reparent(self)
+	#ingredient.scale = self.scale
+	ingredient.global_position = self.global_position
+	self.set_ingredient(ingredient)
+	self.placed.emit()
+	SignalBus.ingredient_dropped.emit()

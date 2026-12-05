@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c8n7porxvxop6"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_pltcx"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_5d7aw"]
+[ext_resource type="Texture2D" uid="uid://t5ouvi7a4sgq" path="res://sprites/tomato_slice_3.png" id="2_qswoa"]
+[ext_resource type="PackedScene" uid="uid://brtrfgu7j7y3s" path="res://scenes/food/tomato/tomato_sliced_4.tscn" id="3_igycu"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="4_krtam"]
+
+[sub_resource type="Resource" id="Resource_dbodg"]
+script = ExtResource("2_5d7aw")
+cooked_ingredient = ExtResource("3_igycu")
+cooker = "knife"
+finish_sound = ExtResource("4_krtam")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5d7aw"]
+size = Vector2(64, 64)
+
+[node name="TomatoSliced3" unique_id=579245693 instance=ExtResource("1_pltcx")]
+cook_methods = Array[ExtResource("2_5d7aw")]([SubResource("Resource_dbodg")])
+id = "tomato_sliced_3"
+label = "Tomato"
+hover_sprite = ExtResource("2_qswoa")
+placed_sprite = ExtResource("2_qswoa")
+icon_sprite = ExtResource("2_qswoa")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+position = Vector2(-14, 9)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_qswoa")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_5d7aw")

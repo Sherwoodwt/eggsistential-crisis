@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmqcy53ub07a5"]
 
 [ext_resource type="Script" uid="uid://cmtbpud7bm7pq" path="res://scripts/menus/main_menu.gd" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://dey1b4dr40a2d" path="res://sprites/title_card.png" id="2_lnu2h"]
 [ext_resource type="Script" uid="uid://hkm84mj3o8sh" path="res://scripts/menus/fail_screen.gd" id="3_lnu2h"]
 
 [node name="Game" type="Node2D" unique_id=1280515239]
@@ -17,33 +18,28 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/MainMenu" unique_id=183986570]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MainMenu" unique_id=1247328522]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -285.0
-offset_top = 43.0
-offset_right = 286.0
-offset_bottom = 131.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 64
-text = "Eggsistential Crisis"
-horizontal_alignment = 1
+grow_vertical = 2
+texture = ExtResource("2_lnu2h")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MainMenu" unique_id=1991267460]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+anchor_bottom = 1.0
+offset_left = 223.0
+offset_top = -137.0
+offset_right = 322.0
+offset_bottom = -36.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 
 [node name="Button" type="Button" parent="CanvasLayer/MainMenu/VBoxContainer" unique_id=963351453]
 layout_mode = 2

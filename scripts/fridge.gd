@@ -10,14 +10,15 @@ extends Area2D
 @export var highlight_sprite: Texture2D
 @export var open_sprite: Texture2D
 @export var item_scene: PackedScene
-@export var containers: Array[IngredientContainer]
 
 var entered: bool
 var opened: bool
+var _items: Array[FridgeItem]
 
 func _ready():
+	for child in row_container.get_children():
+		_items.append(child as FridgeItem)
 	sprite.texture = closed_sprite
-	_build_rows()
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	SignalBus.ingredient_used.connect(_check_empties)
@@ -33,8 +34,8 @@ func _on_mouse_exited() -> void:
 		sprite.texture = closed_sprite
 
 func _check_empties(c: IngredientContainer):
-	for container in containers:
-		highlight.visible = container.amount == 0
+	for item in _items:
+		highlight.visible = item.container.amount == 0
 
 func _input(event: InputEvent) -> void:
 	if entered and Input.is_action_just_pressed("click"):
@@ -45,9 +46,3 @@ func _input(event: InputEvent) -> void:
 		opened = false
 		sprite.texture = closed_sprite
 		menu.hide()
-
-func _build_rows():
-	for c in containers:
-		var item := item_scene.instantiate() as FridgeItem
-		item.container = c
-		row_container.add_child(item)

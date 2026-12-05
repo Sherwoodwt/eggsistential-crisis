@@ -28,19 +28,28 @@
 [ext_resource type="PackedScene" uid="uid://b3m1q45tufqcj" path="res://scenes/dropzones/egg_carton.tscn" id="26_m2k7s"]
 [ext_resource type="PackedScene" uid="uid://bhuknbsq0bggq" path="res://scenes/dropzones/ingredient_container.tscn" id="27_3d88f"]
 [ext_resource type="PackedScene" uid="uid://ddsnxiwns2guq" path="res://scenes/food/bacon/raw_bacon.tscn" id="28_5y2qq"]
-[ext_resource type="PackedScene" uid="uid://bfd50qvog3wo7" path="res://scenes/fridge.tscn" id="28_j5kjo"]
 [ext_resource type="PackedScene" uid="uid://iol6wwxsgbtg" path="res://scenes/food/egg/egg.tscn" id="29_ffiuj"]
+[ext_resource type="Script" uid="uid://bt261aoxnyex3" path="res://scripts/fridge.gd" id="29_jfjvf"]
 [ext_resource type="PackedScene" uid="uid://cq8su4nwlrp4q" path="res://scenes/dropzones/egg_bowl.tscn" id="30_e5qi5"]
 [ext_resource type="PackedScene" uid="uid://c4lh0euny4drh" path="res://scenes/dropzones/hot_sauce.tscn" id="30_ggshf"]
+[ext_resource type="Texture2D" uid="uid://cc8buwwqmv4fp" path="res://sprites/freezer.png" id="30_wpbe2"]
 [ext_resource type="PackedScene" uid="uid://dnctu2rg73guj" path="res://scenes/dropzones/trash.tscn" id="31_6ba37"]
+[ext_resource type="Texture2D" uid="uid://l8ytwfhteqq" path="res://sprites/freezer_highlight.png" id="31_iw6wy"]
+[ext_resource type="Texture2D" uid="uid://djeqd8g8wnrmd" path="res://sprites/freezer_open.png" id="32_c8lg5"]
 [ext_resource type="PackedScene" uid="uid://bekijt06egs6s" path="res://scenes/customer_window.tscn" id="32_mx7y2"]
+[ext_resource type="PackedScene" uid="uid://cxyso3ve5d14g" path="res://scenes/dropzones/cutting_board.tscn" id="32_ppkft"]
 [ext_resource type="Script" uid="uid://dttpywie2j1cp" path="res://scripts/customer_generator.gd" id="33_1lii2"]
 [ext_resource type="PackedScene" uid="uid://b8sgy0g0kpeg8" path="res://scenes/customer.tscn" id="34_dd4ty"]
+[ext_resource type="PackedScene" uid="uid://23knctddjng5" path="res://scenes/highlight.tscn" id="34_hn3sa"]
 [ext_resource type="PackedScene" uid="uid://bxavyvahq3ttp" path="res://scenes/fridge_item.tscn" id="35_16ywg"]
+[ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="35_lhjoq"]
 [ext_resource type="Texture2D" uid="uid://mvb5org2cu4a" path="res://sprites/witch.png" id="35_phwb7"]
 [ext_resource type="Texture2D" uid="uid://bjkqojhx7iveh" path="res://sprites/monk.png" id="36_imbu8"]
+[ext_resource type="PackedScene" uid="uid://b1hr3p4rrtflp" path="res://scenes/food/cheese/whole_cheese.tscn" id="36_jfjvf"]
+[ext_resource type="PackedScene" uid="uid://8r6gphw6215d" path="res://scenes/food/tomato/whole_tomato.tscn" id="36_wpbe2"]
 [ext_resource type="Texture2D" uid="uid://bykn72scj0dw5" path="res://sprites/robinhood.png" id="37_6mohm"]
 [ext_resource type="Texture2D" uid="uid://dynlnt0p4614k" path="res://sprites/king_arthur.png" id="38_n5f0a"]
+[ext_resource type="PackedScene" uid="uid://cf3fl8s04lndj" path="res://scenes/food/onion/whole_onion.tscn" id="38_wpbe2"]
 [ext_resource type="Texture2D" uid="uid://btsda6raxy14m" path="res://sprites/cyclops.png" id="39_w02cq"]
 [ext_resource type="Texture2D" uid="uid://dknpbbcbyom35" path="res://sprites/ugly_duckling.png" id="40_n343i"]
 [ext_resource type="Texture2D" uid="uid://dbhh8udxn7t5x" path="res://sprites/toothfairy.png" id="41_qp8qj"]
@@ -52,6 +61,9 @@
 [sub_resource type="CanvasTexture" id="CanvasTexture_5yv1l"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_w1l53"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(28.214283, 27.142857)
 
 [node name="MainArea" type="Node2D" unique_id=1126588430]
 script = ExtResource("1_ws57a")
@@ -173,6 +185,12 @@ position = Vector2(-429.00003, 199.5)
 scale = Vector2(178, 87)
 texture = SubResource("CanvasTexture_w1l53")
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=699681504]
+modulate = Color(0.7178608, 0.6502605, 0.5815631, 1)
+position = Vector2(476.74997, 126.375)
+scale = Vector2(196.50002, 228.75)
+texture = SubResource("CanvasTexture_w1l53")
+
 [node name="EggCarton" parent="." unique_id=1624508887 instance=ExtResource("26_m2k7s")]
 position = Vector2(-384, 199)
 ingredient_scene = ExtResource("29_ffiuj")
@@ -180,10 +198,158 @@ ingredient_scene = ExtResource("29_ffiuj")
 [node name="EggBowl" parent="." unique_id=831779814 instance=ExtResource("30_e5qi5")]
 position = Vector2(-474, 199)
 
-[node name="Fridge" parent="." unique_id=845141967 node_paths=PackedStringArray("containers") instance=ExtResource("28_j5kjo")]
+[node name="Fridge" type="Area2D" parent="." unique_id=845141967]
 position = Vector2(-480, 282)
+script = ExtResource("29_jfjvf")
+closed_sprite = ExtResource("30_wpbe2")
+highlight_sprite = ExtResource("31_iw6wy")
+open_sprite = ExtResource("32_c8lg5")
 item_scene = ExtResource("35_16ywg")
-containers = [NodePath("../EggCarton"), NodePath("../Meat2"), NodePath("../Bread2"), NodePath("../Cheese"), NodePath("../Tomato"), NodePath("../Onion"), NodePath("../Mayo"), NodePath("../HotSauce")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fridge" unique_id=1942458839]
+position = Vector2(0.5000007, -0.99999905)
+scale = Vector2(2.8, 2.8)
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="Highlight" parent="Fridge" unique_id=624597074 instance=ExtResource("34_hn3sa")]
+visible = false
+scale = Vector2(3.5, 3.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fridge" unique_id=2058345994]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("30_wpbe2")
+
+[node name="Menu" type="NinePatchRect" parent="Fridge" unique_id=1448388385]
+visible = false
+z_index = 10
+z_as_relative = false
+offset_left = -46.0
+offset_top = -243.0
+offset_right = 158.0
+offset_bottom = -40.87915
+texture = ExtResource("35_lhjoq")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Fridge/Menu" unique_id=1368634361]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 194.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Fridge/Menu/ScrollContainer" unique_id=557649757]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Fridge/Menu/ScrollContainer/MarginContainer" unique_id=521289908]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FridgeItem" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1795975125 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../EggCarton")
+ingredient_scene = ExtResource("29_ffiuj")
+
+[node name="FridgeItem2" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=541903428 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../Meat2")
+ingredient_scene = ExtResource("28_5y2qq")
+
+[node name="FridgeItem3" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=239714712 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../Bread2")
+ingredient_scene = ExtResource("10_6etr0")
+
+[node name="Fridge2" type="Area2D" parent="." unique_id=791325126]
+position = Vector2(533, 282)
+script = ExtResource("29_jfjvf")
+closed_sprite = ExtResource("30_wpbe2")
+highlight_sprite = ExtResource("31_iw6wy")
+open_sprite = ExtResource("32_c8lg5")
+item_scene = ExtResource("35_16ywg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fridge2" unique_id=717790890]
+position = Vector2(0.5000007, -0.99999905)
+scale = Vector2(2.8, 2.8)
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="Highlight" parent="Fridge2" unique_id=2094316631 instance=ExtResource("34_hn3sa")]
+visible = false
+scale = Vector2(3.5, 3.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Fridge2" unique_id=1427099267]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("30_wpbe2")
+
+[node name="Menu" type="NinePatchRect" parent="Fridge2" unique_id=1212988146]
+visible = false
+z_index = 10
+z_as_relative = false
+offset_left = -172.0
+offset_top = -238.0
+offset_right = 32.0
+offset_bottom = -35.87915
+texture = ExtResource("35_lhjoq")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Fridge2/Menu" unique_id=663518175]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 194.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Fridge2/Menu/ScrollContainer" unique_id=1030977982]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Fridge2/Menu/ScrollContainer/MarginContainer" unique_id=443147479]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FridgeItem" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1336253745 node_paths=PackedStringArray("container", "prep_zone") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../Cheese")
+ingredient_scene = ExtResource("36_jfjvf")
+prep_zone = NodePath("../../../../../../CuttingBoard")
+
+[node name="FridgeItem2" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1841764326 node_paths=PackedStringArray("container", "prep_zone") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../Tomato")
+ingredient_scene = ExtResource("36_wpbe2")
+prep_zone = NodePath("../../../../../../CuttingBoard")
+
+[node name="FridgeItem3" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=215535150 node_paths=PackedStringArray("container", "prep_zone") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../Onion")
+ingredient_scene = ExtResource("38_wpbe2")
+prep_zone = NodePath("../../../../../../CuttingBoard")
+
+[node name="FridgeItem4" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=780552216 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../Mayo")
+ingredient_scene = ExtResource("12_msh6b")
+
+[node name="FridgeItem5" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=194846818 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../HotSauce")
+ingredient_scene = ExtResource("13_y8gw5")
 
 [node name="Cheese" parent="." unique_id=777425780 instance=ExtResource("27_3d88f")]
 position = Vector2(62, 64)
@@ -202,7 +368,10 @@ position = Vector2(331.99997, 64)
 ingredient_scene = ExtResource("12_msh6b")
 
 [node name="HotSauce" parent="." unique_id=1331350026 instance=ExtResource("30_ggshf")]
-position = Vector2(408, 81)
+position = Vector2(407, 63)
+
+[node name="CuttingBoard" parent="." unique_id=2002262131 instance=ExtResource("32_ppkft")]
+position = Vector2(503, 169)
 
 [node name="Stove" parent="." unique_id=2106285633 instance=ExtResource("4_j5kjo")]
 position = Vector2(-160, 151)

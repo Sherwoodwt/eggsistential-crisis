@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dq2drac1rb6wi"]
+
+[ext_resource type="Script" uid="uid://e3d2i81w8qt2" path="res://scripts/tools/tool.gd" id="1_viixc"]
+[ext_resource type="Texture2D" uid="uid://dgtm0krqfkr6r" path="res://sprites/knife_sideways.png" id="2_viixc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l64r8"]
+size = Vector2(44, 15.375)
+
+[node name="Knife" type="Area2D" unique_id=1810075927]
+script = ExtResource("1_viixc")
+id = "knife"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1840795239]
+position = Vector2(-2, 7.6875)
+shape = SubResource("RectangleShape2D_l64r8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=590928081]
+z_index = 10
+position = Vector2(-25, 0)
+scale = Vector2(3, 3)
+texture = ExtResource("2_viixc")

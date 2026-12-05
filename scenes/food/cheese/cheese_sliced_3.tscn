@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c4l6344hj24mv"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_eyotg"]
+[ext_resource type="Texture2D" uid="uid://lp45c75rc1bt" path="res://sprites/cheese_slice_3.png" id="2_0wpkm"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_6pdr0"]
+[ext_resource type="PackedScene" uid="uid://cvbnsa5ror6w8" path="res://scenes/food/cheese/cheese_sliced_4.tscn" id="3_jhg2t"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="4_hf5rw"]
+
+[sub_resource type="Resource" id="Resource_gptg2"]
+script = ExtResource("2_6pdr0")
+cooked_ingredient = ExtResource("3_jhg2t")
+cooker = "knife"
+finish_sound = ExtResource("4_hf5rw")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_envw4"]
+size = Vector2(64, 64)
+
+[node name="CheeseSliced3" unique_id=579245693 instance=ExtResource("1_eyotg")]
+cook_methods = Array[ExtResource("2_6pdr0")]([SubResource("Resource_gptg2")])
+id = "cheese_sliced_3"
+label = "Cheese"
+hover_sprite = ExtResource("2_0wpkm")
+placed_sprite = ExtResource("2_0wpkm")
+icon_sprite = ExtResource("2_0wpkm")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+position = Vector2(-14, 9)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_0wpkm")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_envw4")

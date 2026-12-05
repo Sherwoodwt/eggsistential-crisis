@@ -1,23 +1,20 @@
 [gd_scene format=3 uid="uid://di5ujrudev4ja"]
 
 [ext_resource type="Script" uid="uid://uuxkriebs5wa" path="res://scripts/dropzones/cooker.gd" id="1_cxvxy"]
-[ext_resource type="PackedScene" uid="uid://s426u62r6glt" path="res://scenes/dropzones/dropzone.tscn" id="1_qt8fj"]
+[ext_resource type="PackedScene" uid="uid://cg5o3l8l3gplp" path="res://scenes/dropzones/tool_zone.tscn" id="1_ki4sc"]
 [ext_resource type="Texture2D" uid="uid://cfnmmar0qyfon" path="res://sprites/empty_health.png" id="3_gmac3"]
 [ext_resource type="AudioStream" uid="uid://fvjll7ql2j88" path="res://sounds/place.wav" id="4_ki4sc"]
 [ext_resource type="Texture2D" uid="uid://brmov1wu88jgi" path="res://sprites/full_health.png" id="4_obhj3"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="5_obhj3"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ki4sc"]
-size = Vector2(90, 90)
-
-[sub_resource type="Curve" id="Curve_j3umr"]
+[sub_resource type="Curve" id="Curve_dh1sd"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7919075, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_gmac3"]
-curve = SubResource("Curve_j3umr")
+curve = SubResource("Curve_dh1sd")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l64r8"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_27yhm"]
 particle_flag_disable_z = true
 direction = Vector3(0, -1, 0)
 spread = 8.0
@@ -29,19 +26,12 @@ scale_max = 8.0
 scale_curve = SubResource("CurveTexture_gmac3")
 color = Color(0.49747366, 0.49747366, 0.49747366, 1)
 
-[node name="StoveSection" unique_id=1394619472 instance=ExtResource("1_qt8fj")]
+[node name="StoveSection" unique_id=1394619472 instance=ExtResource("1_ki4sc")]
 script = ExtResource("1_cxvxy")
 cook_sound = ExtResource("5_obhj3")
 stack_sound = ExtResource("4_ki4sc")
-id = "stove"
 
-[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
-shape = SubResource("RectangleShape2D_ki4sc")
-
-[node name="Highlight" parent="." index="1" unique_id=624597074]
-scale = Vector2(3, 3)
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." index="2" unique_id=882331475]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." index="2" unique_id=435242603]
 visible = false
 anchors_preset = 4
 anchor_top = 0.5
@@ -57,16 +47,13 @@ fill_mode = 3
 texture_under = ExtResource("3_gmac3")
 texture_progress = ExtResource("4_obhj3")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4" unique_id=2115637438]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4" unique_id=1704098720]
 visible = false
 z_index = 2
-position = Vector2(0, -5)
+position = Vector2(0, -450)
+scale = Vector2(90, 90)
 emitting = false
-process_material = SubResource("ParticleProcessMaterial_l64r8")
-
-[node name="Dull" parent="." index="5" unique_id=339949395]
-position = Vector2(-2.3841858e-06, -2.3841858e-06)
-scale = Vector2(89.99999, 89.99999)
+process_material = SubResource("ParticleProcessMaterial_27yhm")
 
 [node name="AudioStreamPlayer2D" parent="." index="6" unique_id=2130142318]
 stream = ExtResource("5_obhj3")

@@ -38,7 +38,7 @@ func get_method(cook_method: String) -> CookMethod:
 		return null
 	return cook_methods[i]
 
-func cook(cook_method: String):
+func cook(cook_method: String) -> void:
 	var m := get_method(cook_method)
 	if not m:
 		timer.stop()

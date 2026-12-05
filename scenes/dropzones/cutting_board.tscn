@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cxyso3ve5d14g"]
+
+[ext_resource type="PackedScene" uid="uid://cg5o3l8l3gplp" path="res://scenes/dropzones/tool_zone.tscn" id="1_yanct"]
+[ext_resource type="Script" uid="uid://c518tfpfijvfs" path="res://scripts/dropzones/cutting_board.gd" id="2_macbj"]
+[ext_resource type="Texture2D" uid="uid://bt6cg8b35s0jr" path="res://sprites/cutting-board_with_knife.png" id="2_n7k83"]
+[ext_resource type="PackedScene" uid="uid://dq2drac1rb6wi" path="res://scenes/tools/knife.tscn" id="3_macbj"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_macbj"]
+load_path = "res://.godot/imported/cutting-board_with_knife.png-90b285ed65c2626ec4212e87bd969969.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pl1fj"]
+load_path = "res://.godot/imported/cutting-board.png-9d2ef5d0e15bcdbab0fa2177071959b3.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7k83"]
+size = Vector2(144, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_macbj"]
+size = Vector2(44, 5)
+
+[node name="CuttingBoard" unique_id=1394619472 instance=ExtResource("1_yanct")]
+script = ExtResource("2_macbj")
+knife_scene = ExtResource("3_macbj")
+with_knife_sprite = SubResource("CompressedTexture2D_macbj")
+no_knife_sprite = SubResource("CompressedTexture2D_pl1fj")
+id = "cutting_board"
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+shape = SubResource("RectangleShape2D_n7k83")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=69553567]
+scale = Vector2(4, 4)
+texture = ExtResource("2_n7k83")
+
+[node name="Highlight" parent="." index="2" unique_id=624597074]
+scale = Vector2(5, 5)
+
+[node name="HoverAnimation" parent="." index="3" unique_id=1775807012]
+scale = Vector2(2, 2)
+
+[node name="Dull" parent="." index="4" unique_id=339949395]
+scale = Vector2(144, 144)
+
+[node name="StartPoint" parent="." index="6" unique_id=1963526420]
+position = Vector2(27, -19)
+
+[node name="CollisionShape2D" parent="StartPoint" index="0" unique_id=1439805831]
+shape = SubResource("RectangleShape2D_macbj")
+
+[node name="EndPoint" parent="." index="7" unique_id=1921311999]
+position = Vector2(27, 38)
+
+[node name="CollisionShape2D" parent="EndPoint" index="0" unique_id=342427440]
+shape = SubResource("RectangleShape2D_macbj")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cg5o3l8l3gplp"]
+
+[ext_resource type="PackedScene" uid="uid://s426u62r6glt" path="res://scenes/dropzones/dropzone.tscn" id="1_s38tn"]
+[ext_resource type="Script" uid="uid://cusjfj7bm6jao" path="res://scripts/dropzones/tool_zone.gd" id="2_qdtpa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s38tn"]
+size = Vector2(90, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l64r8"]
+
+[node name="ToolZone" unique_id=1394619472 instance=ExtResource("1_s38tn")]
+script = ExtResource("2_qdtpa")
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+shape = SubResource("RectangleShape2D_s38tn")
+
+[node name="Highlight" parent="." index="1" unique_id=624597074]
+scale = Vector2(3, 3)
+
+[node name="Dull" parent="." index="3" unique_id=339949395]
+scale = Vector2(90, 90)
+
+[node name="StartPoint" type="Area2D" parent="." index="5" unique_id=1963526420]
+position = Vector2(0, -47)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartPoint" index="0" unique_id=1439805831]
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="EndPoint" type="Area2D" parent="." index="6" unique_id=1921311999]
+position = Vector2(0, 61)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndPoint" index="0" unique_id=342427440]
+shape = SubResource("RectangleShape2D_l64r8")

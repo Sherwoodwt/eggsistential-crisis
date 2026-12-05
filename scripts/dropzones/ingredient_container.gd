@@ -41,14 +41,16 @@ func refill():
 	_refresh()
 
 func _refresh():
-	if amount > 0:
-		SignalBus.ingredient_used.emit(self)
-		ingredient = ingredient_scene.instantiate() as Ingredient
-		add_child(ingredient)
-		ingredient.visible = false
-		highlight.visible = false
+	SignalBus.ingredient_used.emit(self)
+	ingredient = ingredient_scene.instantiate() as Ingredient
+	add_child(ingredient)
+	ingredient.visible = false
+	highlight.visible = false
+	disabled = amount <= 0
 	var ratio = float(amount) / float(capacity)
-	if ratio <= .5:
+	if ratio > .5:
+		sprite.texture = ingredient.full_container_sprite
+	else:
 		sprite.texture = ingredient.half_container_sprite
 	if amount == 1:
 		sprite.texture = ingredient.last_container_sprite

@@ -1,5 +1,5 @@
 class_name Cooker
-extends Dropzone
+extends ToolZone
 
 # Assumes parent is an Ingredient
 

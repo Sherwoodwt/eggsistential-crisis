@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cnq52dydndqws"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_ayqib"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_5qvs2"]
+[ext_resource type="Texture2D" uid="uid://dnf4o0xpavco4" path="res://sprites/onion_slice_3.png" id="2_8rpeh"]
+[ext_resource type="PackedScene" uid="uid://b68ktsei4dfc2" path="res://scenes/food/onion/onion_sliced_4.tscn" id="3_p6di5"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="4_habmq"]
+
+[sub_resource type="Resource" id="Resource_ek23b"]
+script = ExtResource("2_5qvs2")
+cooked_ingredient = ExtResource("3_p6di5")
+cooker = "knife"
+finish_sound = ExtResource("4_habmq")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k4005"]
+size = Vector2(64, 64)
+
+[node name="OnionSliced3" unique_id=579245693 instance=ExtResource("1_ayqib")]
+cook_methods = Array[ExtResource("2_5qvs2")]([SubResource("Resource_ek23b")])
+id = "onion_sliced_3"
+label = "Onion"
+hover_sprite = ExtResource("2_8rpeh")
+placed_sprite = ExtResource("2_8rpeh")
+icon_sprite = ExtResource("2_8rpeh")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+position = Vector2(-14, 9)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_8rpeh")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_k4005")
