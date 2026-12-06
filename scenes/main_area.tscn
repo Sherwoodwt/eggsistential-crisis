@@ -190,6 +190,28 @@ ingredient_scene = ExtResource("29_ffiuj")
 [node name="EggBowl" parent="." unique_id=831779814 instance=ExtResource("30_e5qi5")]
 position = Vector2(-474, 199)
 
+[node name="Cheese" parent="." unique_id=777425780 instance=ExtResource("27_3d88f")]
+position = Vector2(62, 64)
+ingredient_scene = ExtResource("21_dtwf3")
+
+[node name="Tomato" parent="." unique_id=1816807359 instance=ExtResource("27_3d88f")]
+position = Vector2(151.99998, 64)
+ingredient_scene = ExtResource("17_iw6wy")
+
+[node name="Onion" parent="." unique_id=1455765072 instance=ExtResource("27_3d88f")]
+position = Vector2(241.99997, 64)
+ingredient_scene = ExtResource("24_6ba64")
+
+[node name="Mayo" parent="." unique_id=1344460085 instance=ExtResource("27_3d88f")]
+position = Vector2(331.99997, 64)
+ingredient_scene = ExtResource("12_msh6b")
+
+[node name="HotSauce" parent="." unique_id=1331350026 instance=ExtResource("30_ggshf")]
+position = Vector2(407, 63)
+
+[node name="CuttingBoard" parent="." unique_id=2002262131 instance=ExtResource("32_ppkft")]
+position = Vector2(503, 169)
+
 [node name="Fridge" type="Area2D" parent="." unique_id=845141967]
 position = Vector2(-480, 282)
 script = ExtResource("29_jfjvf")
@@ -342,28 +364,6 @@ ingredient_scene = ExtResource("12_msh6b")
 layout_mode = 2
 container = NodePath("../../../../../../HotSauce")
 ingredient_scene = ExtResource("13_y8gw5")
-
-[node name="Cheese" parent="." unique_id=777425780 instance=ExtResource("27_3d88f")]
-position = Vector2(62, 64)
-ingredient_scene = ExtResource("21_dtwf3")
-
-[node name="Tomato" parent="." unique_id=1816807359 instance=ExtResource("27_3d88f")]
-position = Vector2(151.99998, 64)
-ingredient_scene = ExtResource("17_iw6wy")
-
-[node name="Onion" parent="." unique_id=1455765072 instance=ExtResource("27_3d88f")]
-position = Vector2(241.99997, 64)
-ingredient_scene = ExtResource("24_6ba64")
-
-[node name="Mayo" parent="." unique_id=1344460085 instance=ExtResource("27_3d88f")]
-position = Vector2(331.99997, 64)
-ingredient_scene = ExtResource("12_msh6b")
-
-[node name="HotSauce" parent="." unique_id=1331350026 instance=ExtResource("30_ggshf")]
-position = Vector2(407, 63)
-
-[node name="CuttingBoard" parent="." unique_id=2002262131 instance=ExtResource("32_ppkft")]
-position = Vector2(503, 169)
 
 [node name="Stove" parent="." unique_id=2106285633 instance=ExtResource("4_j5kjo")]
 position = Vector2(-160, 151)

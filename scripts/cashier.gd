@@ -24,6 +24,8 @@ func do_action():
 	if animator.visible and ticket:
 		animator.hide()
 		# TODO: Money transaction here
+		ticket.start_totaling()
+		await ticket.done_totaling
 		var price := ticket.get_price()
 		var text := ""
 		var score := ticket.sandwich_match_score

@@ -38,13 +38,9 @@ func compare_differences(bread: Bread) -> int:
 	for ingredient in ingredients:
 		var matches = 0
 		for ing: Ingredient in bread_ingredients_copy:
-			if ing.id == ingredient.id or ing.similar_ingredients.find(ingredient.id) >= 0:
-				matches += 1 # similar ingredient == 1 match
-				if ing.id == ingredient.id:
-					matches += 1 # identical ingredient == another match
+			var score = ingredient.compare_ingredient(ing)
+			if score > 0:
 				bread_ingredients_copy.remove_at(bread_ingredients_copy.find(ing))
-			if not ing.is_edible:
-				matches -= 10 # inedible food is bad
 		differences += 2 - matches # matches of 2 == 0 diffs
 	for ingredient in bread_ingredients_copy:
 		differences += 2 # extra unwanted ingredient same penalty as missing ingredient

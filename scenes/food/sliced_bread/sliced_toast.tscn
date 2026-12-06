@@ -26,6 +26,7 @@ cook_methods = Array[ExtResource("2_n8mpr")]([SubResource("Resource_o421x")])
 id = "sliced_toast"
 label = "Toast"
 is_edible = true
+base_price = 5.0
 hover_sprite = ExtResource("4_a8a30")
 placed_sprite = ExtResource("2_ts1dx")
 icon_sprite = ExtResource("4_a8a30")

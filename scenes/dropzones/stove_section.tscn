@@ -30,6 +30,7 @@ color = Color(0.49747366, 0.49747366, 0.49747366, 1)
 script = ExtResource("1_cxvxy")
 cook_sound = ExtResource("5_obhj3")
 stack_sound = ExtResource("4_ki4sc")
+id = "stove"
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." index="2" unique_id=435242603]
 visible = false

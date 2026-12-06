@@ -13,6 +13,7 @@ script = ExtResource("2_ww8iu")
 requires_top = false
 id = "burnt_toast"
 label = "Burnt Toast"
+base_price = 5.0
 hover_sprite = ExtResource("3_76rf7")
 placed_sprite = ExtResource("3_o4fji")
 icon_sprite = ExtResource("3_76rf7")

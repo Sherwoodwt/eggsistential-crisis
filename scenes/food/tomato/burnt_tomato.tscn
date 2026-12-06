@@ -10,6 +10,7 @@ height = 50.0
 [node name="BurntTomato" unique_id=579245693 instance=ExtResource("1_jmhup")]
 id = "burnt_tomato"
 label = "Tom Burnt"
+base_price = 0.5
 hover_sprite = ExtResource("2_cfnp7")
 placed_sprite = ExtResource("2_cfnp7")
 icon_sprite = ExtResource("2_cfnp7")

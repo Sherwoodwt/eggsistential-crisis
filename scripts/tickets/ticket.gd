@@ -1,7 +1,7 @@
 class_name Ticket
 extends Control
 
-const DEFAULT_SANDWICH_PRICE = 5.0
+signal done_totaling
 
 @onready var highlight_shader: Shader = preload("res://shaders/ready.gdshader")
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
@@ -13,6 +13,7 @@ const DEFAULT_SANDWICH_PRICE = 5.0
 
 @export var time: float
 @export var ticket_item_scene: PackedScene
+@export var totaling_scene: PackedScene
 @export var for_order: bool
 @export var sandwich: Bread
 @export var customer: Customer
@@ -110,9 +111,18 @@ func check_ready(sandwiches: Array[Bread]):
 		sandwich_match_score = -50
 		material = null
 
-# TODO: Calculate based on ingredient cost
 func get_price() -> float:
-	return DEFAULT_SANDWICH_PRICE
+	var total := 0.0
+	for ing in sandwich_match.ingredients:
+		total += ing.base_price
+	return total
+
+func start_totaling():
+	var inst = totaling_scene.instantiate() as Totaling
+	inst.ticket = self
+	add_child(inst)
+	await inst.done
+	done_totaling.emit()
 
 func _fail_ticket():
 	timer.stop()

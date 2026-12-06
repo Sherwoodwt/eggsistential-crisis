@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://23pgfc7gmr62" path="res://sprites/empty_health_horizontal.png" id="5_vod7w"]
 [ext_resource type="Texture2D" uid="uid://bc02twn5q7n3x" path="res://sprites/full_health_horizontal.png" id="6_28p7m"]
 [ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="6_vod7w"]
+[ext_resource type="PackedScene" uid="uid://dxaacyyk1dm5x" path="res://scenes/totaling.tscn" id="7_ocvgo"]
 
 [node name="Ticket" type="NinePatchRect" unique_id=367528924]
 custom_minimum_size = Vector2(145, 0)
@@ -20,6 +21,7 @@ patch_margin_bottom = 4
 script = ExtResource("1_7yqn5")
 time = 60.0
 ticket_item_scene = ExtResource("3_o7y5v")
+totaling_scene = ExtResource("7_ocvgo")
 for_order = true
 
 [node name="Picture" type="TextureRect" parent="." unique_id=216826996]

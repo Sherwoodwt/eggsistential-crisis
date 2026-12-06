@@ -1,7 +1,5 @@
 extends Area2D
 
-const BASE_PRICE: int = 5
-
 @onready var ticket: Ticket = $HighlightMenu/Ticket
 
 var demo_sandwich: Bread # makes an invalid sandwich composed of all current toppings
@@ -11,7 +9,6 @@ func _ready():
 	demo_sandwich = Globals.inventory.bread_scenes.front().instantiate()
 	demo_sandwich.hide()
 	demo_sandwich.label = "Base Price"
-	demo_sandwich.base_price = BASE_PRICE
 	add_child(demo_sandwich)
 	for t in Globals.inventory.topping_scenes:
 		_try_add_ingredient(t)

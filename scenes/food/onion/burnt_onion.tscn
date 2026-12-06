@@ -10,6 +10,7 @@ height = 46.0
 [node name="BurntOnion" unique_id=579245693 instance=ExtResource("1_7ok3v")]
 id = "burnt_onion"
 label = "Burnt Onion"
+base_price = 0.5
 hover_sprite = ExtResource("2_8bj12")
 placed_sprite = ExtResource("2_8bj12")
 icon_sprite = ExtResource("2_8bj12")

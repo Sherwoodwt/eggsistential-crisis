@@ -27,7 +27,7 @@ func _ready():
 	SignalBus.ingredient_refilled.connect(_handle_refill)
 	for item in inventory.stock_items:
 		var ing = item.instantiate() as Ingredient
-		inventory.item_stock[ing.id] = {"amount": 4, "scene": item} # TODO: how to handle amounts?
+		inventory.item_stock[ing.id] = {"amount": 0, "scene": item} # TODO: how to handle amounts?
 		ing.queue_free()
 
 func _handle_refill(ingredient: Ingredient):

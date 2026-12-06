@@ -6,6 +6,7 @@
 [node name="BurntBacon" unique_id=579245693 instance=ExtResource("1_v05wh")]
 id = "burnt_bacon"
 label = "Burnt Bacon"
+base_price = 1.0
 hover_sprite = ExtResource("2_vif5l")
 placed_sprite = ExtResource("2_vif5l")
 icon_sprite = ExtResource("2_vif5l")

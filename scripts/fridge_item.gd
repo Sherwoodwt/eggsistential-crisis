@@ -53,8 +53,8 @@ func _update_text():
 	icon.texture = _ingredient.icon_sprite
 	label.text = _ingredient.label
 	var will_take = min(container.refill_amount, container.capacity - container.amount)
-	will_take_amount.text = "-%d" % will_take
-	quantity.text = "%d" % Globals.inventory.item_stock[_ingredient.id].amount
+	will_take_amount.text = "-%d" % will_take if will_take > 0 else ""
+	quantity.text = "%d" % Globals.inventory.item_stock[container.ingredient_id].amount
 	disabled = diff == 0
 	if disabled:
 		modulate = Color(modulate, .5)

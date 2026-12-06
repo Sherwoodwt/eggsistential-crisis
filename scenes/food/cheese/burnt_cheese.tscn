@@ -6,6 +6,7 @@
 [node name="BurntCheese" unique_id=579245693 instance=ExtResource("1_x2pmg")]
 id = "burnt_cheese"
 label = "Burnt Cheese"
+base_price = 0.5
 hover_sprite = ExtResource("2_d062f")
 placed_sprite = ExtResource("2_d062f")
 icon_sprite = ExtResource("2_d062f")

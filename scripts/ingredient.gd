@@ -71,3 +71,13 @@ func finish_cookin():
 	instance.dropzone = dropzone
 	done_cookin.emit(instance)
 	queue_free.call_deferred()
+
+func compare_ingredient(ing: Ingredient) -> int:
+	var score = 0
+	if ing.id == id or ing.similar_ingredients.find(id) >= 0:
+		score += 1 # similar ingredient == 1 match
+		if ing.id == id:
+			score += 1 # identical ingredient == another match
+	if not ing.is_edible:
+		score -= 10 # inedible food is bad
+	return score
