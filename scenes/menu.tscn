@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dqqeqg7382n0g"]
+
+[ext_resource type="Script" uid="uid://d0pa20hxv0fin" path="res://scripts/menu.gd" id="1_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://16uu3wvsh45e" path="res://sprites/menu.png" id="1_yqeox"]
+[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/highlight_menu.tscn" id="2_con2f"]
+[ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="6_13sgg"]
+[ext_resource type="Script" uid="uid://cs3eg1so6k185" path="res://scripts/tickets/ticket.gd" id="6_mj5lg"]
+[ext_resource type="Script" uid="uid://co4gx1ujkjb6b" path="res://scripts/tickets/ticket_cost_item.gd" id="7_i6lef"]
+[ext_resource type="Texture2D" uid="uid://dt8ugc7y4knpd" path="res://sprites/sliced_bread_icon.png" id="8_70i5f"]
+[ext_resource type="Texture2D" uid="uid://23pgfc7gmr62" path="res://sprites/empty_health_horizontal.png" id="9_ufwb2"]
+[ext_resource type="Texture2D" uid="uid://bc02twn5q7n3x" path="res://sprites/full_health_horizontal.png" id="10_6cdou"]
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="11_i42df"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l64r8"]
+size = Vector2(64, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4mn67"]
+texture = ExtResource("6_13sgg")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0)
+
+[sub_resource type="PackedScene" id="PackedScene_mj5lg"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("TicketCostItem", "PanelContainer", "offset_right", "offset_bottom", "theme_override_styles/panel", "script", "Hbox", "HBoxContainer", "layout_mode", "TextureRect", "TextureRect", "layout_mode", "texture", "Name", "Label", "layout_mode", "size_flags_horizontal", "theme_override_colors/font_color", "theme_override_colors/font_outline_color", "text", "Cost", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_colors/font_outline_color", "text"),
+"node_count": 5,
+"node_ids": PackedInt32Array(1795975125, 851348251, 847894976, 946030299, 2053434422),
+"node_paths": [NodePath("."), NodePath("./Hbox"), NodePath("./Hbox"), NodePath("./Hbox")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 4, 2, 0, 3, 1, 4, 2, 5, 3, 0, 1073741824, 0, 7, 6, -1, 1, 8, 4, 0, 1073741825, 0, 10, 9, -1, 2, 11, 5, 12, 6, 0, 1073741826, 0, 14, 13, -1, 5, 15, 7, 16, 8, 17, 9, 18, 10, 19, 11, 0, 1073741827, 0, 21, 20, -1, 4, 22, 12, 23, 13, 24, 14, 25, 15, 0),
+"variants": [183.0, 32.0, SubResource("StyleBoxTexture_4mn67"), ExtResource("7_i6lef"), 2, 2, ExtResource("8_70i5f"), 2, 3, Color(0, 0, 0, 1), Color(1, 1, 1, 1), "qwWEQRAERT", 2, Color(0, 0, 0, 1), Color(1, 1, 1, 1), "$2.99"],
+"version": 3
+}
+
+[node name="Menu" type="Area2D" unique_id=996889747]
+script = ExtResource("1_mhnvy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215715947]
+shape = SubResource("RectangleShape2D_l64r8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=421379323]
+scale = Vector2(2, 2)
+texture = ExtResource("1_yqeox")
+
+[node name="HighlightMenu" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_con2f")]
+visible = false
+offset_right = 0.0
+offset_bottom = 0.0
+area = NodePath("..")
+
+[node name="Ticket" type="NinePatchRect" parent="HighlightMenu" unique_id=367528924]
+custom_minimum_size = Vector2(145, 0)
+layout_mode = 0
+offset_right = 318.0
+offset_bottom = 526.0
+size_flags_vertical = 3
+texture = ExtResource("6_13sgg")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("6_mj5lg")
+time = 60.0
+ticket_item_scene = SubResource("PackedScene_mj5lg")
+
+[node name="Picture" type="TextureRect" parent="HighlightMenu/Ticket" unique_id=216826996]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = -18.0
+offset_right = 16.0
+offset_bottom = 22.0
+grow_horizontal = 0
+expand_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HighlightMenu/Ticket" unique_id=567248607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HighlightMenu/Ticket/MarginContainer" unique_id=1630492648]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="Button" type="Button" parent="HighlightMenu/Ticket" unique_id=491535060]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HighlightMenu/Ticket" unique_id=562655296]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.5
+offset_top = 260.0
+offset_right = 123.5
+offset_bottom = 324.0
+grow_horizontal = 2
+scale = Vector2(0.713, 0.11)
+step = 0.1
+texture_under = ExtResource("9_ufwb2")
+texture_progress = ExtResource("10_6cdou")
+
+[node name="Timer" type="Timer" parent="HighlightMenu/Ticket" unique_id=1827039]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="HighlightMenu/Ticket" unique_id=639508796]
+stream = ExtResource("11_i42df")

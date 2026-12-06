@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cxd1xuc88ompb"]
+
+[ext_resource type="PackedScene" uid="uid://cmf1m0wme8x7i" path="res://scenes/tickets/ticket_item.tscn" id="1_2v6g5"]
+[ext_resource type="Script" uid="uid://bfs6c66msao0" path="res://scripts/tickets/ticket_list_item.gd" id="2_brr4t"]
+
+[node name="TicketListItem" unique_id=1795975125 instance=ExtResource("1_2v6g5")]
+script = ExtResource("2_brr4t")
+
+[node name="TextureRect" parent="Hbox" parent_id_path=PackedInt32Array(851348251) index="0" unique_id=45892460]
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Hbox" parent_id_path=PackedInt32Array(851348251) index="1" unique_id=828374889]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "qwWEQRAERT"

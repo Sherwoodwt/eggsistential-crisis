@@ -72,16 +72,17 @@ func _handle_click():
 	SignalBus.send_ticket.emit(self)
 
 func set_sandwich(sandwich: Bread):
-	for i in range(sandwich.ingredients.size() - 1, -1, -1): # backwards index
+	#for i in range(sandwich.ingredients.size() - 1, -1, -1): # backwards index
+	for i in range(sandwich.ingredients.size()):
 		var already_included := false
 		var ing = sandwich.ingredients[i]
 		for ticket_item: TicketItem in items.get_children(): # increment if already exists
-			if ticket_item.ingredient.id == ing.id:
-				ticket_item.add_count()
+			if ticket_item._ingredient.id == ing.id:
+				ticket_item._handle_click()
 				already_included = true
 		if not already_included:
 			var item := ticket_item_scene.instantiate() as TicketItem
-			item.ingredient = ing
+			item._ingredient = ing
 			items.add_child(item)
 
 # used for ingredient list

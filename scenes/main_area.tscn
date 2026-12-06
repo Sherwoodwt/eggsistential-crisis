@@ -10,20 +10,14 @@
 [ext_resource type="PackedScene" uid="uid://cxcgtxhkrj6np" path="res://scenes/prep_area.tscn" id="5_lcc8y"]
 [ext_resource type="PackedScene" uid="uid://cps5phybvh0hl" path="res://scenes/order_window.tscn" id="6_ggshf"]
 [ext_resource type="PackedScene" uid="uid://bbiey0godthw7" path="res://scenes/counter.tscn" id="7_m2k7s"]
-[ext_resource type="Script" uid="uid://bkh3pltca8hmv" path="res://scripts/ticket_generator.gd" id="8_ppkft"]
-[ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/ticket.tscn" id="9_gsl5m"]
+[ext_resource type="Script" uid="uid://bkh3pltca8hmv" path="res://scripts/tickets/ticket_generator.gd" id="8_ppkft"]
+[ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/tickets/ticket.tscn" id="9_gsl5m"]
 [ext_resource type="PackedScene" uid="uid://lxxwk60bbusg" path="res://scenes/food/sliced_bread/sliced_bread.tscn" id="10_6etr0"]
-[ext_resource type="PackedScene" uid="uid://dyxkf5exs2bij" path="res://scenes/food/sliced_bread/sliced_toast.tscn" id="11_f56yk"]
+[ext_resource type="Resource" uid="uid://cc7cuvbkk5nhq" path="res://scenes/resources/Toppings.tres" id="10_f56yk"]
 [ext_resource type="PackedScene" uid="uid://b25rm10ldtn16" path="res://scenes/food/mayo.tscn" id="12_msh6b"]
 [ext_resource type="PackedScene" uid="uid://b0afoxikfnin7" path="res://scenes/food/hot_sauce.tscn" id="13_y8gw5"]
-[ext_resource type="PackedScene" uid="uid://dgl2o8lwlgiq3" path="res://scenes/food/egg/fried_egg.tscn" id="14_16ywg"]
-[ext_resource type="PackedScene" uid="uid://bjfknp1grsf2x" path="res://scenes/food/egg/scrambled_egg.tscn" id="15_jfjvf"]
-[ext_resource type="PackedScene" uid="uid://cx2m1kqi3phcx" path="res://scenes/food/egg/cirspy_scrambled_egg.tscn" id="16_wpbe2"]
 [ext_resource type="PackedScene" uid="uid://2i3rfon2nkok" path="res://scenes/food/tomato/tomato.tscn" id="17_iw6wy"]
-[ext_resource type="PackedScene" uid="uid://c531njn0bcka7" path="res://scenes/food/bacon/bacon.tscn" id="19_hn3sa"]
-[ext_resource type="PackedScene" uid="uid://ocga3p5fnsqb" path="res://scenes/food/bacon/crispy_bacon.tscn" id="20_lhjoq"]
 [ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/food/cheese/cheese.tscn" id="21_dtwf3"]
-[ext_resource type="PackedScene" uid="uid://ccoulh85pmhfp" path="res://scenes/food/cheese/melted_cheese.tscn" id="22_t2cd6"]
 [ext_resource type="PackedScene" uid="uid://bxcmhejtvf7vx" path="res://scenes/food/onion/onion.tscn" id="24_6ba64"]
 [ext_resource type="PackedScene" uid="uid://b3m1q45tufqcj" path="res://scenes/dropzones/egg_carton.tscn" id="26_m2k7s"]
 [ext_resource type="PackedScene" uid="uid://bhuknbsq0bggq" path="res://scenes/dropzones/ingredient_container.tscn" id="27_3d88f"]
@@ -50,6 +44,7 @@
 [ext_resource type="Texture2D" uid="uid://bykn72scj0dw5" path="res://sprites/robinhood.png" id="37_6mohm"]
 [ext_resource type="Texture2D" uid="uid://dynlnt0p4614k" path="res://sprites/king_arthur.png" id="38_n5f0a"]
 [ext_resource type="PackedScene" uid="uid://cf3fl8s04lndj" path="res://scenes/food/onion/whole_onion.tscn" id="38_wpbe2"]
+[ext_resource type="PackedScene" uid="uid://dqqeqg7382n0g" path="res://scenes/menu.tscn" id="39_f56yk"]
 [ext_resource type="Texture2D" uid="uid://btsda6raxy14m" path="res://sprites/cyclops.png" id="39_w02cq"]
 [ext_resource type="Texture2D" uid="uid://dknpbbcbyom35" path="res://sprites/ugly_duckling.png" id="40_n343i"]
 [ext_resource type="Texture2D" uid="uid://dbhh8udxn7t5x" path="res://sprites/toothfairy.png" id="41_qp8qj"]
@@ -131,11 +126,8 @@ position = Vector2(472, -5.0000095)
 [node name="TicketGenerator" type="Node2D" parent="." unique_id=1710143925]
 position = Vector2(-0.9999695, 88)
 script = ExtResource("8_ppkft")
+toppings = ExtResource("10_f56yk")
 ticket_prefab = ExtResource("9_gsl5m")
-breads = Array[PackedScene]([ExtResource("10_6etr0"), ExtResource("11_f56yk")])
-sauces = Array[PackedScene]([ExtResource("12_msh6b"), ExtResource("13_y8gw5")])
-eggs = Array[PackedScene]([ExtResource("14_16ywg"), ExtResource("15_jfjvf"), ExtResource("16_wpbe2")])
-topping_scenes = Array[PackedScene]([ExtResource("19_hn3sa"), ExtResource("20_lhjoq"), ExtResource("21_dtwf3"), ExtResource("22_t2cd6"), ExtResource("24_6ba64"), ExtResource("17_iw6wy")])
 
 [node name="Tickets" type="Control" parent="TicketGenerator" unique_id=511661331]
 layout_mode = 3
@@ -386,6 +378,9 @@ position = Vector2(51, 273)
 position = Vector2(-440, -87)
 ticket_generator = NodePath("../TicketGenerator")
 wait_time = 30.0
+
+[node name="Menu" parent="." unique_id=996889747 instance=ExtResource("39_f56yk")]
+position = Vector2(-485, 2)
 
 [node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632]
 position = Vector2(0, 88)

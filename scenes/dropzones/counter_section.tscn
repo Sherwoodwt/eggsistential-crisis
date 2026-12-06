@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://s426u62r6glt" path="res://scenes/dropzones/dropzone.tscn" id="1_071lp"]
 [ext_resource type="Script" uid="uid://1epfi5phvuax" path="res://scripts/dropzones/counter_section.gd" id="2_x6nun"]
-[ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/ticket.tscn" id="3_7qnf8"]
+[ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/tickets/ticket.tscn" id="3_7qnf8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_071lp"]
 size = Vector2(41.92, 41.92)

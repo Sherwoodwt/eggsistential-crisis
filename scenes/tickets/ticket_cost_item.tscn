@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cu0v5n74rqlmw"]
+
+[ext_resource type="PackedScene" uid="uid://cmf1m0wme8x7i" path="res://scenes/tickets/ticket_item.tscn" id="1_8qj7e"]
+[ext_resource type="Script" uid="uid://co4gx1ujkjb6b" path="res://scripts/tickets/ticket_cost_item.gd" id="2_l6415"]
+
+[node name="TicketCostItem" unique_id=1795975125 instance=ExtResource("1_8qj7e")]
+script = ExtResource("2_l6415")
+
+[node name="Name" type="Label" parent="Hbox" parent_id_path=PackedInt32Array(851348251) index="1" unique_id=165006758]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "qwWEQRAERT"
+
+[node name="Cost" type="Label" parent="Hbox" parent_id_path=PackedInt32Array(851348251) index="2" unique_id=1206288320]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "$2.99"

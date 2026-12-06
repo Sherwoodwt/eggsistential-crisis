@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cmf1m0wme8x7i"]
+
+[ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="1_rk1hf"]
+[ext_resource type="Script" uid="uid://bm30au2qht06m" path="res://scripts/tickets/ticket_item.gd" id="2_rk1hf"]
+[ext_resource type="Texture2D" uid="uid://b40q8cqf8dymj" path="res://sprites/fried_egg.png" id="3_xp73w"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4mn67"]
+texture = ExtResource("1_rk1hf")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0)
+
+[node name="TicketItem" type="PanelContainer" unique_id=1795975125]
+offset_right = 183.0
+offset_bottom = 32.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4mn67")
+script = ExtResource("2_rk1hf")
+
+[node name="Hbox" type="HBoxContainer" parent="." unique_id=851348251]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Hbox" unique_id=45892460]
+layout_mode = 2
+texture = ExtResource("3_xp73w")
