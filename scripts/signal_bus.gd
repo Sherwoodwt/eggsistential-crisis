@@ -3,6 +3,7 @@ extends Node
 signal new_customer(customer: Customer)
 signal sale_made(ticket: Ticket)
 
+signal inventory_purchased(amount: float)
 signal inventory_updated(id: String, amount: int)
 signal ingredient_refilled(container: IngredientContainer)
 signal ingredient_used(container: IngredientContainer)

@@ -2,7 +2,7 @@ extends Node
 
 @onready var inventory: Inventory = preload("res://scenes/resources/Toppings.tres") as Inventory
 
-var money: float
+var money: float = 10.0
 var reputation: float
 var served_count: int
 
@@ -24,16 +24,10 @@ func _ready():
 		high_scores.append(hs)
 	high_scores.sort_custom(func(a, b): return a.score > b.score)
 	
-	SignalBus.ingredient_refilled.connect(_handle_refill)
 	for item in inventory.stock_items:
 		var ing = item.instantiate() as Ingredient
 		inventory.item_stock[ing.id] = {"amount": 0, "scene": item} # TODO: how to handle amounts?
 		ing.queue_free()
-
-func _handle_refill(ingredient: Ingredient):
-	if inventory.item_stock.has(ingredient.id):
-		inventory.item_stock[ingredient.id].amount -= 1
-		SignalBus.inventory_updated.emit(ingredient.id)
 
 func update_high_scores(label: String, score: float):
 	if high_scores.size() < 3 or high_scores.any(func(hs): return score > hs.score):

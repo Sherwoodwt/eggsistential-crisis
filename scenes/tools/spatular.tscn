@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://csrwlhaqynmem"]
+
+[ext_resource type="Script" uid="uid://e3d2i81w8qt2" path="res://scripts/tools/tool.gd" id="1_xw7dx"]
+[ext_resource type="Texture2D" uid="uid://dxc84fv1vmcqo" path="res://sprites/spatular.png" id="2_qmt17"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(28, 3.5)
+
+[node name="Spatular" type="Area2D" unique_id=1767420606]
+script = ExtResource("1_xw7dx")
+id = "spatular"
+metadata/_custom_type_script = "uid://e3d2i81w8qt2"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2054815618]
+position = Vector2(0, -23)
+scale = Vector2(2, 2)
+texture = ExtResource("2_qmt17")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1622220300]
+shape = SubResource("RectangleShape2D_5yv1l")

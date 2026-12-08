@@ -7,8 +7,9 @@ const MAX_TOPPINGS := 6
 @onready var ticket_bar = $Tickets/HBoxContainer
 
 @export var toppings: Inventory
-@export var debug_mode: bool
 @export var ticket_prefab: PackedScene
+@export var debug_mode: bool
+@export var demo_sandwich: PackedScene
 
 var tickets: Array[Ticket]
 # temporary max which increases to actual MAX_TOPPINGS
@@ -32,6 +33,8 @@ func take_order(customer: Customer):
 
 # returns sandwich but doesn't add it to tree
 func random_sandwich() -> Bread:
+	if debug_mode:
+		return demo_sandwich.instantiate() as Bread
 	var bread = toppings.bread_scenes.pick_random().instantiate() as Bread
 	var sauce_roll = randf()
 	if sauce_roll > .5:
@@ -39,10 +42,6 @@ func random_sandwich() -> Bread:
 	if sauce_roll > .9:
 		bread.ingredients.append(toppings.sauce_scenes.pick_random().instantiate())
 	bread.ingredients.append(toppings.egg_scenes.pick_random().instantiate())
-	###
-	if debug_mode:
-		return bread
-	###
 	var topping_count = randi_range(0, topping_cap)
 	var topping_copy = toppings.topping_scenes.duplicate()
 	for i in range(topping_count):

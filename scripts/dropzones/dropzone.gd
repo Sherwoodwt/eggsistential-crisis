@@ -56,7 +56,7 @@ func can_place(ingredient: Ingredient) -> bool:
 func set_ingredient(ingredient: Ingredient):
 	self.ingredient = ingredient
 	ingredient.dropzone = self
-	audio.play()
+	#audio.play()
 
 # Determines if the point overlaps with a dropzone, used for placing
 func point_overlap(point: Vector2) -> Array[Dropzone]:

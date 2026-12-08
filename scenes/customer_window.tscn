@@ -33,7 +33,7 @@ scale = Vector2(5, 5)
 [node name="CustomerSpot" type="Node2D" parent="." index="5" unique_id=1414993167]
 
 [node name="SpeechSpot" type="Node2D" parent="." index="6" unique_id=1511207558]
-position = Vector2(59, -100)
+position = Vector2(57, -115)
 
 [node name="LineCount" type="Label" parent="." index="7" unique_id=686081358]
 offset_left = -90.0

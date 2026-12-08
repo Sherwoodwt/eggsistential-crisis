@@ -25,4 +25,4 @@ texture = ExtResource("3_o4fji")
 shape = SubResource("RectangleShape2D_5yv1l")
 
 [node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=362409326]
-position = Vector2(-16, 0)
+position = Vector2(-24, 0)

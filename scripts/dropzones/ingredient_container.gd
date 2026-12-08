@@ -5,9 +5,9 @@ extends Dropzone
 
 @export var capacity: int
 @export var amount: int
-@export var refill_amount: int
 @export var ingredient_scene: PackedScene
 
+var _refill_amount: int
 var ingredient_id: String
 
 func can_place(ing: Ingredient) -> bool:
@@ -19,7 +19,7 @@ func _ready():
 		return
 	ingredient = ingredient_scene.instantiate() as Ingredient
 	ingredient_id = ingredient.id
-	Globals.inventory.item_stock[ingredient_id].amount = refill_amount * 4 # TODO: idfk
+	_refill_amount = ingredient.refill_amount
 	sprite.texture = ingredient.full_container_sprite
 	
 	ingredient.visible = false
@@ -41,8 +41,7 @@ func on_dropped():
 	highlight.visible = false
 
 func refill():
-	amount = min(amount + refill_amount, capacity)
-	Globals.inventory.item_stock[ingredient.id].amount -= refill_amount
+	amount = min(amount + _refill_amount, capacity)
 	_refresh()
 
 func _refresh():

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://gverx1r5lsc0" path="res://sprites/egg.png" id="3_vh25c"]
 [ext_resource type="PackedScene" uid="uid://dgl2o8lwlgiq3" path="res://scenes/food/egg/fried_egg.tscn" id="3_ww3ow"]
 [ext_resource type="Texture2D" uid="uid://xebtemqxo770" path="res://sprites/frying_egg.png" id="4_6phm8"]
-[ext_resource type="AudioStream" uid="uid://d35b2gfwd5piu" path="res://sounds/cook1.wav" id="4_w2kuc"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="4_ye5jr"]
 [ext_resource type="PackedScene" uid="uid://bxkai5qicgpfa" path="res://scenes/food/egg/raw_scrambled_egg.tscn" id="4_ygf31"]
 [ext_resource type="Texture2D" uid="uid://byc0sysee8la8" path="res://sprites/egg_container_full.png" id="6_t62lf"]
 [ext_resource type="Texture2D" uid="uid://nwifivybx1wh" path="res://sprites/egg_container_half.png" id="7_omj5l"]
@@ -16,14 +16,13 @@ script = ExtResource("2_6phm8")
 cooked_ingredient = ExtResource("3_ww3ow")
 cooker = "stove"
 cook_time = 7.0
-finish_sound = ExtResource("4_w2kuc")
+finish_sound = ExtResource("4_ye5jr")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [sub_resource type="Resource" id="Resource_fse4d"]
 script = ExtResource("2_6phm8")
 cooked_ingredient = ExtResource("4_ygf31")
 cooker = "egg_bowl"
-cook_time = 0.1
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5yv1l"]
@@ -34,6 +33,8 @@ height = 50.0
 cook_methods = Array[ExtResource("2_6phm8")]([SubResource("Resource_l64r8"), SubResource("Resource_fse4d")])
 id = "egg"
 label = "Egg"
+cost = 0.5
+refill_amount = 12
 hover_sprite = ExtResource("3_vh25c")
 placed_sprite = ExtResource("4_6phm8")
 icon_sprite = ExtResource("3_vh25c")

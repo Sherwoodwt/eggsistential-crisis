@@ -1,42 +1,78 @@
 [gd_scene format=3 uid="uid://dxaacyyk1dm5x"]
 
 [ext_resource type="Script" uid="uid://cvrnq577qrvqq" path="res://scripts/totaling.gd" id="1_8wigp"]
+[ext_resource type="Script" uid="uid://dic3jsiwebiaw" path="res://scripts/life.gd" id="2_8p4pf"]
 [ext_resource type="AudioStream" uid="uid://be1rsnx1jr8av" path="res://sounds/sale.wav" id="2_lmuwd"]
+[ext_resource type="Texture2D" uid="uid://7sdm0o6xsryx" path="res://sprites/egg_life1.png" id="3_hbyh4"]
 [ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="3_mw5tf"]
+[ext_resource type="Texture2D" uid="uid://bucxdhh5vjowq" path="res://sprites/egg_life2.png" id="4_4o11l"]
 [ext_resource type="AudioStream" uid="uid://clf07a7mlb2dr" path="res://sounds/fail.wav" id="4_koab0"]
+[ext_resource type="Texture2D" uid="uid://nhtvm0ojxs6x" path="res://sprites/egg_life3.png" id="5_6f5g3"]
 [ext_resource type="Script" uid="uid://c0woveat4ed5d" path="res://scripts/bump.gd" id="5_mw5tf"]
+[ext_resource type="Texture2D" uid="uid://bf7i2s6pryyd4" path="res://sprites/egg_life4.png" id="6_50afj"]
 
 [node name="Totaling" type="Control" unique_id=2110284584]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_8wigp")
 good_sound = ExtResource("2_lmuwd")
-neutral_sound = ExtResource("3_mw5tf")
+hurt_sound = ExtResource("3_mw5tf")
 bad_sound = ExtResource("4_koab0")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=867696362]
-z_index = 10
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 165.0
-offset_top = 172.0
-offset_right = 301.0
-offset_bottom = 222.0
-grow_horizontal = 0
-grow_vertical = 0
+[node name="Panel" type="Panel" parent="." unique_id=1664685441]
+layout_mode = 0
+offset_right = 224.0
+offset_bottom = 185.0
 
-[node name="Total" type="Label" parent="PanelContainer" unique_id=1556394730]
-layout_mode = 2
+[node name="LifeBump" type="Control" parent="Panel" unique_id=1666627008]
+anchors_preset = 0
+offset_left = 214.0
+offset_top = 5.0
+offset_right = 214.0
+offset_bottom = 5.0
+script = ExtResource("5_mw5tf")
+target_scale = Vector2(1.1, 1.1)
+
+[node name="Life" type="TextureRect" parent="Panel/LifeBump" unique_id=878498059 node_paths=PackedStringArray("bump")]
+layout_mode = 0
+offset_left = -25.0
+offset_top = -3.0
+offset_right = 7.0
+offset_bottom = 29.0
+pivot_offset = Vector2(16, 17)
+texture = ExtResource("3_hbyh4")
+script = ExtResource("2_8p4pf")
+full_health = ExtResource("3_hbyh4")
+okay_health = ExtResource("4_4o11l")
+hurt_health = ExtResource("5_6f5g3")
+dead_health = ExtResource("6_50afj")
+bump = NodePath("..")
+
+[node name="Bump" type="Control" parent="Panel" unique_id=1628542793]
+anchors_preset = 0
+offset_left = 84.0
+offset_top = 130.0
+offset_right = 220.0
+offset_bottom = 180.0
+pivot_offset = Vector2(0, 26)
+script = ExtResource("5_mw5tf")
+target_scale = Vector2(1.1, 1.1)
+
+[node name="Total" type="Label" parent="Panel/Bump" unique_id=1556394730]
+layout_mode = 0
+offset_right = 136.0
+offset_bottom = 45.0
 theme_override_colors/font_color = Color(1, 1, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 32
 text = "$1.00"
 horizontal_alignment = 2
-script = ExtResource("5_mw5tf")
-target_scale = Vector2(1.1, 1.1)
+
+[node name="WordSpot" type="Control" parent="Panel/Bump/Total" unique_id=263073000]
+anchors_preset = 0
+offset_left = 75.0
+offset_top = -10.0
+offset_right = 75.0
+offset_bottom = -10.0
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2090966277]

@@ -9,6 +9,7 @@ extends PanelContainer
 @export var container: IngredientContainer
 @export var ingredient_scene: PackedScene # could be different than container
 @export var prep_zone: CuttingBoard # if set, put ingredient here instead. Block if occupied. NOT A REAL prep_zone, RENAME THOSE
+@export var arcade_mode: bool = true # TODO: Eventually have non-arcade modes
 
 var _ingredient: Ingredient
 var disabled: bool
@@ -18,7 +19,10 @@ func _ready():
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	SignalBus.ingredient_used.connect(_check_update)
+	SignalBus.sale_made.connect(func(a): _update_text())
 	_ingredient = ingredient_scene.instantiate()
+	# TODO: idfk
+	Globals.inventory.item_stock[_ingredient.id].amount = _ingredient.refill_amount * 4
 	_update_text()
 
 func _on_mouse_entered():
@@ -41,7 +45,21 @@ func _input(event: InputEvent) -> void:
 				prep_zone.container = container
 				prep_zone.place_ingredient(inst)
 		else:
-			container.refill()
+			if arcade_mode:
+				var amount = _ingredient.cost * _ingredient.refill_amount
+				if Globals.money >= amount or true:
+					Globals.money -= amount
+					SignalBus.inventory_purchased.emit(amount)
+					# TODO: Move this to just happen at money in main HUD
+					var log = GuiLogger.print("-%.2f" % amount, Color.RED)
+					log.global_position = global_position
+					get_tree().root.add_child(log)
+					container.refill()
+			else:
+				container.refill()
+				Globals.inventory.item_stock[_ingredient.id].amount -= _ingredient.refill_amount
+				var stock = Globals.inventory.item_stock[_ingredient.id]
+				SignalBus.inventory_updated.emit(_ingredient.id, stock.amount)
 			_update_text()
 
 func _check_update(container: IngredientContainer):
@@ -52,10 +70,15 @@ func _update_text():
 	var diff = container.capacity - container.amount
 	icon.texture = _ingredient.icon_sprite
 	label.text = _ingredient.label
-	var will_take = min(container.refill_amount, container.capacity - container.amount)
-	will_take_amount.text = "-%d" % will_take if will_take > 0 else ""
-	quantity.text = "%d" % Globals.inventory.item_stock[container.ingredient_id].amount
-	disabled = diff == 0
+	will_take_amount.text = ""
+	if arcade_mode:
+		quantity.text = "$%.2f" % (_ingredient.cost * _ingredient.refill_amount)
+	else:
+		quantity.text = "%d" % Globals.inventory.item_stock[container.ingredient_id].amount
+		if diff >= _ingredient.refill_amount:
+			will_take_amount.text = "-%d" % _ingredient.refill_amount
+	# disable if container not empty enough, or if too poor to buy 
+	disabled = diff < container._refill_amount or Globals.money < _ingredient.cost * _ingredient.refill_amount
 	if disabled:
 		modulate = Color(modulate, .5)
 		_set_highlight(false)

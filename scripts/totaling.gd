@@ -1,14 +1,16 @@
 class_name Totaling
 extends Control
 
-signal done
+signal done(total: float)
 
-@onready var total_text: Bump = $PanelContainer/Total
-@onready var total_panel: PanelContainer = $PanelContainer
+@onready var life: Life = $Panel/LifeBump/Life
+@onready var total_text: Label = $Panel/Bump/Total
+@onready var total_bump = $Panel/Bump
+@onready var word_spot: Control = $Panel/Bump/Total/WordSpot
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 @export var good_sound: AudioStream
-@export var neutral_sound: AudioStream
+@export var hurt_sound: AudioStream
 @export var bad_sound: AudioStream
 
 var ticket: Ticket
@@ -20,28 +22,56 @@ func _ready():
 	var items = ticket.items.get_children() as Array[TicketItem]
 	var ing_copy = attempt.ingredients.duplicate() as Array[Ingredient]
 	var total = 0
+	var dead := false
+	# loop through expected ingredients and grade
 	for g in goal.ingredients:
-		if g.base_price <= 0:
-			continue
 		var best = -1
-		audio.stream = bad_sound
+		var perfect := false
+		audio.stream = hurt_sound
 		var color = Color.RED
 		for i in range(ing_copy.size()):
 			if ing_copy[i].id == g.id:
 				best = i
 				audio.stream = good_sound
 				color = Color.GREEN
-			elif not best and ing_copy[i].similar_ingredients.any(func(s): s == g.id):
+				perfect = true
+			elif best < 0 and g.similar_ingredients.any(func(s): return s == ing_copy[i].id):
 				best = i
-				audio.stream = neutral_sound
+				audio.stream = hurt_sound
 				color = Color.YELLOW
-		total_text.trigger_bump()
+				life.do_damage(1)
 		var item = items[items.find_custom(func(i): return i._ingredient.id == g.id)]
 		var ing = ing_copy.pop_at(best) if best >= 0 else null
-		total_panel.global_position.y = item.global_position.y
+		total_bump.global_position.y = item.global_position.y
 		audio.play()
-		total += g.base_price
-		total_text.text = "$%.2f" % total
-		total_panel.add_child(GuiLogger.print("$%.2f" % g.base_price, color, .5))
+		# get hurt or not
+		if not perfect:
+			life.do_damage(2)
+			if life.health <= 0:
+				dead = true
+				audio.stream = bad_sound
+				audio.play()
+		# gain money or not
+		if dead:
+			total = 0
+			total_text.text = "$0.00"
+			total_text.add_theme_color_override("font_color", Color.RED)
+		elif best >= 0 and g.base_price > 0:
+			word_spot.add_child(GuiLogger.print("+$%.2f" % g.base_price, color, 1))
+			total += g.base_price
+			total_text.text = "$%.2f" % total
+			total_bump.trigger_bump()
+		elif g.base_price > 0:
+			word_spot.add_child(GuiLogger.print("Wrong", color, 1))
 		await get_tree().create_timer(.5).timeout
-	done.emit()
+	# for remaining ingredients on submitted sandwich (which are at this point definitely wrong)
+	for ing in ing_copy:
+		audio.stream = hurt_sound
+		audio.play()
+		if life.health <= 0:
+			audio.stream = bad_sound
+			audio.play()
+		life.do_damage(2)
+		word_spot.add_child(GuiLogger.print("Unwanted Ingredient", Color.RED, 1))
+		await get_tree().create_timer(.5).timeout
+	done.emit(total)

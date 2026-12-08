@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://wyj8wl7cfjrb"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_gk7o7"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_iq106"]
+[ext_resource type="Texture2D" uid="uid://sjyajyocsy4y" path="res://sprites/over_hard_egg.png" id="2_re6pb"]
+[ext_resource type="PackedScene" uid="uid://c56i85typuib" path="res://scenes/food/egg/over_burnt_egg.tscn" id="3_sladr"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="4_iq106"]
+
+[sub_resource type="Resource" id="Resource_xpe5a"]
+script = ExtResource("2_iq106")
+cooked_ingredient = ExtResource("3_sladr")
+cooker = "stove"
+cook_time = 3.0
+finish_sound = ExtResource("4_iq106")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_83h7r"]
+radius = 24.020824
+
+[node name="OverHardEgg" unique_id=579245693 instance=ExtResource("1_gk7o7")]
+cook_methods = Array[ExtResource("2_iq106")]([SubResource("Resource_xpe5a")])
+id = "over_hard_egg"
+label = "Egg OH"
+is_edible = true
+hover_sprite = ExtResource("2_re6pb")
+placed_sprite = ExtResource("2_re6pb")
+icon_sprite = ExtResource("2_re6pb")
+similar_ingredients = Array[String](["over_easy_egg", "over_medium_egg"])
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("2_re6pb")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("CircleShape2D_83h7r")

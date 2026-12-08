@@ -1,5 +1,5 @@
 class_name Bump
-extends Label
+extends Control
 
 @export var duration: float = .15
 @export var target_scale: Vector2 = Vector2(1.2, 1.2)

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bfs6c66msao0" path="res://scripts/tickets/ticket_list_item.gd" id="2_brr4t"]
 
 [node name="TicketListItem" unique_id=1795975125 instance=ExtResource("1_2v6g5")]
+offset_bottom = 40.0
 script = ExtResource("2_brr4t")
 
 [node name="TextureRect" parent="Hbox" parent_id_path=PackedInt32Array(851348251) index="0" unique_id=45892460]
@@ -14,4 +15,5 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-text = "qwWEQRAERT"
+text = "Egg"
+horizontal_alignment = 2

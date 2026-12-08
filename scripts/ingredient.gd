@@ -12,8 +12,11 @@ signal done_cookin(ingredient: Ingredient)
 @export var label: String
 @export var is_edible: bool
 @export var is_sauce: bool
-@export var base_price: float
+@export var base_price: float # amount you sell it for
+@export var cost: float # amount you pay for one of it to restock
 
+# container will use this amount to replenish, inventory will use to deduct
+@export var refill_amount: int
 @export var hover_sprite: Texture2D
 @export var placed_sprite: Texture2D
 @export var icon_sprite: Texture2D
@@ -66,8 +69,8 @@ func finish_cookin():
 		bread.ingredients.remove_at(bread.ingredients.find(self))
 	# TODO: hacky, avoids removing the ingredient that is trying to play the sound
 	# if play on cook instead, what to do about burnt ingredients different sound and start cooking sound
-	instance.audio.stream = method.finish_sound
-	instance.audio.play()
+	dropzone.audio.stream = method.finish_sound
+	dropzone.audio.play()
 	instance.dropzone = dropzone
 	done_cookin.emit(instance)
 	queue_free.call_deferred()

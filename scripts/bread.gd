@@ -4,12 +4,13 @@ extends Ingredient
 const VARIANCE := 5.0
 
 @onready var ingredient_spot: Node2D = $ingredient_spot
+@onready var place_sound: AudioStream = preload("res://sounds/place.wav")
 
 @export var requires_top: bool # require another seperate slice to complete sando or no
+@export var ingredients: Array[Ingredient]
 
 const MAX_DIFFERENCE_TO_MATCH := 3
 
-var ingredients: Array[Ingredient]
 var closed: bool
 
 func _ready():
@@ -41,6 +42,7 @@ func compare_differences(bread: Bread) -> int:
 			var score = ingredient.compare_ingredient(ing)
 			if score > 0:
 				bread_ingredients_copy.remove_at(bread_ingredients_copy.find(ing))
+			matches += score
 		differences += 2 - matches # matches of 2 == 0 diffs
 	for ingredient in bread_ingredients_copy:
 		differences += 2 # extra unwanted ingredient same penalty as missing ingredient
@@ -59,9 +61,11 @@ func add_ingredient(ingredient: Ingredient, no_variance: bool = false):
 		random_variance = Vector2(randf_range(-VARIANCE, VARIANCE), randf_range(-VARIANCE, VARIANCE))
 	ingredient.global_position = ingredient_spot.global_position + random_variance
 	ingredient.z_index = 1
-	if cooking and ingredient.cook_methods.find_custom(func(c): return c.cooker == "bread"):
+	if cooking and ingredient.cook_methods.find_custom(func(c): return c.cooker == "bread") >= 0:
 		ingredient.cook("bread")
 		ingredient.done_cookin.connect(func(i): add_ingredient(i, true))
+	audio.stream = place_sound
+	audio.play()
 
 # copies ingredients from self to to
 func copy_ingredients(to: Bread) -> void:

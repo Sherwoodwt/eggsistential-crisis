@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c56i85typuib"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_sywan"]
+[ext_resource type="Texture2D" uid="uid://du1puwg4wtqy8" path="res://sprites/over_burnt_egg.png" id="2_fja8l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s4k52"]
+radius = 24.0
+
+[node name="OverBurntEgg" unique_id=579245693 instance=ExtResource("1_sywan")]
+id = "over_burnt_egg"
+label = "Burnt Egg"
+hover_sprite = ExtResource("2_fja8l")
+placed_sprite = ExtResource("2_fja8l")
+icon_sprite = ExtResource("2_fja8l")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("2_fja8l")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("CircleShape2D_s4k52")

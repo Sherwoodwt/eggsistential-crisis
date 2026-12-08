@@ -6,10 +6,19 @@ var demo_sandwich: Bread # makes an invalid sandwich composed of all current top
 
 func _ready():
 	# get first bread
-	demo_sandwich = Globals.inventory.bread_scenes.front().instantiate()
+	demo_sandwich = Globals.inventory.bread_scenes.front().instantiate() as Bread
 	demo_sandwich.hide()
 	demo_sandwich.label = "Base Price"
 	add_child(demo_sandwich)
+	# add free sauce and egg
+	var sauce = Globals.inventory.sauce_scenes.front().instantiate() as Ingredient
+	sauce.label = ""
+	add_child(sauce)
+	demo_sandwich.add_ingredient(sauce)
+	var egg = Globals.inventory.egg_scenes.front().instantiate() as Ingredient
+	egg.label = ""
+	add_child(egg)
+	demo_sandwich.add_ingredient(egg)
 	for t in Globals.inventory.topping_scenes:
 		_try_add_ingredient(t)
 	ticket.set_sandwich(demo_sandwich)

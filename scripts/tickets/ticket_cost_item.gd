@@ -10,7 +10,7 @@ func _ready():
 	SignalBus.inventory_updated.connect(_handle_inventory_update)
 
 func _handle_inventory_update(id: String, amount: int):
-	if id == _ingredient.id:
+	if _ingredient and id == _ingredient.id:
 		_update()
 	if amount <= 0:
 		modulate = Color(modulate, .5)

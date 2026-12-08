@@ -8,8 +8,7 @@ extends ToolZone
 @export var no_knife_sprite: Texture2D
 
 var container: IngredientContainer
-var click_delayed: bool
-var _knife: Knife
+var _knife: Tool
 
 func can_place(ingredient: Ingredient) -> bool:
 	return false
@@ -17,7 +16,8 @@ func can_place(ingredient: Ingredient) -> bool:
 func place_ingredient(ingredient: Ingredient):
 	super(ingredient)
 	disabled = true
-	if not ingredient.cook_methods.any(func(c): return c.cooker == Knife.KNIFE_ID):
+	if _knife and not ingredient.cook_methods.any(func(c): return c.cooker == _knife.id):
+		audio.play()
 		container.refill()
 		ingredient.queue_free()
 		_knife.queue_free()
@@ -25,12 +25,10 @@ func place_ingredient(ingredient: Ingredient):
 
 func _input(event: InputEvent) -> void:
 	super(event)
-	if click_delayed: return
 	if ingredient and Input.is_action_just_pressed("click") and entered:
 		if _knife:
 			_knife.queue_free()
-		_knife = knife_scene.instantiate() as Knife
-		_knife._toolzone = self
+		_knife = knife_scene.instantiate() as Tool
 		add_child(_knife)
 		_sprite.texture = no_knife_sprite
 	elif _knife and Input.is_action_just_released("click"):

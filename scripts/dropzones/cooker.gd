@@ -60,17 +60,18 @@ func done_cookin(result: Ingredient):
 func set_ingredient(ing: Ingredient):
 	if not ingredient: # only do it when placed, not when cooked into a new thing
 		audio.stream = cook_sound
-	audio.play()
 	ing.dropzone = self
 	smoke.emitting = true
 	if ingredient is Bread:
 		(ingredient as Bread).add_ingredient(ing)
 	else:
+		audio.play()
 		if ing is Bread:
 			for i in (ing as Bread).ingredients:
 				i.dropzone = self
 		ingredient = ing
-		ingredient.done_cookin.connect(done_cookin)
+		if not ingredient.done_cookin.get_connections().any(func(c): return c.callable == done_cookin):
+			ingredient.done_cookin.connect(done_cookin)
 		ingredient.cook(self.id)
 		progress.max_value = ingredient.timer.wait_time
 

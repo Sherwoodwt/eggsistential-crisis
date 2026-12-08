@@ -1,7 +1,7 @@
 class_name Ticket
 extends Control
 
-signal done_totaling
+signal done_totaling(total: float)
 
 @onready var highlight_shader: Shader = preload("res://shaders/ready.gdshader")
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
@@ -111,18 +111,13 @@ func check_ready(sandwiches: Array[Bread]):
 		sandwich_match_score = -50
 		material = null
 
-func get_price() -> float:
-	var total := 0.0
-	for ing in sandwich_match.ingredients:
-		total += ing.base_price
-	return total
-
 func start_totaling():
 	var inst = totaling_scene.instantiate() as Totaling
 	inst.ticket = self
 	add_child(inst)
-	await inst.done
-	done_totaling.emit()
+	move_child(inst, 0)
+	var total = await inst.done
+	done_totaling.emit(total)
 
 func _fail_ticket():
 	timer.stop()

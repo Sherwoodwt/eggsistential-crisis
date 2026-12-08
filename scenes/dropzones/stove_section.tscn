@@ -58,10 +58,10 @@ process_material = SubResource("ParticleProcessMaterial_27yhm")
 
 [node name="AudioStreamPlayer2D" parent="." index="6" unique_id=2130142318]
 stream = ExtResource("5_obhj3")
-volume_db = -11.361
+volume_db = -9.0
 
 [node name="StartPoint" parent="." index="7" unique_id=1963526420]
-position = Vector2(0, 61)
+position = Vector2(0, 86)
 
 [node name="EndPoint" parent="." index="8" unique_id=1921311999]
-position = Vector2(0, -47)
+position = Vector2(0, 12)

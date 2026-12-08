@@ -19,9 +19,10 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
 size = Vector2(94, 47)
 
-[node name="SlicedToast" unique_id=579245693 instance=ExtResource("1_a8a30")]
+[node name="SlicedToast" unique_id=579245693 node_paths=PackedStringArray("ingredients") instance=ExtResource("1_a8a30")]
 script = ExtResource("1_47wlh")
 requires_top = false
+ingredients = []
 cook_methods = Array[ExtResource("2_n8mpr")]([SubResource("Resource_o421x")])
 id = "sliced_toast"
 label = "Toast"
@@ -40,4 +41,4 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_5yv1l")
 
 [node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=1579949467]
-position = Vector2(-16, 0)
+position = Vector2(-24, 0)

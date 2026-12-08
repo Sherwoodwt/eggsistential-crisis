@@ -25,8 +25,7 @@ func do_action():
 		animator.hide()
 		# TODO: Money transaction here
 		ticket.start_totaling()
-		await ticket.done_totaling
-		var price := ticket.get_price()
+		var price = await ticket.done_totaling
 		var text := ""
 		var score := ticket.sandwich_match_score
 		var color := Color.GREEN
@@ -54,12 +53,8 @@ func do_action():
 		
 		Globals.money += price
 		var log = "%s" % text
-		if score > -5:
-			speech_spot.add_child(GuiLogger.print("$%.2f" % price))
-			audio.stream = cash_sound
-			audio.play()
-			await get_tree().create_timer(2).timeout
 		audio.stream = sound
 		audio.play()
 		speech_spot.add_child(GuiLogger.print(log, color))
+		await get_tree().create_timer(2).timeout
 		SignalBus.sale_made.emit(ticket)
