@@ -10,12 +10,22 @@
 script = ExtResource("2_eiewd")
 cooked_ingredient = ExtResource("3_xhexe")
 cooker = "stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("4_xhexe")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_iq106"]
+script = ExtResource("2_eiewd")
+cooked_ingredient = ExtResource("3_xhexe")
+cooker = "buttered_stove"
 cook_time = 4.0
+alternative = true
 finish_sound = ExtResource("4_xhexe")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [node name="CirspyScrambledEgg" unique_id=579245693 instance=ExtResource("1_hmjts")]
-cook_methods = Array[ExtResource("2_eiewd")]([SubResource("Resource_83gjh")])
+cook_methods = Array[ExtResource("2_eiewd")]([SubResource("Resource_83gjh"), SubResource("Resource_iq106")])
 id = "crispy_scrambled_egg"
 label = "Egg Crsp"
 is_edible = true

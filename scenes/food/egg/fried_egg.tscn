@@ -8,11 +8,21 @@
 [ext_resource type="PackedScene" uid="uid://cc0jc76c1sbh4" path="res://scenes/food/egg/over_easy_egg.tscn" id="5_mxdrv"]
 [ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="6_4tjkn"]
 
+[sub_resource type="Resource" id="Resource_8x6fu"]
+script = ExtResource("2_gbq58")
+cooked_ingredient = ExtResource("3_8hkag")
+cooker = "buttered_stove"
+cook_time = 5.0
+alternative = true
+finish_sound = ExtResource("4_tc3t7")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
 [sub_resource type="Resource" id="Resource_6phm8"]
 script = ExtResource("2_gbq58")
 cooked_ingredient = ExtResource("3_8hkag")
 cooker = "stove"
 cook_time = 5.0
+alternative = true
 finish_sound = ExtResource("4_tc3t7")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
@@ -27,7 +37,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 radius = 23.021729
 
 [node name="FriedEgg" unique_id=579245693 instance=ExtResource("1_gbq58")]
-cook_methods = Array[ExtResource("2_gbq58")]([SubResource("Resource_6phm8"), SubResource("Resource_ki4sc")])
+cook_methods = Array[ExtResource("2_gbq58")]([SubResource("Resource_8x6fu"), SubResource("Resource_6phm8"), SubResource("Resource_ki4sc")])
 id = "fried_egg"
 label = "Egg Frd"
 is_edible = true

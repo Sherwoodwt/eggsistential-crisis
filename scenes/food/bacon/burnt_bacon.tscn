@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://brnq8i2pxx2t7"]
 
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_v05wh"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_ligry"]
 [ext_resource type="Texture2D" uid="uid://umlfw3dny0nl" path="res://sprites/burnt_bacon.png" id="2_vif5l"]
+[ext_resource type="PackedScene" uid="uid://vwf5has82td8" path="res://scenes/food/schmutz/big_schmutz.tscn" id="3_h0fid"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="4_nukyd"]
+
+[sub_resource type="Resource" id="Resource_2fbtf"]
+script = ExtResource("2_ligry")
+cooked_ingredient = ExtResource("3_h0fid")
+cooker = "spatular"
+finish_sound = ExtResource("4_nukyd")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [node name="BurntBacon" unique_id=579245693 instance=ExtResource("1_v05wh")]
+cook_methods = Array[ExtResource("2_ligry")]([SubResource("Resource_2fbtf")])
 id = "burnt_bacon"
 label = "Burnt Bacon"
+is_stuck = true
 base_price = 1.0
 hover_sprite = ExtResource("2_vif5l")
 placed_sprite = ExtResource("2_vif5l")

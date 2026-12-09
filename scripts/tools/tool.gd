@@ -38,6 +38,9 @@ func _physics_process(delta: float) -> void:
 			_toolzone.ingredient.done_cookin.connect(_handle_done_cooking)
 
 func _handle_done_cooking(ing: Ingredient):
+	if not ing or not _toolzone:
+		_handle_stop_doing()
+		return
 	_toolzone.place_ingredient(ing)
 	if not ing.cook_methods.any(func(m): return m.cooker == id):
 		_handle_stop_doing()
@@ -45,7 +48,9 @@ func _handle_done_cooking(ing: Ingredient):
 func _handle_start_doing():
 	_doing = true
 	_done = false
+	z_index = 0
 
 func _handle_stop_doing():
 	_doing = false
 	_done = false
+	z_index = 2

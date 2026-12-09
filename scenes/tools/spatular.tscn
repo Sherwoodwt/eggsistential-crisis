@@ -7,6 +7,7 @@
 size = Vector2(28, 3.5)
 
 [node name="Spatular" type="Area2D" unique_id=1767420606]
+z_index = 2
 script = ExtResource("1_xw7dx")
 id = "spatular"
 metadata/_custom_type_script = "uid://e3d2i81w8qt2"

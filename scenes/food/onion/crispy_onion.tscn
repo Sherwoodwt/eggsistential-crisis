@@ -11,6 +11,16 @@ script = ExtResource("2_ex6ol")
 cooked_ingredient = ExtResource("3_82obk")
 cooker = "stove"
 cook_time = 6.0
+alternative = true
+finish_sound = ExtResource("4_82obk")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_qmt17"]
+script = ExtResource("2_ex6ol")
+cooked_ingredient = ExtResource("3_82obk")
+cooker = "buttered_stove"
+cook_time = 4.0
+alternative = true
 finish_sound = ExtResource("4_82obk")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
@@ -19,7 +29,7 @@ radius = 23.0
 height = 46.0
 
 [node name="CrispyOnion" unique_id=579245693 instance=ExtResource("1_t8awi")]
-cook_methods = Array[ExtResource("2_ex6ol")]([SubResource("Resource_7m18n")])
+cook_methods = Array[ExtResource("2_ex6ol")]([SubResource("Resource_7m18n"), SubResource("Resource_qmt17")])
 id = "crispy_onion"
 label = "On Crsp"
 is_edible = true

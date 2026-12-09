@@ -6,6 +6,8 @@ extends Dropzone
 @export var capacity: int
 @export var amount: int
 @export var ingredient_scene: PackedScene
+@export var hide_on_grab: bool
+@export var last_amount: int = 1
 
 var _refill_amount: int
 var ingredient_id: String
@@ -30,15 +32,21 @@ func _ready():
 
 func pickup_ingredient():
 	ingredient.visible = true
-	highlight.visible = true
+	if hide_on_grab:
+		sprite.hide()
+	refresh_textures()
 
 func on_moved():
 	amount = max(amount - 1, 0)
 	_refresh()
+	if hide_on_grab:
+		sprite.show()
 
 func on_dropped():
 	ingredient.visible = false
-	highlight.visible = false
+	if hide_on_grab:
+		sprite.show()
+	refresh_textures()
 
 func refill():
 	amount = min(amount + _refill_amount, capacity)
@@ -50,13 +58,16 @@ func _refresh():
 	add_child(ingredient)
 	ingredient.visible = false
 	highlight.visible = false
+	refresh_textures()
+
+func refresh_textures():
 	disabled = amount <= 0
 	var ratio = float(amount) / float(capacity)
 	if ratio > .5:
 		sprite.texture = ingredient.full_container_sprite
 	else:
 		sprite.texture = ingredient.half_container_sprite
-	if amount == 1:
+	if amount <= last_amount:
 		sprite.texture = ingredient.last_container_sprite
-	if amount == 0:
+	if amount <= 0:
 		sprite.texture = ingredient.empty_container_sprite

@@ -87,24 +87,7 @@ func _input(event: InputEvent) -> void:
 		grabbed.emit()
 		SignalBus.ingredient_grabbed.emit(ingredient)
 	elif Input.is_action_just_released("click") and dragging:
-		hover_animation.hide()
-		if currently_held:
-			currently_held.show()
-		ingredient.sprite.texture = ingredient.placed_sprite
-		ingredient.z_index = 0
-		dragging = false
-		var dropzones = point_overlap(get_global_mouse_position())
-		# TODO: Maybe break this out if dropzones could use it
-		var i = dropzones.find_custom(func(d): return d.can_place(ingredient))
-		var dropzone = dropzones[i] as Dropzone if i >= 0 else null
-		if dropzone:
-			dropzone.place_ingredient(ingredient)
-			moved.emit(self)
-		else:
-			ingredient.global_position = global_position
-			ingredient.z_index = 0
-			dropped.emit()
-			SignalBus.ingredient_dropped.emit()
+		handle_release()
 	# obsolete deselect logic
 	#elif is_deselect and dragging:
 		#dragging = false
@@ -112,7 +95,28 @@ func _input(event: InputEvent) -> void:
 		#ingredient.sprite = 0
 		#dropped.emit()
 
+func handle_release():
+	hover_animation.hide()
+	if currently_held:
+		currently_held.show()
+	ingredient.sprite.texture = ingredient.placed_sprite
+	ingredient.z_index = 0
+	dragging = false
+	var dropzones = point_overlap(get_global_mouse_position())
+	# TODO: Maybe break this out if dropzones could use it
+	var i = dropzones.find_custom(func(d): return d.can_place(ingredient))
+	var dropzone = dropzones[i] as Dropzone if i >= 0 else null
+	if dropzone:
+		dropzone.place_ingredient(ingredient)
+		moved.emit(self)
+	else:
+		ingredient.global_position = global_position
+		ingredient.z_index = 0
+		dropped.emit()
+		SignalBus.ingredient_dropped.emit()
+
 func place_ingredient(ingredient: Ingredient):
+	if not ingredient: return
 	ingredient.reparent(self)
 	#ingredient.scale = self.scale
 	ingredient.global_position = self.global_position

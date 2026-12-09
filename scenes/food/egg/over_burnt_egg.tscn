@@ -1,14 +1,26 @@
 [gd_scene format=3 uid="uid://c56i85typuib"]
 
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_sywan"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_333a4"]
 [ext_resource type="Texture2D" uid="uid://du1puwg4wtqy8" path="res://sprites/over_burnt_egg.png" id="2_fja8l"]
+[ext_resource type="PackedScene" uid="uid://vwf5has82td8" path="res://scenes/food/schmutz/big_schmutz.tscn" id="3_plbyf"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="4_nb4js"]
+
+[sub_resource type="Resource" id="Resource_l10bu"]
+script = ExtResource("2_333a4")
+cooked_ingredient = ExtResource("3_plbyf")
+cooker = "spatular"
+finish_sound = ExtResource("4_nb4js")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s4k52"]
 radius = 24.0
 
 [node name="OverBurntEgg" unique_id=579245693 instance=ExtResource("1_sywan")]
+cook_methods = Array[ExtResource("2_333a4")]([SubResource("Resource_l10bu")])
 id = "over_burnt_egg"
 label = "Burnt Egg"
+is_stuck = true
 hover_sprite = ExtResource("2_fja8l")
 placed_sprite = ExtResource("2_fja8l")
 icon_sprite = ExtResource("2_fja8l")

@@ -15,6 +15,7 @@ load_path = "res://.godot/imported/cutting-board.png-9d2ef5d0e15bcdbab0fa2177071
 size = Vector2(144, 144)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_macbj"]
+size = Vector2(35.895, 20)
 
 [node name="CuttingBoard" unique_id=1394619472 instance=ExtResource("1_yanct")]
 script = ExtResource("2_macbj")

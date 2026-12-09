@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dr1yfrwcbnt31" path="res://sprites/bacon_container_half.png" id="4_3pcfo"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="4_movi1"]
 [ext_resource type="Texture2D" uid="uid://crcm43gw81wj" path="res://sprites/bacon_container_last.png" id="5_movi1"]
+[ext_resource type="PackedScene" uid="uid://bqp45iy664duc" path="res://scenes/food/bacon/soggy_bacon.tscn" id="5_nnotg"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="6_33fhv"]
 
 [sub_resource type="Resource" id="Resource_t64xj"]
 script = ExtResource("2_qys55")
@@ -17,8 +19,17 @@ cook_time = 8.0
 finish_sound = ExtResource("4_movi1")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
+[sub_resource type="Resource" id="Resource_0f1yk"]
+script = ExtResource("2_qys55")
+cooked_ingredient = ExtResource("5_nnotg")
+cooker = "buttered_stove"
+cook_time = 8.0
+alternative = true
+finish_sound = ExtResource("6_33fhv")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
 [node name="RawBacon" unique_id=579245693 instance=ExtResource("1_c48bf")]
-cook_methods = Array[ExtResource("2_qys55")]([SubResource("Resource_t64xj")])
+cook_methods = Array[ExtResource("2_qys55")]([SubResource("Resource_t64xj"), SubResource("Resource_0f1yk")])
 id = "raw_bacon"
 label = "Raw Bac"
 base_price = 1.0

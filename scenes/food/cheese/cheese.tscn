@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ccoulh85pmhfp" path="res://scenes/food/cheese/melted_cheese.tscn" id="5_1rm4w"]
 [ext_resource type="Texture2D" uid="uid://cx81f1fmc0vrb" path="res://sprites/last_cheese_container.png" id="5_g2xcm"]
 [ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="5_xqhcm"]
+[ext_resource type="PackedScene" uid="uid://clb8e0mmphd5f" path="res://scenes/food/cheese/soggy_cheese.tscn" id="6_gspsi"]
 [ext_resource type="Texture2D" uid="uid://cfnmmar0qyfon" path="res://sprites/empty_health.png" id="12_w4sxg"]
 [ext_resource type="Texture2D" uid="uid://brmov1wu88jgi" path="res://sprites/full_health.png" id="13_jbbcy"]
 
@@ -29,9 +30,18 @@ cook_time = 4.0
 finish_sound = ExtResource("5_xqhcm")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
+[sub_resource type="Resource" id="Resource_jec8x"]
+script = ExtResource("2_5q6io")
+cooked_ingredient = ExtResource("6_gspsi")
+cooker = "buttered_stove"
+cook_time = 2.0
+alternative = true
+finish_sound = ExtResource("5_xqhcm")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
 [node name="Cheese" unique_id=579245693 instance=ExtResource("1_ntseg")]
 script = ExtResource("2_of6gp")
-cook_methods = Array[ExtResource("2_5q6io")]([SubResource("Resource_mxdrv"), SubResource("Resource_1rm4w")])
+cook_methods = Array[ExtResource("2_5q6io")]([SubResource("Resource_mxdrv"), SubResource("Resource_1rm4w"), SubResource("Resource_jec8x")])
 id = "cheese"
 label = "Cheese"
 is_edible = true
@@ -43,7 +53,7 @@ icon_sprite = ExtResource("2_rhrb3")
 full_container_sprite = ExtResource("3_5q6io")
 half_container_sprite = ExtResource("4_syc5v")
 last_container_sprite = ExtResource("5_g2xcm")
-similar_ingredients = Array[String](["melted_cheese", "crispy_cheese"])
+similar_ingredients = Array[String](["melted_cheese", "crispy_cheese", "soggy_cheese"])
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_rhrb3")

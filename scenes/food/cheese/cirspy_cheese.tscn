@@ -11,6 +11,7 @@ script = ExtResource("2_8240h")
 cooked_ingredient = ExtResource("3_j1vyk")
 cooker = "stove"
 cook_time = 5.0
+alternative = true
 finish_sound = ExtResource("4_j1vyk")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
@@ -23,7 +24,7 @@ base_price = 0.5
 hover_sprite = ExtResource("2_hwgep")
 placed_sprite = ExtResource("2_hwgep")
 icon_sprite = ExtResource("2_hwgep")
-similar_ingredients = Array[String](["cheese", "melted_cheese"])
+similar_ingredients = Array[String](["cheese", "melted_cheese", "soggy_cheese"])
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_hwgep")

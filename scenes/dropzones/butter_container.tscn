@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://rfo2j7rwppq2"]
+
+[ext_resource type="PackedScene" uid="uid://bhuknbsq0bggq" path="res://scenes/dropzones/ingredient_container.tscn" id="1_kwrf3"]
+[ext_resource type="Texture2D" uid="uid://bsaex75ngm6il" path="res://sprites/butter_full.png" id="2_43gdx"]
+[ext_resource type="PackedScene" uid="uid://c8vg52fhkcygf" path="res://scenes/food/butter.tscn" id="2_ga0vh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga0vh"]
+size = Vector2(56, 62)
+
+[node name="ButterContainer" unique_id=1394619472 instance=ExtResource("1_kwrf3")]
+capacity = 64
+amount = 64
+ingredient_scene = ExtResource("2_ga0vh")
+hide_on_grab = true
+last_amount = 4
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_ga0vh")
+
+[node name="Highlight" parent="." index="1" unique_id=624597074]
+scale = Vector2(3, 3)
+
+[node name="Sprite2D" parent="." index="2" unique_id=1352951151]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("2_43gdx")
+
+[node name="Dull" parent="." index="4" unique_id=339949395]
+position = Vector2(9.536743e-07, 1.4305115e-06)
+scale = Vector2(55.999996, 62)
+texture = null

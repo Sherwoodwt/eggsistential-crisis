@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://fvjll7ql2j88" path="res://sounds/place.wav" id="4_ki4sc"]
 [ext_resource type="Texture2D" uid="uid://brmov1wu88jgi" path="res://sprites/full_health.png" id="4_obhj3"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="5_obhj3"]
+[ext_resource type="PackedScene" uid="uid://cwtvcmbwx4waw" path="res://scenes/butter_squares.tscn" id="7_dh1sd"]
 
 [sub_resource type="Curve" id="Curve_dh1sd"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7919075, 0), 0.0, 0.0, 0, 0]
@@ -61,7 +62,9 @@ stream = ExtResource("5_obhj3")
 volume_db = -9.0
 
 [node name="StartPoint" parent="." index="7" unique_id=1963526420]
-position = Vector2(0, 86)
+position = Vector2(0, 72)
 
 [node name="EndPoint" parent="." index="8" unique_id=1921311999]
-position = Vector2(0, 12)
+position = Vector2(0, 18)
+
+[node name="ButterSquares" parent="." index="9" unique_id=303653134 instance=ExtResource("7_dh1sd")]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b7wfm7ymer8ki"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_l8s4j"]
+[ext_resource type="Texture2D" uid="uid://mp4m7d7lyvgi" path="res://sprites/burnt_soggy_bacon.png" id="2_bvdun"]
+
+[node name="BurntSoggyBacon" unique_id=579245693 instance=ExtResource("1_l8s4j")]
+id = "burnt_soggy_bacon"
+label = "Bnt Sgy Bacon"
+base_price = 1.0
+hover_sprite = ExtResource("2_bvdun")
+placed_sprite = ExtResource("2_bvdun")
+icon_sprite = ExtResource("2_bvdun")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cnlm0d6vhn6sl"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_ptkqq"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_8n0bq"]
+[ext_resource type="Texture2D" uid="uid://c2e32xsagb1ng" path="res://sprites/schmutz3.png" id="2_cglna"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_5s6ep"]
+
+[sub_resource type="Resource" id="Resource_2u048"]
+script = ExtResource("2_8n0bq")
+cooker = "spatular"
+finish_sound = ExtResource("3_5s6ep")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[node name="LittleSchmutz" unique_id=579245693 instance=ExtResource("1_ptkqq")]
+cook_methods = Array[ExtResource("2_8n0bq")]([SubResource("Resource_2u048")])
+id = "little_schmutz"
+label = "Schmutz"
+is_stuck = true
+hover_sprite = ExtResource("2_cglna")
+placed_sprite = ExtResource("2_cglna")
+icon_sprite = ExtResource("2_cglna")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("2_cglna")

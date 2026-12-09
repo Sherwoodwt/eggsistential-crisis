@@ -12,6 +12,7 @@ signal done_cookin(ingredient: Ingredient)
 @export var label: String
 @export var is_edible: bool
 @export var is_sauce: bool
+@export var is_stuck: bool # if stuck, can't be moved
 @export var base_price: float # amount you sell it for
 @export var cost: float # amount you pay for one of it to restock
 
@@ -59,19 +60,21 @@ func stop_cookin():
 	cooking = false
 
 func finish_cookin():
-	var instance = method.cooked_ingredient.instantiate() as Ingredient
-	add_sibling(instance)
-	if self is Bread and instance is Bread:
-		(self as Bread).copy_ingredients(instance as Bread)
-	if method.cooker == "bread":
-		# removed previous from bread list
-		var bread := dropzone.ingredient as Bread
-		bread.ingredients.remove_at(bread.ingredients.find(self))
+	var instance = null
+	if method.cooked_ingredient:
+		instance = method.cooked_ingredient.instantiate() as Ingredient
+		instance.dropzone = dropzone
+		add_sibling(instance)
+		if self is Bread and instance is Bread:
+			(self as Bread).copy_ingredients(instance as Bread)
+		if method.cooker == "bread":
+			# removed previous from bread list
+			var bread := dropzone.ingredient as Bread
+			bread.ingredients.remove_at(bread.ingredients.find(self))
 	# TODO: hacky, avoids removing the ingredient that is trying to play the sound
 	# if play on cook instead, what to do about burnt ingredients different sound and start cooking sound
 	dropzone.audio.stream = method.finish_sound
 	dropzone.audio.play()
-	instance.dropzone = dropzone
 	done_cookin.emit(instance)
 	queue_free.call_deferred()
 

@@ -10,7 +10,17 @@
 script = ExtResource("2_afckt")
 cooked_ingredient = ExtResource("3_nrnsd")
 cooker = "stove"
-cook_time = 4.0
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("4_nrnsd")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_nrnsd"]
+script = ExtResource("2_afckt")
+cooked_ingredient = ExtResource("3_nrnsd")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
 finish_sound = ExtResource("4_nrnsd")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
@@ -19,7 +29,7 @@ radius = 25.0
 height = 50.0
 
 [node name="CookedTomato" unique_id=579245693 instance=ExtResource("1_tdypc")]
-cook_methods = Array[ExtResource("2_afckt")]([SubResource("Resource_jmhup")])
+cook_methods = Array[ExtResource("2_afckt")]([SubResource("Resource_jmhup"), SubResource("Resource_nrnsd")])
 id = "cooked_tomato"
 label = "Tom Chrd"
 is_edible = true

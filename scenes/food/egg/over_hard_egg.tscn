@@ -11,6 +11,16 @@ script = ExtResource("2_iq106")
 cooked_ingredient = ExtResource("3_sladr")
 cooker = "stove"
 cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("4_iq106")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_so4nd"]
+script = ExtResource("2_iq106")
+cooked_ingredient = ExtResource("3_sladr")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
 finish_sound = ExtResource("4_iq106")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
@@ -18,7 +28,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 radius = 24.020824
 
 [node name="OverHardEgg" unique_id=579245693 instance=ExtResource("1_gk7o7")]
-cook_methods = Array[ExtResource("2_iq106")]([SubResource("Resource_xpe5a")])
+cook_methods = Array[ExtResource("2_iq106")]([SubResource("Resource_xpe5a"), SubResource("Resource_so4nd")])
 id = "over_hard_egg"
 label = "Egg OH"
 is_edible = true

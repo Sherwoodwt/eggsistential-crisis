@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cwtvcmbwx4waw"]
+
+[ext_resource type="Script" uid="uid://del7oih61qxeh" path="res://scripts/butter_squares.gd" id="1_djf32"]
+[ext_resource type="PackedScene" uid="uid://dp1exiaoc8rn7" path="res://scenes/butter_quad.tscn" id="2_8ckme"]
+[ext_resource type="AudioStream" uid="uid://b4tuernh06eku" path="res://sounds/spread.wav" id="2_utpuy"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="3_ypa1d"]
+
+[node name="ButterSquares" type="Node2D" unique_id=303653134]
+script = ExtResource("1_djf32")
+butter_sound = ExtResource("2_utpuy")
+evaporate_sound = ExtResource("3_ypa1d")
+
+[node name="Timer" type="Timer" parent="." unique_id=1356824566]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=43522830]
+
+[node name="ButterQuad1" parent="." unique_id=540623384 instance=ExtResource("2_8ckme")]
+position = Vector2(-22.5, -22.5)
+
+[node name="ButterQuad2" parent="." unique_id=1680859597 instance=ExtResource("2_8ckme")]
+position = Vector2(22.5, -22.5)
+
+[node name="ButterQuad3" parent="." unique_id=796572846 instance=ExtResource("2_8ckme")]
+position = Vector2(-22.5, 22.5)
+
+[node name="ButterQuad4" parent="." unique_id=1004307253 instance=ExtResource("2_8ckme")]
+position = Vector2(22.5, 22.5)

@@ -50,11 +50,15 @@
 [ext_resource type="PackedScene" uid="uid://dqqeqg7382n0g" path="res://scenes/menu.tscn" id="39_f56yk"]
 [ext_resource type="Texture2D" uid="uid://btsda6raxy14m" path="res://sprites/cyclops.png" id="39_w02cq"]
 [ext_resource type="Texture2D" uid="uid://dknpbbcbyom35" path="res://sprites/ugly_duckling.png" id="40_n343i"]
-[ext_resource type="PackedScene" uid="uid://c8rppq2yh077f" path="res://scenes/dropzones/spautla_zone.tscn" id="41_jfjvf"]
+[ext_resource type="PackedScene" uid="uid://c8rppq2yh077f" path="res://scenes/dropzones/grab_zone.tscn" id="41_jfjvf"]
 [ext_resource type="Texture2D" uid="uid://dbhh8udxn7t5x" path="res://sprites/toothfairy.png" id="41_qp8qj"]
 [ext_resource type="PackedScene" uid="uid://ci0um4xxfcfj5" path="res://scenes/cashier.tscn" id="42_4khfn"]
+[ext_resource type="PackedScene" uid="uid://rfo2j7rwppq2" path="res://scenes/dropzones/butter_container.tscn" id="42_iw6wy"]
+[ext_resource type="PackedScene" uid="uid://c8vg52fhkcygf" path="res://scenes/food/butter.tscn" id="43_c8lg5"]
+[ext_resource type="PackedScene" uid="uid://csrwlhaqynmem" path="res://scenes/tools/spatular.tscn" id="44_hn3sa"]
 [ext_resource type="Texture2D" uid="uid://bhjtyyoxj4ord" path="res://sprites/muffin_man.png" id="44_j5kjo"]
 [ext_resource type="Texture2D" uid="uid://b4r70p1raoy1q" path="res://sprites/easter_bunny.png" id="45_lcc8y"]
+[ext_resource type="Texture2D" uid="uid://1c05xa11w5xi" path="res://sprites/spatular_sideways.png" id="45_lhjoq"]
 [ext_resource type="Texture2D" uid="uid://fxuo8mlqbq74" path="res://sprites/saint_patrick.png" id="46_ggshf"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_w1l53"]
@@ -152,17 +156,25 @@ position = Vector2(472, -5.0000095)
 
 [node name="Bread1" parent="." unique_id=1394619472 instance=ExtResource("27_3d88f")]
 position = Vector2(-474, 103)
+hide_on_grab = false
+last_amount = 1
 
 [node name="Bread2" parent="." unique_id=1638330012 instance=ExtResource("27_3d88f")]
 position = Vector2(-384.00003, 103)
 ingredient_scene = ExtResource("10_6etr0")
+hide_on_grab = false
+last_amount = 1
 
 [node name="Meat1" parent="." unique_id=594305454 instance=ExtResource("27_3d88f")]
 position = Vector2(-474, 151.00002)
+hide_on_grab = false
+last_amount = 1
 
 [node name="Meat2" parent="." unique_id=387531494 instance=ExtResource("27_3d88f")]
 position = Vector2(-384, 151)
 ingredient_scene = ExtResource("28_5y2qq")
+hide_on_grab = false
+last_amount = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1313313486]
 modulate = Color(0.7178608, 0.6502605, 0.5815631, 1)
@@ -179,6 +191,8 @@ texture = SubResource("CanvasTexture_w1l53")
 [node name="EggCarton" parent="." unique_id=1624508887 instance=ExtResource("26_m2k7s")]
 position = Vector2(-384, 199)
 ingredient_scene = ExtResource("29_ffiuj")
+hide_on_grab = false
+last_amount = 1
 
 [node name="EggBowl" parent="." unique_id=831779814 instance=ExtResource("30_e5qi5")]
 position = Vector2(-474, 199)
@@ -186,25 +200,38 @@ position = Vector2(-474, 199)
 [node name="Cheese" parent="." unique_id=777425780 instance=ExtResource("27_3d88f")]
 position = Vector2(62, 64)
 ingredient_scene = ExtResource("21_dtwf3")
+hide_on_grab = false
+last_amount = 1
 
 [node name="Tomato" parent="." unique_id=1816807359 instance=ExtResource("27_3d88f")]
 position = Vector2(151.99998, 64)
 ingredient_scene = ExtResource("17_iw6wy")
+hide_on_grab = false
+last_amount = 1
 
 [node name="Onion" parent="." unique_id=1455765072 instance=ExtResource("27_3d88f")]
 position = Vector2(241.99997, 64)
 ingredient_scene = ExtResource("24_6ba64")
+hide_on_grab = false
+last_amount = 1
 
 [node name="Mayo" parent="." unique_id=1344460085 instance=ExtResource("27_3d88f")]
 position = Vector2(331.99997, 64)
 capacity = 6
 amount = 6
 ingredient_scene = ExtResource("12_msh6b")
+hide_on_grab = false
+last_amount = 1
 
 [node name="HotSauce" parent="." unique_id=1331350026 instance=ExtResource("30_ggshf")]
 position = Vector2(407, 63)
 capacity = 6
 amount = 6
+hide_on_grab = false
+last_amount = 1
+
+[node name="ButterContainer" parent="." unique_id=1206972042 instance=ExtResource("42_iw6wy")]
+position = Vector2(-188, 30)
 
 [node name="CuttingBoard" parent="." unique_id=2002262131 instance=ExtResource("32_ppkft")]
 position = Vector2(503, 169)
@@ -278,6 +305,11 @@ ingredient_scene = ExtResource("28_5y2qq")
 layout_mode = 2
 container = NodePath("../../../../../../Bread2")
 ingredient_scene = ExtResource("10_6etr0")
+
+[node name="FridgeItem4" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=775579265 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
+layout_mode = 2
+container = NodePath("../../../../../../ButterContainer")
+ingredient_scene = ExtResource("43_c8lg5")
 
 [node name="Fridge2" type="Area2D" parent="." unique_id=791325126]
 position = Vector2(533, 282)
@@ -408,6 +440,8 @@ position = Vector2(51, 273)
 
 [node name="SpautlaZone" parent="." unique_id=1664975067 instance=ExtResource("41_jfjvf")]
 position = Vector2(-161, 286)
+_item_scene = ExtResource("44_hn3sa")
+texture = ExtResource("45_lhjoq")
 
 [node name="CustomerWindow" parent="." unique_id=759986310 node_paths=PackedStringArray("ticket_generator") instance=ExtResource("32_mx7y2")]
 position = Vector2(-440, -87)
@@ -415,6 +449,7 @@ ticket_generator = NodePath("../TicketGenerator")
 wait_time = 30.0
 
 [node name="Menu" parent="." unique_id=996889747 instance=ExtResource("39_f56yk")]
+z_index = 1
 position = Vector2(-485, 2)
 
 [node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632]
