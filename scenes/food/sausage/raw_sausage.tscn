@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c4wh55841kw1p"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_3dbun"]
+[ext_resource type="Texture2D" uid="uid://bmqhjjdofwm4h" path="res://sprites/raw_sausage.png" id="2_4w4gp"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_o1vqj"]
+[ext_resource type="PackedScene" uid="uid://dduub2g33xskp" path="res://scenes/food/sausage/sausage.tscn" id="3_m2m8c"]
+[ext_resource type="Texture2D" uid="uid://ch3htxe21k6ib" path="res://sprites/sausage_container_full.png" id="3_yvdks"]
+[ext_resource type="Texture2D" uid="uid://mgu7nprfsun1" path="res://sprites/sausage_container_half.png" id="4_kecp1"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="4_x265e"]
+[ext_resource type="PackedScene" uid="uid://cmmbs4fns3q7h" path="res://scenes/food/sausage/soggy_sausage.tscn" id="5_ji3rl"]
+[ext_resource type="Texture2D" uid="uid://1inrkoplmr5d" path="res://sprites/sausage_container_last.png" id="5_svk6s"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="6_riaxu"]
+
+[sub_resource type="Resource" id="Resource_rjox7"]
+script = ExtResource("2_o1vqj")
+cooked_ingredient = ExtResource("3_m2m8c")
+cooker = "stove"
+cook_time = 6.0
+finish_sound = ExtResource("4_x265e")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_7o5sp"]
+script = ExtResource("2_o1vqj")
+cooked_ingredient = ExtResource("5_ji3rl")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("6_riaxu")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[node name="RawSausage" unique_id=579245693 instance=ExtResource("1_3dbun")]
+cook_methods = Array[ExtResource("2_o1vqj")]([SubResource("Resource_rjox7"), SubResource("Resource_7o5sp")])
+id = "raw_sausage"
+label = "Raw Saus"
+base_price = 1.0
+cost = 0.35
+refill_amount = 6
+hover_sprite = ExtResource("2_4w4gp")
+placed_sprite = ExtResource("2_4w4gp")
+icon_sprite = ExtResource("2_4w4gp")
+full_container_sprite = ExtResource("3_yvdks")
+half_container_sprite = ExtResource("4_kecp1")
+last_container_sprite = ExtResource("5_svk6s")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("2_4w4gp")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://df2j3i0dfttcu"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_lctre"]
+[ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_abddy"]
+[ext_resource type="Texture2D" uid="uid://uw3fqcgt2grg" path="res://sprites/burnt_bagel_icon.png" id="5_lctre"]
+[ext_resource type="Texture2D" uid="uid://dkem8kcrsca5r" path="res://sprites/burnt_bagel.png" id="6_abddy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(94, 47)
+
+[node name="BurntBagel" unique_id=579245693 node_paths=PackedStringArray("ingredients") instance=ExtResource("1_lctre")]
+script = ExtResource("2_abddy")
+requires_top = false
+ingredients = []
+id = "burnt_bagel"
+label = "Burnt Bagel"
+base_price = 5.0
+cost = 0.2
+hover_sprite = ExtResource("5_lctre")
+placed_sprite = ExtResource("6_abddy")
+icon_sprite = ExtResource("5_lctre")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("5_lctre")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="AudioStreamPlayer2D" parent="." index="3" unique_id=2016676308]
+position = Vector2(-11, 9)
+
+[node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=313749081]
+position = Vector2(-24, 0)

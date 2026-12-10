@@ -35,7 +35,8 @@ func _physics_process(delta: float) -> void:
 		if not _done and overlaps_area(_toolzone.end_point):
 			_done = true
 			_toolzone.ingredient.cook(id)
-			_toolzone.ingredient.done_cookin.connect(_handle_done_cooking)
+			if not _toolzone.ingredient.done_cookin.get_connections().any(func(c): return c.callable == _handle_done_cooking):
+				_toolzone.ingredient.done_cookin.connect(_handle_done_cooking)
 
 func _handle_done_cooking(ing: Ingredient):
 	if not ing or not _toolzone:

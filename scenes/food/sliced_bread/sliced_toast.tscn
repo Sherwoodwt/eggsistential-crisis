@@ -22,7 +22,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 script = ExtResource("2_n8mpr")
 cooked_ingredient = ExtResource("6_i3bhd")
 cooker = "buttered_stove"
-cook_time = 6.0
+cook_time = 4.0
 finish_sound = ExtResource("7_owobm")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 

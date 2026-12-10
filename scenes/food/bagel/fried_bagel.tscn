@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bw0uyka30wnec"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_oohkq"]
+[ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_6rb4d"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="3_3jor1"]
+[ext_resource type="PackedScene" uid="uid://df2j3i0dfttcu" path="res://scenes/food/bagel/burnt_bagel.tscn" id="4_6rb4d"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="5_3jor1"]
+[ext_resource type="Texture2D" uid="uid://dnd0ecmoicwgk" path="res://sprites/fried_bagel_icon.png" id="5_oohkq"]
+[ext_resource type="Texture2D" uid="uid://igp5hkauwjb8" path="res://sprites/fried_bagel.png" id="6_6rb4d"]
+
+[sub_resource type="Resource" id="Resource_lgeo7"]
+script = ExtResource("3_3jor1")
+cooked_ingredient = ExtResource("4_6rb4d")
+cooker = "stove"
+cook_time = 6.0
+alternative = true
+finish_sound = ExtResource("5_3jor1")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_nknu2"]
+script = ExtResource("3_3jor1")
+cooked_ingredient = ExtResource("4_6rb4d")
+cooker = "buttered_stove"
+cook_time = 12.0
+alternative = true
+finish_sound = ExtResource("5_3jor1")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(94, 47)
+
+[node name="FriedBagel" unique_id=579245693 node_paths=PackedStringArray("ingredients") instance=ExtResource("1_oohkq")]
+script = ExtResource("2_6rb4d")
+requires_top = false
+ingredients = []
+cook_methods = Array[ExtResource("3_3jor1")]([SubResource("Resource_lgeo7"), SubResource("Resource_nknu2")])
+id = "fried_bagel"
+label = "Bagel Frd"
+is_edible = true
+base_price = 5.0
+cost = 0.2
+hover_sprite = ExtResource("5_oohkq")
+placed_sprite = ExtResource("6_6rb4d")
+icon_sprite = ExtResource("5_oohkq")
+similar_ingredients = Array[String](["bagel", "toasted_bagel"])
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("5_oohkq")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="AudioStreamPlayer2D" parent="." index="3" unique_id=2016676308]
+position = Vector2(-11, 9)
+
+[node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=313749081]
+position = Vector2(-24, 0)

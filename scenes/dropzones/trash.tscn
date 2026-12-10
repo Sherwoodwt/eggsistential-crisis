@@ -2,12 +2,32 @@
 
 [ext_resource type="Script" uid="uid://dla5p03opnsh4" path="res://scripts/dropzones/trash.gd" id="1_2cq4d"]
 [ext_resource type="PackedScene" uid="uid://s426u62r6glt" path="res://scenes/dropzones/dropzone.tscn" id="1_w6jqc"]
-[ext_resource type="Texture2D" uid="uid://dbud3xiu1aw4b" path="res://sprites/container.png" id="2_2cq4d"]
+[ext_resource type="Texture2D" uid="uid://chx63qds5ckcq" path="res://sprites/trash.png" id="3_75pm5"]
+[ext_resource type="AudioStream" uid="uid://ddo3cif0ccnbv" path="res://sounds/squarsh.wav" id="4_2em73"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75pm5"]
+size = Vector2(90, 90)
 
 [node name="Trash" unique_id=1394619472 instance=ExtResource("1_w6jqc")]
 script = ExtResource("1_2cq4d")
 capacity = 100
 id = "trash"
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+shape = SubResource("RectangleShape2D_75pm5")
+
+[node name="Highlight" parent="." index="1" unique_id=624597074]
+scale = Vector2(3, 3)
+
 [node name="Sprite2D" type="Sprite2D" parent="." index="2" unique_id=2079057646]
-texture = ExtResource("2_2cq4d")
+scale = Vector2(3, 3)
+texture = ExtResource("3_75pm5")
+
+[node name="HoverAnimation" parent="." index="3" unique_id=1775807012]
+scale = Vector2(2, 2)
+
+[node name="Dull" parent="." index="4" unique_id=339949395]
+scale = Vector2(90, 90)
+
+[node name="AudioStreamPlayer2D" parent="." index="5" unique_id=2130142318]
+stream = ExtResource("4_2em73")

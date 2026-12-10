@@ -78,6 +78,9 @@ func done_cookin(result: Ingredient):
 	progress.max_value = ingredient.timer.wait_time
 
 func set_ingredient(ing: Ingredient):
+	# if setting the same ingredient, don't do nothing
+	if ingredient == ing:
+		return
 	if not ingredient: # only do it when placed, not when cooked into a new thing
 		audio.stream = cook_sound
 	ing.dropzone = self

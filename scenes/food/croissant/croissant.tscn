@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://ds3p1hfin8w3r"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_bsif4"]
+[ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_evhef"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="3_h8oe4"]
+[ext_resource type="Texture2D" uid="uid://bvvx4nxr8aik2" path="res://sprites/croissant_icon.png" id="3_jyix2"]
+[ext_resource type="PackedScene" uid="uid://btf3i3up8rvor" path="res://scenes/food/croissant/toasted_croissant.tscn" id="4_4rxpw"]
+[ext_resource type="Texture2D" uid="uid://naml4dah11y" path="res://sprites/croissant.png" id="4_c1p2q"]
+[ext_resource type="Texture2D" uid="uid://dyuk0udq7bh66" path="res://sprites/croissant_container_full.png" id="5_c7pok"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="5_obglt"]
+[ext_resource type="PackedScene" uid="uid://dmj6ldl2ydt3b" path="res://scenes/food/croissant/soggy_croissant.tscn" id="6_4rxpw"]
+[ext_resource type="Texture2D" uid="uid://c2y4a7se0m8i5" path="res://sprites/croissant_container_half.png" id="6_reig8"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="7_okukg"]
+[ext_resource type="Texture2D" uid="uid://bnkfqlt342hik" path="res://sprites/croissant_container_last.png" id="7_x1tno"]
+
+[sub_resource type="Resource" id="Resource_x1tno"]
+script = ExtResource("3_h8oe4")
+cooked_ingredient = ExtResource("4_4rxpw")
+cooker = "stove"
+cook_time = 8.0
+finish_sound = ExtResource("5_obglt")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_mu0rf"]
+script = ExtResource("3_h8oe4")
+cooked_ingredient = ExtResource("6_4rxpw")
+cooker = "buttered_stove"
+alternative = true
+finish_sound = ExtResource("7_okukg")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(94, 47)
+
+[node name="Croissant" unique_id=579245693 node_paths=PackedStringArray("ingredients") instance=ExtResource("1_bsif4")]
+script = ExtResource("2_evhef")
+requires_top = false
+ingredients = []
+cook_methods = Array[ExtResource("3_h8oe4")]([SubResource("Resource_x1tno"), SubResource("Resource_mu0rf")])
+id = "croissant"
+label = "Croissant"
+is_edible = true
+base_price = 5.0
+cost = 0.2
+refill_amount = 6
+hover_sprite = ExtResource("3_jyix2")
+placed_sprite = ExtResource("4_c1p2q")
+icon_sprite = ExtResource("3_jyix2")
+full_container_sprite = ExtResource("5_c7pok")
+half_container_sprite = ExtResource("6_reig8")
+last_container_sprite = ExtResource("7_x1tno")
+similar_ingredients = Array[String](["toasted_croissant", "soggy_croissant", "soggy_toasted_croissant"])
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("3_jyix2")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="AudioStreamPlayer2D" parent="." index="3" unique_id=2016676308]
+position = Vector2(-11, 9)
+
+[node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=313749081]
+position = Vector2(-24, 0)

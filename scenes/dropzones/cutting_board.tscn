@@ -15,7 +15,7 @@ load_path = "res://.godot/imported/cutting-board.png-9d2ef5d0e15bcdbab0fa2177071
 size = Vector2(144, 144)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_macbj"]
-size = Vector2(35.895, 20)
+size = Vector2(50.11, 20)
 
 [node name="CuttingBoard" unique_id=1394619472 instance=ExtResource("1_yanct")]
 script = ExtResource("2_macbj")
@@ -41,13 +41,14 @@ scale = Vector2(2, 2)
 scale = Vector2(144, 144)
 
 [node name="StartPoint" parent="." index="6" unique_id=1963526420]
-position = Vector2(32, -59)
+position = Vector2(38, -54)
 
 [node name="CollisionShape2D" parent="StartPoint" index="0" unique_id=1439805831]
 shape = SubResource("RectangleShape2D_macbj")
 
 [node name="EndPoint" parent="." index="7" unique_id=1921311999]
-position = Vector2(32, 38)
+position = Vector2(38, 43)
 
 [node name="CollisionShape2D" parent="EndPoint" index="0" unique_id=342427440]
+position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_macbj")

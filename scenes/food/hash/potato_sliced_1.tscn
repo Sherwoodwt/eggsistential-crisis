@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bxtxn3b4l2l7n"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_2lqeu"]
+[ext_resource type="Texture2D" uid="uid://cdvqt7gguabow" path="res://sprites/potato_chopped_1.png" id="2_24y8s"]
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_xu00h"]
+[ext_resource type="PackedScene" uid="uid://duheffddrlsk0" path="res://scenes/food/hash/potato_sliced_2.tscn" id="3_itdmf"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="4_u0suo"]
+
+[sub_resource type="Resource" id="Resource_ipqb0"]
+script = ExtResource("2_xu00h")
+cooked_ingredient = ExtResource("3_itdmf")
+cooker = "knife"
+finish_sound = ExtResource("4_u0suo")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[node name="PotatoSliced1" unique_id=579245693 instance=ExtResource("1_2lqeu")]
+cook_methods = Array[ExtResource("2_xu00h")]([SubResource("Resource_ipqb0")])
+id = "potato_sliced_1"
+label = "Potato"
+hover_sprite = ExtResource("2_24y8s")
+placed_sprite = ExtResource("2_24y8s")
+icon_sprite = ExtResource("2_24y8s")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("2_24y8s")
