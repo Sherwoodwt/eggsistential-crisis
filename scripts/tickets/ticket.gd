@@ -24,6 +24,7 @@ var highlight: ShaderMaterial
 var original_height: float
 var shifted_height: float
 var sent: bool
+var ticket_generator: TicketGenerator
 
 func _ready():
 	original_height = global_position.y
@@ -112,11 +113,14 @@ func check_ready(sandwiches: Array[Bread]):
 		material = null
 
 func start_totaling():
+	ticket_generator.pause_streak(true)
 	var inst = totaling_scene.instantiate() as Totaling
 	inst.ticket = self
+	inst.bonus = ticket_generator.bonus
 	add_child(inst)
 	move_child(inst, 0)
 	var total = await inst.done
+	ticket_generator.pause_streak(false)
 	done_totaling.emit(total)
 
 func _fail_ticket():

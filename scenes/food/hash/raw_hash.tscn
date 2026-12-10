@@ -34,6 +34,7 @@ id = "raw_hash"
 label = "Hash Raw"
 base_price = 1.0
 cost = 0.2
+refill_amount = 6
 hover_sprite = ExtResource("2_i73ok")
 placed_sprite = ExtResource("2_i73ok")
 icon_sprite = ExtResource("2_i73ok")

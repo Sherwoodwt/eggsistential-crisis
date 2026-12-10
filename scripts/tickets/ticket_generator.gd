@@ -3,8 +3,15 @@ extends Node
 
 const MAX_TICKETS := 4
 const MAX_TOPPINGS := 6
+const STREAK_THRESHOLD := 3
+const STREAK_MULTIPLIER := .1
+const STREAK_DEPLETE := .05
 
 @onready var ticket_bar = $Tickets/HBoxContainer
+@onready var streak_bar = $StreakBar
+@onready var streak_amount_label: Label = $StreakBar/StreakAmount
+@onready var streak_mult_label: Label = $StreakBar/StreakMult
+@onready var streak_progress: TextureProgressBar = $StreakBar/TextureProgressBar
 
 @export var toppings: Inventory
 @export var ticket_prefab: PackedScene
@@ -14,10 +21,26 @@ const MAX_TOPPINGS := 6
 var tickets: Array[Ticket]
 # temporary max which increases to actual MAX_TOPPINGS
 var topping_cap: int = 2
+var streak_amount: int
+var bonus := 1.0
+var deplete_amount: float
+var _paused: bool
 
 func _ready():
+	deplete_amount = STREAK_DEPLETE
+	streak_bar.hide()
 	SignalBus.sale_made.connect(_handle_sale)
-	SignalBus.ticket_expired.connect(remove_ticket)
+	SignalBus.ticket_expired.connect(_handle_expired)
+
+func _physics_process(delta: float) -> void:
+	if _paused:
+		return
+	if streak_amount > 0:
+		streak_progress.value -= deplete_amount
+		if streak_progress.value <= 0:
+			streak_amount = 0
+			bonus = 1.0
+			_update_streak()
 
 func take_order(customer: Customer):
 	if tickets.size() > MAX_TICKETS:
@@ -25,10 +48,12 @@ func take_order(customer: Customer):
 		return
 	var ticket := ticket_prefab.instantiate() as Ticket
 	ticket.customer = customer
+	ticket.ticket_generator = self
 	ticket.sandwich = random_sandwich()
 	ticket_bar.add_child(ticket)
 	ticket_bar.move_child(ticket, 0)
 	tickets.append(ticket)
+	_update_streak()
 	SignalBus.ticket_created.emit(ticket)
 
 # returns sandwich but doesn't add it to tree
@@ -56,8 +81,32 @@ func random_sandwich() -> Bread:
 func _handle_sale(ticket: Ticket):
 	if ticket in tickets:
 		remove_ticket(ticket)
+		if ticket.sandwich_match_score == 2:
+			streak_amount += 1
+		else:
+			streak_amount = 0
+		_update_streak()
 	if Globals.served_count > 2 * topping_cap:
 		topping_cap = min(topping_cap + 1, MAX_TOPPINGS)
+
+func _handle_expired(ticket: Ticket):
+	streak_amount = 0
+	_update_streak()
+	remove_ticket(ticket)
+
+func _update_streak():
+	bonus = 1.0
+	if streak_amount < STREAK_THRESHOLD:
+		streak_bar.hide()
+		return
+	bonus = 1 + (streak_amount * STREAK_MULTIPLIER)
+	streak_amount_label.text = "Streak: %d" % streak_amount
+	streak_mult_label.text = "X %.1f" % bonus
+	streak_progress.value = streak_progress.max_value
+	deplete_amount = STREAK_DEPLETE - (.01 * tickets.size())
+
+func pause_streak(paused: bool):
+	_paused = paused
 
 func has_room() -> bool:
 	return tickets.size() < MAX_TICKETS

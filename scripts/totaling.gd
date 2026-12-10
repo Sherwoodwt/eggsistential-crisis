@@ -3,9 +3,11 @@ extends Control
 
 signal done(total: float)
 
+const WAIT_TIME := .5
+
 @onready var life: Life = $Panel/LifeBump/Life
 @onready var total_text: Label = $Panel/Bump/Total
-@onready var total_bump = $Panel/Bump
+@onready var total_bump: Bump = $Panel/Bump
 @onready var word_spot: Control = $Panel/Bump/Total/WordSpot
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
@@ -14,6 +16,7 @@ signal done(total: float)
 @export var bad_sound: AudioStream
 
 var ticket: Ticket
+var bonus: float
 
 # runs through animation and dies, sending signal to say its done
 func _ready():
@@ -63,7 +66,7 @@ func _ready():
 			total_bump.trigger_bump()
 		elif g.base_price > 0:
 			word_spot.add_child(GuiLogger.print("Wrong", color, 1))
-		await get_tree().create_timer(.5).timeout
+		await get_tree().create_timer(WAIT_TIME).timeout
 	# for remaining ingredients on submitted sandwich (which are at this point definitely wrong)
 	for ing in ing_copy:
 		audio.stream = hurt_sound
@@ -73,5 +76,13 @@ func _ready():
 			audio.play()
 		life.do_damage(2)
 		word_spot.add_child(GuiLogger.print("Unwanted Ingredient", Color.RED, 1))
-		await get_tree().create_timer(.5).timeout
+		await get_tree().create_timer(WAIT_TIME).timeout
+	total *= bonus
+	if bonus != 1.0:
+		audio.stream = good_sound if bonus >= 1.0 else hurt_sound
+		audio.play()
+		total_text.text = "$%.2f" % total
+		word_spot.add_child(GuiLogger.print("X %.1f" % bonus))
+		total_bump.trigger_bump()
+		await get_tree().create_timer(WAIT_TIME).timeout
 	done.emit(total)
