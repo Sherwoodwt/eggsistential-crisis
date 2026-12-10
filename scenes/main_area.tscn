@@ -573,8 +573,8 @@ position = Vector2(-485, -5)
 [node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632]
 position = Vector2(0, 81)
 script = ExtResource("33_1lii2")
-min_time = 10.0
-max_time = 20.0
+min_time = 15.0
+max_time = 25.0
 customer_scene = ExtResource("34_dd4ty")
 customer_sprites = Array[Texture2D]([ExtResource("35_phwb7"), ExtResource("36_imbu8"), ExtResource("37_6mohm"), ExtResource("38_n5f0a"), ExtResource("39_w02cq"), ExtResource("40_n343i"), ExtResource("41_qp8qj"), ExtResource("44_j5kjo"), ExtResource("45_lcc8y"), ExtResource("46_ggshf")])
 
