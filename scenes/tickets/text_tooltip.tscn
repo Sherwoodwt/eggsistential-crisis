@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://7hq3ko577vj5"]
+
+[ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="1_4fawe"]
+[ext_resource type="Script" uid="uid://cs3eg1so6k185" path="res://scripts/tickets/ticket.gd" id="2_n8axu"]
+[ext_resource type="PackedScene" uid="uid://cxd1xuc88ompb" path="res://scenes/tickets/ticket_list_item.tscn" id="3_qcr4g"]
+[ext_resource type="PackedScene" uid="uid://dxaacyyk1dm5x" path="res://scenes/totaling.tscn" id="4_eeltf"]
+
+[node name="Ticket" type="NinePatchRect" unique_id=367528924]
+custom_minimum_size = Vector2(145, 0)
+offset_right = 236.0
+offset_bottom = 97.0
+size_flags_vertical = 3
+texture = ExtResource("1_4fawe")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("2_n8axu")
+time = 60.0
+ticket_item_scene = ExtResource("3_qcr4g")
+totaling_scene = ExtResource("4_eeltf")
+for_order = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=567248607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1140237874]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "testasdfasdfasdf asdf asdf asdf asdf asdfasdfasdf asdfasdf asdasdfasdf "
+autowrap_mode = 2

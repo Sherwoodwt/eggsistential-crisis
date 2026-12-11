@@ -22,6 +22,10 @@ SignalBus="*uid://db06svg5ca3gg"
 GuiLogger="*uid://36riuiydq5il"
 Globals="*uid://c2pyi8uo2xx3y"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [input]
 
 click={
