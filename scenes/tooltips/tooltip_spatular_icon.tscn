@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwqsbj18imp0k"]
+
+[ext_resource type="Texture2D" uid="uid://ts86le3vgsk3" path="res://sprites/spatular_cook_icon.png" id="1_a3nw6"]
+[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_eo2r4"]
+[ext_resource type="PackedScene" uid="uid://byeqk2hscless" path="res://scenes/tooltips/tooltip_spatular.tscn" id="3_eo2r4"]
+
+[node name="TextureRect" type="TextureRect" unique_id=1690100468]
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("1_a3nw6")
+expand_mode = 2
+
+[node name="HoverShow" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_eo2r4")]
+visible = false
+layout_mode = 0
+area = NodePath("..")
+
+[node name="TooltipSpatular" parent="HoverShow" unique_id=367528924 instance=ExtResource("3_eo2r4")]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 42.0
+offset_right = 252.0
+offset_bottom = 170.0

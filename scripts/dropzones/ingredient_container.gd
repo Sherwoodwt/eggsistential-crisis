@@ -3,10 +3,12 @@ extends Dropzone
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+@export var tooltip: TooltipIngredient
 @export var capacity: int
 @export var amount: int
 @export var ingredient_scene: PackedScene
 @export var hide_on_grab: bool
+@export var custom_tooltip: bool
 @export var last_amount: int = 1
 
 var _refill_amount: int
@@ -23,6 +25,8 @@ func _ready():
 	ingredient_id = ingredient.id
 	_refill_amount = ingredient.refill_amount
 	sprite.texture = ingredient.full_container_sprite
+	if tooltip:
+		tooltip.set_ingredient(ingredient)
 	
 	ingredient.visible = false
 	grabbed.connect(pickup_ingredient)

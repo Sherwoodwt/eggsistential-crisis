@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c531njn0bcka7"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_klxne"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_klxne"]
 [ext_resource type="Texture2D" uid="uid://b314dtd65x4x1" path="res://sprites/bacon.png" id="2_syvfo"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_xyt1r"]
 [ext_resource type="PackedScene" uid="uid://ocga3p5fnsqb" path="res://scenes/food/bacon/crispy_bacon.tscn" id="3_mrrqu"]

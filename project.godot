@@ -26,6 +26,10 @@ Globals="*uid://c2pyi8uo2xx3y"
 
 window/stretch/mode="canvas_items"
 
+[global_group]
+
+tooltip=""
+
 [input]
 
 click={

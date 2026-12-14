@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://drmadctnx65n2"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_v7d0e"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_v7d0e"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_4yopc"]
 [ext_resource type="Texture2D" uid="uid://cle1yytjgxgjr" path="res://sprites/potato_chopped_3.png" id="2_7ujme"]
 [ext_resource type="PackedScene" uid="uid://byh7x1km4vnar" path="res://scenes/food/hash/potato_sliced_4.tscn" id="3_eqkfb"]

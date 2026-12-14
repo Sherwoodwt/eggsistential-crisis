@@ -1,7 +1,10 @@
+class_name Cashier
 extends Clickzone
 
+@onready var animator: AnimatedSprite2D = $Highlight
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var speech_spot: Node2D = $SpeechSpot
+@onready var animation: AnimatedSprite2D = $AnimatedSprite2D
 
 @export var counter: Counter
 @export var cash_sound: AudioStream
@@ -20,7 +23,11 @@ func ticket_ready(ticket: Ticket):
 	animator.show()
 	self.ticket = ticket
 
+# override
 func do_action():
+	cash_out()
+
+func cash_out(comped: bool = false):
 	if animator.visible and ticket:
 		animator.hide()
 		# TODO: Money transaction here
@@ -56,5 +63,8 @@ func do_action():
 		audio.stream = sound
 		audio.play()
 		speech_spot.add_child(GuiLogger.print(log, color))
+		if price > 0:
+			animation.play()
 		await get_tree().create_timer(2).timeout
 		SignalBus.sale_made.emit(ticket)
+		animation.frame = 0

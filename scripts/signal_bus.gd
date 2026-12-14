@@ -1,5 +1,6 @@
 extends Node
 
+signal toggle_tooltips(visible: bool) # true doesn't set to visible, just enables them to ever be set to visible
 signal new_customer(customer: Customer)
 signal sale_made(ticket: Ticket)
 

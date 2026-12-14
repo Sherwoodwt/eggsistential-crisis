@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5pakbsrfrn56"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_4vxu8"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_4vxu8"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_h0spd"]
 [ext_resource type="Texture2D" uid="uid://b30dcoa3ieqsi" path="res://sprites/cheese_slice_1.png" id="2_nj12s"]
 [ext_resource type="PackedScene" uid="uid://bdgmkj0jyrwlu" path="res://scenes/food/cheese/cheese_sliced_2.tscn" id="3_f8x3f"]

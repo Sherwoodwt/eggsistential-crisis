@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0lknrabo4wln"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_e54xf"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_e54xf"]
 [ext_resource type="Texture2D" uid="uid://cty7m7ssrjd58" path="res://sprites/burnt_hash.png" id="2_8krb7"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_gqolv"]
 [ext_resource type="PackedScene" uid="uid://vwf5has82td8" path="res://scenes/food/schmutz/big_schmutz.tscn" id="3_skm5v"]

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://7hq3ko577vj5"]
+
+[ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="1_4fawe"]
+[ext_resource type="Script" uid="uid://gml41pj8c7fs" path="res://scripts/utils/tooltip.gd" id="2_0ppbp"]
+
+[node name="Tooltip" type="NinePatchRect" unique_id=367528924 node_paths=PackedStringArray("title_label", "text_label")]
+z_index = 10
+custom_minimum_size = Vector2(145, 0)
+offset_right = 236.0
+offset_bottom = 130.0
+size_flags_vertical = 3
+texture = ExtResource("1_4fawe")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+script = ExtResource("2_0ppbp")
+title_label = NodePath("MarginContainer/VBoxContainer/Title")
+text_label = NodePath("MarginContainer/VBoxContainer/Label")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1883937142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=795878032]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=514554007]
+custom_maximum_size = Vector2(218, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "Item:"
+autowrap_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1133873448]
+custom_maximum_size = Vector2(218, -1)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "An item which is used for some purpose I'm sure. Here's enough for line 3."
+autowrap_mode = 2

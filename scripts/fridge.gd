@@ -42,7 +42,10 @@ func _input(event: InputEvent) -> void:
 		opened = true
 		sprite.texture = open_sprite
 		menu.show()
+		await get_tree().process_frame
+		SignalBus.toggle_tooltips.emit(false)
 	elif not entered and Input.is_action_just_pressed("click"):
 		opened = false
 		sprite.texture = closed_sprite
 		menu.hide()
+		SignalBus.toggle_tooltips.emit(true)

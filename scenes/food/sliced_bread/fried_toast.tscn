@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c82rchvpiiglr"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_nknu2"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_nknu2"]
 [ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_ey68q"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="3_1b0da"]
 [ext_resource type="PackedScene" uid="uid://72a47y5ykqwp" path="res://scenes/food/sliced_bread/burnt_toast.tscn" id="4_uptve"]

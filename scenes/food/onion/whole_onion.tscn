@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cf3fl8s04lndj"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_dlcly"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_dlcly"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_8m4j3"]
 [ext_resource type="Texture2D" uid="uid://b01jrcya8xg2v" path="res://sprites/whole_onion.png" id="2_u3685"]
 [ext_resource type="PackedScene" uid="uid://lag22215qe3q" path="res://scenes/food/onion/onion_sliced_1.tscn" id="3_shb4e"]

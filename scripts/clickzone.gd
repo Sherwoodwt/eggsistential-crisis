@@ -1,8 +1,6 @@
 class_name Clickzone
 extends Area2D
 
-@onready var animator: AnimatedSprite2D = $Highlight
-
 var entered: bool
 
 func _ready():

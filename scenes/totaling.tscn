@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bucxdhh5vjowq" path="res://sprites/egg_life2.png" id="4_4o11l"]
 [ext_resource type="AudioStream" uid="uid://clf07a7mlb2dr" path="res://sounds/fail.wav" id="4_koab0"]
 [ext_resource type="Texture2D" uid="uid://nhtvm0ojxs6x" path="res://sprites/egg_life3.png" id="5_6f5g3"]
-[ext_resource type="Script" uid="uid://c0woveat4ed5d" path="res://scripts/bump.gd" id="5_mw5tf"]
+[ext_resource type="Script" uid="uid://c0woveat4ed5d" path="res://scripts/utils/bump.gd" id="5_mw5tf"]
 [ext_resource type="Texture2D" uid="uid://bf7i2s6pryyd4" path="res://sprites/egg_life4.png" id="6_50afj"]
 
 [node name="Totaling" type="Control" unique_id=2110284584]

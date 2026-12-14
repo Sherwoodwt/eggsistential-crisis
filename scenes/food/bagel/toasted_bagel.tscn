@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6jibbgbk120h"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_qnpii"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_qnpii"]
 [ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_uh4de"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="3_r1fp1"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="4_kioy6"]

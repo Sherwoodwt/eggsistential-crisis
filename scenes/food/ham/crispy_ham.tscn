@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c71gdh4hhonfm"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_lh5y5"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_lh5y5"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_8l1s6"]
 [ext_resource type="Texture2D" uid="uid://ua7fbnek0vbq" path="res://sprites/crispy_ham.png" id="2_o168w"]
 [ext_resource type="PackedScene" uid="uid://m1cx0qvqv5sg" path="res://scenes/food/ham/burnt_ham.tscn" id="3_bm15k"]

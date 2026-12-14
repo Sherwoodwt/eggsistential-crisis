@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://clet518eswh0q"]
+
+[ext_resource type="Texture2D" uid="uid://c0jg22j77tmrw" path="res://sprites/bread_cook_icon.png" id="1_cx7q1"]
+[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_ggya6"]
+[ext_resource type="PackedScene" uid="uid://0hgtekba0qeb" path="res://scenes/tooltips/tooltip_bread.tscn" id="3_ggya6"]
+
+[node name="TextureRect" type="TextureRect" unique_id=1690100468]
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("1_cx7q1")
+expand_mode = 2
+
+[node name="HoverShow" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_ggya6")]
+visible = false
+layout_mode = 0
+area = NodePath("..")
+
+[node name="TooltipBread" parent="HoverShow" unique_id=367528924 instance=ExtResource("3_ggya6")]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 42.0
+offset_right = 252.0
+offset_bottom = 170.0

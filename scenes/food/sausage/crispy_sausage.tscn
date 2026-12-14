@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dx2t57n7vrxjq"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_3eu70"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_3eu70"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_jkqvl"]
 [ext_resource type="Texture2D" uid="uid://bllfnb847b1yu" path="res://sprites/crispy_sausage.png" id="2_om3bk"]
 [ext_resource type="PackedScene" uid="uid://cnkegptu2s56f" path="res://scenes/food/sausage/burnt_sausage.tscn" id="3_entt3"]

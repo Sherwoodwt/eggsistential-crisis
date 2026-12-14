@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5u02kyx8r01v"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_7t8th"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_7t8th"]
 [ext_resource type="Texture2D" uid="uid://dd10khwuwxoiq" path="res://sprites/ham.png" id="2_po5h1"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_t8fh2"]
 [ext_resource type="Texture2D" uid="uid://brsgq4c81et5i" path="res://sprites/ham_container_full.png" id="3_7qdr4"]

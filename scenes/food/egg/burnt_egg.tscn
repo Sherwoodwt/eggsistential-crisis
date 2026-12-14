@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2b8fa2wtdgmh"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_odwr8"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_odwr8"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_ebsu4"]
 [ext_resource type="Texture2D" uid="uid://bava8d2dl0ff1" path="res://sprites/burnt_fried_egg.png" id="2_odwr8"]
 [ext_resource type="PackedScene" uid="uid://vwf5has82td8" path="res://scenes/food/schmutz/big_schmutz.tscn" id="3_vt0jp"]

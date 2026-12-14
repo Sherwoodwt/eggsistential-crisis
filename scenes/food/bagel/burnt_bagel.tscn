@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://df2j3i0dfttcu"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_lctre"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_lctre"]
 [ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_abddy"]
 [ext_resource type="Texture2D" uid="uid://uw3fqcgt2grg" path="res://sprites/burnt_bagel_icon.png" id="5_lctre"]
 [ext_resource type="Texture2D" uid="uid://dkem8kcrsca5r" path="res://sprites/burnt_bagel.png" id="6_abddy"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxkai5qicgpfa"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_wptnc"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_wptnc"]
 [ext_resource type="Texture2D" uid="uid://bagr1j88cwqpg" path="res://sprites/bowl_with_fork_and_egg.png" id="2_fuskx"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_o4fi0"]
 [ext_resource type="PackedScene" uid="uid://bjfknp1grsf2x" path="res://scenes/food/egg/scrambled_egg.tscn" id="3_fse4d"]

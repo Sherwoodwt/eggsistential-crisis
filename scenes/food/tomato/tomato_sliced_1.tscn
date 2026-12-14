@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byn4l6jncv844"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_xaltm"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_xaltm"]
 [ext_resource type="Texture2D" uid="uid://c0vlu8xjuyvid" path="res://sprites/tomato_slice_1.png" id="2_8273o"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_xlb8n"]
 [ext_resource type="PackedScene" uid="uid://wgthnkbsw7pr" path="res://scenes/food/tomato/tomato_sliced_2.tscn" id="3_c1jfe"]

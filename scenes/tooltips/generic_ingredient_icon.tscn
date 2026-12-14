@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c6vgdcr6bj8vp"]
+
+[ext_resource type="Texture2D" uid="uid://gverx1r5lsc0" path="res://sprites/egg.png" id="1_rwm8y"]
+[ext_resource type="Script" uid="uid://d4akjs4qv7b8a" path="res://scripts/utils/generic_ingredient_icon.gd" id="2_ncue5"]
+
+[node name="Icon" type="PanelContainer" unique_id=843005363]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 48.0
+offset_bottom = 48.0
+script = ExtResource("2_ncue5")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=137706720]
+layout_mode = 2
+texture = ExtResource("1_rwm8y")

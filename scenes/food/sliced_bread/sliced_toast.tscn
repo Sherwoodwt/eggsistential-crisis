@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyxkf5exs2bij"]
 
 [ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="1_47wlh"]
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_a8a30"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_a8a30"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_n8mpr"]
 [ext_resource type="Texture2D" uid="uid://b7y53bpqruapb" path="res://sprites/sliced_toast.png" id="2_ts1dx"]
 [ext_resource type="PackedScene" uid="uid://72a47y5ykqwp" path="res://scenes/food/sliced_bread/burnt_toast.tscn" id="3_47wlh"]

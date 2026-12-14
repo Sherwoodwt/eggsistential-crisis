@@ -14,6 +14,8 @@ func _ready():
 	container = get_parent() as IngredientContainer
 
 func _physics_process(delta: float) -> void:
+	if not container:
+		return
 	if visible:
 		_set_sprite()
 	var areas = get_overlapping_areas().filter(func(a): return a is ButterQuad)
@@ -32,6 +34,8 @@ func _physics_process(delta: float) -> void:
 			container.refresh_textures()
 
 func _set_sprite():
+	if not container:
+		return
 	var ratio = float(container.amount) / float(container.capacity)
 	if ratio > .5:
 		sprite.texture = full_sprite

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b25rm10ldtn16"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_plo38"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_plo38"]
 [ext_resource type="Texture2D" uid="uid://btp6xhmhe6isg" path="res://sprites/mayo_spoon.png" id="2_325hs"]
 [ext_resource type="Texture2D" uid="uid://blunue4ype6av" path="res://sprites/mayo_container_full.png" id="2_hksnw"]
 [ext_resource type="Texture2D" uid="uid://8n3gw112q54l" path="res://sprites/mayo.png" id="2_yo0g6"]

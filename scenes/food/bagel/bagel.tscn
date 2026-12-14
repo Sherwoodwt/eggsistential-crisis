@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5objske73avg"]
 
-[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/food/ingredient.tscn" id="1_cql6t"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_cql6t"]
 [ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_2pw3h"]
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="3_boru0"]
 [ext_resource type="PackedScene" uid="uid://b6jibbgbk120h" path="res://scenes/food/bagel/toasted_bagel.tscn" id="4_pnwhd"]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://g3kkqw0gg6c4"]
+
+[ext_resource type="Texture2D" uid="uid://ckuyadvif26d1" path="res://sprites/bowl_cook_icon.png" id="1_vm4q7"]
+[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_e8d5b"]
+[ext_resource type="PackedScene" uid="uid://i28gac12w7tp" path="res://scenes/tooltips/tooltip_bowl.tscn" id="3_e8d5b"]
+
+[node name="TooltipBowlIcon" type="TextureRect" unique_id=1690100468]
+offset_right = 48.0
+offset_bottom = 48.0
+texture = ExtResource("1_vm4q7")
+expand_mode = 2
+
+[node name="HoverShow" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_e8d5b")]
+visible = false
+layout_mode = 0
+area = NodePath("..")
+
+[node name="TooltipBowl" parent="HoverShow" unique_id=367528924 instance=ExtResource("3_e8d5b")]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 42.0
+offset_right = 252.0
+offset_bottom = 170.0
