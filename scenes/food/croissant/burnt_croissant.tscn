@@ -14,6 +14,7 @@ requires_top = false
 ingredients = []
 id = "burnt_croissant"
 label = "Crois Burnt"
+full_name = "Burnt Croissant"
 is_edible = true
 base_price = 5.0
 cost = 0.2

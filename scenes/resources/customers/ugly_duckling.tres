@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://ck336wdwetrfo"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_n6wnv"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_3edy0"]
+[ext_resource type="Texture2D" uid="uid://dknpbbcbyom35" path="res://sprites/ugly_duckling.png" id="3_av1de"]
+
+[resource]
+script = ExtResource("2_3edy0")
+label = "Ugly Duckling"
+texture = ExtResource("3_av1de")
+order_sound = ExtResource("1_n6wnv")
+text_options = Array[String](["One sandwich please", "I've been wanting to try this place", "Thank you!", "One please", "Let's see...", "Gimme my usual", "I'll try something new today", "Hey, nice setup you got here", "Thanks", "Egg sandwich please", "Hello"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

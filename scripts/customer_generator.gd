@@ -7,28 +7,25 @@ const RECENT_POOL_SIZE := 4
 
 @export var min_time: float
 @export var max_time: float
-@export var customer_scene: PackedScene
-@export var customer_sprites: Array[Texture2D]
+@export var customers: Array[Customer]
 
 # customers available to choose
-var pool: Array[Texture2D]
+var pool: Array[Customer]
 # store customers removed from pool
-var recent: Array[Texture2D]
+var recent: Array[Customer]
 
 func _ready():
-	pool = customer_sprites.duplicate()
+	pool = customers.duplicate()
 	SignalBus.sale_made.connect(func(t): _adjust_times())
 	timer.timeout.connect(make_customer)
 	make_customer() # first one
 	_random_timer()
 
 func make_customer():
-	var customer = customer_scene.instantiate() as Customer
-	var texture = pool.pop_at(randi_range(0, pool.size()-1))
-	recent.append(texture)
+	var customer = pool.pop_at(randi_range(0, pool.size()-1))
+	recent.append(customer)
 	if recent.size() > RECENT_POOL_SIZE:
 		pool.append(recent.pop_front())
-	customer.texture = texture
 	SignalBus.new_customer.emit(customer)
 
 func _random_timer():

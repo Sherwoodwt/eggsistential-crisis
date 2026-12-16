@@ -8,9 +8,6 @@
 [ext_resource type="AudioStream" uid="uid://b3ee8h8jas3d8" path="res://sounds/boo.wav" id="5_yuqmy"]
 [ext_resource type="AudioStream" uid="uid://clf07a7mlb2dr" path="res://sounds/fail.wav" id="6_dj8sp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oa8ao"]
-size = Vector2(64, 82)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_oa8ao"]
 atlas = ExtResource("2_yvugg")
 region = Rect2(0, 0, 64, 32)
@@ -47,6 +44,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oa8ao"]
+size = Vector2(64, 82)
+
 [node name="Cashier" unique_id=759986310 instance=ExtResource("1_qxk7m")]
 visible = true
 script = ExtResource("2_xw6i5")
@@ -55,20 +55,21 @@ yay_sound = ExtResource("4_oa8ao")
 boo_sound = ExtResource("5_yuqmy")
 fail_sound = ExtResource("6_dj8sp")
 
-[node name="CollisionShape2D" parent="." index="0" unique_id=1733873659]
-position = Vector2(-43, 0)
-shape = SubResource("RectangleShape2D_oa8ao")
+[node name="SpeechSpot" type="Node2D" parent="." index="0" unique_id=311376585]
+position = Vector2(-158, -52)
 
-[node name="Highlight" parent="." index="1" unique_id=624597074]
-position = Vector2(-1.5000086, 0)
-scale = Vector2(4.949, 3.5)
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="1" unique_id=2053475790]
+stream = ExtResource("4_xw6i5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2" unique_id=353765908]
+position = Vector2(-6, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_5yv1l")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="3" unique_id=2053475790]
-stream = ExtResource("4_xw6i5")
+[node name="CollisionShape2D" parent="." index="3" unique_id=1733873659]
+position = Vector2(-43, 0)
+shape = SubResource("RectangleShape2D_oa8ao")
 
-[node name="SpeechSpot" type="Node2D" parent="." index="4" unique_id=311376585]
-position = Vector2(-158, -52)
+[node name="Highlight" parent="." index="4" unique_id=624597074]
+position = Vector2(-42, 3)
+scale = Vector2(3, 3)

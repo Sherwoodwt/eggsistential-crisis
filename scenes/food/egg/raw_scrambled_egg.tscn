@@ -30,6 +30,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_o4fi0")]([SubResource("Resource_hfkwi"), SubResource("Resource_xhexe")])
 id = "raw_scrambled_egg"
 label = "Raw Egg"
+full_name = "Raw Egg"
 hover_sprite = ExtResource("2_fuskx")
 placed_sprite = ExtResource("3_o4fi0")
 icon_sprite = ExtResource("3_o4fi0")

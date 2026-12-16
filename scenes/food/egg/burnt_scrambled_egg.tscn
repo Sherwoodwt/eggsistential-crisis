@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_oimte")]([SubResource("Resource_uyc1d")])
 id = "burnt_scrambled_egg"
 label = "Burnt Egg Patty"
+full_name = "Burnt Egg Patty"
 is_stuck = true
 hover_sprite = ExtResource("2_bp58k")
 placed_sprite = ExtResource("2_bp58k")

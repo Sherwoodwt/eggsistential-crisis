@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_ligry")]([SubResource("Resource_2fbtf")])
 id = "burnt_bacon"
 label = "Burnt Bacon"
+full_name = "Burnt Bacon"
 is_stuck = true
 base_price = 1.0
 hover_sprite = ExtResource("2_vif5l")

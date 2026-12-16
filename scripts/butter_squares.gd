@@ -31,12 +31,13 @@ func _handle_buttered():
 		fully_buttered = true
 
 func remove_butter():
+	if quads.all(func(q): return q.is_buttered):
+		audio.stream = evaporate_sound
+		audio.play()
 	for quad in quads:
 		quad.remove_butter()
 	fully_buttered = false
 	timer.stop()
-	audio.stream = evaporate_sound
-	audio.play()
 	butter_removed.emit()
 
 func toggle_disabled(disabled: bool):

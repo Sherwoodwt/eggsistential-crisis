@@ -21,6 +21,7 @@ height = 46.0
 cook_methods = Array[ExtResource("2_0g6l3")]([SubResource("Resource_8i3qj")])
 id = "burnt_onion"
 label = "Burnt Onion"
+full_name = "Burnt Onion"
 is_stuck = true
 base_price = 0.5
 hover_sprite = ExtResource("2_8bj12")

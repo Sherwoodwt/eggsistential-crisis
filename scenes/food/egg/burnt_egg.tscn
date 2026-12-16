@@ -20,6 +20,7 @@ radius = 26.019224
 cook_methods = Array[ExtResource("2_ebsu4")]([SubResource("Resource_01o8n")])
 id = "burnt_egg"
 label = "Burnt Egg"
+full_name = "Burnt Egg"
 is_stuck = true
 hover_sprite = ExtResource("2_odwr8")
 placed_sprite = ExtResource("2_odwr8")

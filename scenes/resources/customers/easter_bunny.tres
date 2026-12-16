@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://dg88h380a6xm6"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_kryja"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_74326"]
+[ext_resource type="Texture2D" uid="uid://b4r70p1raoy1q" path="res://sprites/easter_bunny.png" id="3_jt22n"]
+
+[resource]
+script = ExtResource("2_74326")
+label = "Easter Bunny"
+texture = ExtResource("3_jt22n")
+order_sound = ExtResource("1_kryja")
+text_options = Array[String](["Make it quick!", "I'll try something new today", "Hey", "Hello", "At least I didn't have to wait too long", "I hope it's worth the wait", "This one looks good", "I'm in a bit of a hurry", "One sandwich please", "You know my pick", "Thank you!"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

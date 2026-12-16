@@ -2,13 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://cda6mirl22giy" path="res://sprites/spatular_cook_icon_disabled.png" id="1_jpp3h"]
 [ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_2h555"]
+[ext_resource type="Script" uid="uid://cxua4g6nko6q5" path="res://scripts/utils/tooltip_method_icon.gd" id="2_nala7"]
 [ext_resource type="PackedScene" uid="uid://byeqk2hscless" path="res://scenes/tooltips/tooltip_spatular.tscn" id="3_nala7"]
 
-[node name="TextureRect" type="TextureRect" unique_id=1690100468]
+[node name="TextureRect" type="TextureRect" unique_id=1690100468 node_paths=PackedStringArray("tooltip_bowl")]
 offset_right = 48.0
 offset_bottom = 48.0
 texture = ExtResource("1_jpp3h")
 expand_mode = 2
+script = ExtResource("2_nala7")
+tooltip_bowl = NodePath("HoverShow/TooltipSpatular")
 
 [node name="HoverShow" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_2h555")]
 visible = false

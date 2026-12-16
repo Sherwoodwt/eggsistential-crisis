@@ -29,6 +29,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_kebhn")]([SubResource("Resource_vpm5j"), SubResource("Resource_aw7a7")])
 id = "hash"
 label = "Hash"
+full_name = "Hash"
 is_edible = true
 base_price = 1.0
 hover_sprite = ExtResource("2_ope1j")

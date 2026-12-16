@@ -32,6 +32,7 @@ height = 46.0
 cook_methods = Array[ExtResource("2_ex6ol")]([SubResource("Resource_7m18n"), SubResource("Resource_qmt17")])
 id = "crispy_onion"
 label = "On Crsp"
+full_name = "Cripsy Onion"
 is_edible = true
 base_price = 0.5
 hover_sprite = ExtResource("2_7hn2d")

@@ -3,8 +3,8 @@ extends Clickzone
 
 const LINE_MOVED_AMOUNT := 10.0
 
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var timer: Timer = $Timer
-@onready var customer_spot: Node2D = $CustomerSpot
 @onready var speech_spot: Node2D = $SpeechSpot
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var highlight: AnimatedSprite2D = $Highlight
@@ -13,7 +13,6 @@ const LINE_MOVED_AMOUNT := 10.0
 
 @export var ticket_generator: TicketGenerator
 @export var wait_time: float
-@export var phrases: Array[String]
 
 var line: Array[Customer]
 
@@ -27,7 +26,9 @@ func _ready():
 func do_action():
 	if line.size() and ticket_generator.has_room() and not timer.paused:
 		timer.paused = true
-		speech_spot.add_child(GuiLogger.print(phrases.pick_random()))
+		speech_spot.add_child(GuiLogger.print(line[0].text_options.pick_random()))
+		audio.stream = line[0].order_sound
+		audio.play()
 		highlight.hide()
 		ticket_generator.take_order(line[0])
 		line.remove_at(0)
@@ -52,7 +53,6 @@ func _add_to_line(customer: Customer):
 	if timer.time_left == 0:
 		timer.start()
 	line.append(customer)
-	customer_spot.add_child(customer)
 	_refresh()
 
 func _refresh():

@@ -18,6 +18,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_j65m7")]([SubResource("Resource_8a07t")])
 id = "soggy_cheese"
 label = "Soggy Cheese"
+full_name = "Soggy Cheese"
 is_edible = true
 base_price = 5.0
 hover_sprite = ExtResource("2_00cyh")

@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_gqolv")]([SubResource("Resource_0s412")])
 id = "burnt_hash"
 label = "Hash Brnt"
+full_name = "Burnt Hash"
 is_stuck = true
 hover_sprite = ExtResource("2_8krb7")
 placed_sprite = ExtResource("2_8krb7")

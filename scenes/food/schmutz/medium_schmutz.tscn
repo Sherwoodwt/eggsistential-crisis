@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_101cw")]([SubResource("Resource_73j7x")])
 id = "medium_schmutz"
 label = "Schmutz"
+full_name = "Medium Schmutz"
 is_stuck = true
 hover_sprite = ExtResource("2_ntbwb")
 placed_sprite = ExtResource("2_ntbwb")

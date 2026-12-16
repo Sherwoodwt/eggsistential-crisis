@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://bgv2gkjms27u3"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_21gyv"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_w24eb"]
+[ext_resource type="Texture2D" uid="uid://dynlnt0p4614k" path="res://sprites/king_arthur.png" id="3_ofsee"]
+
+[resource]
+script = ExtResource("2_w24eb")
+label = "King Arthur"
+texture = ExtResource("3_ofsee")
+order_sound = ExtResource("1_21gyv")
+text_options = Array[String](["I've been wanting to try this place", "At least I didn't have to wait too long", "One please", "I'll have a... uh....", "Let's see...", "Gimme my usual", "I'll try something new today", "Just egg sandwiches, huh?", "I hope it's worth the wait", "Make it quick!", "Hello"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

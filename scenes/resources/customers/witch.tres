@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://x2xmkb1gptqi"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_rjms8"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_wh4q6"]
+[ext_resource type="Texture2D" uid="uid://mvb5org2cu4a" path="res://sprites/witch.png" id="3_w6w0r"]
+
+[resource]
+script = ExtResource("2_wh4q6")
+label = "Witch"
+texture = ExtResource("3_w6w0r")
+order_sound = ExtResource("1_rjms8")
+text_options = Array[String](["One sandwich please", "I've been wanting to try this place", "Thank you!", "One please", "At least I didn't have to wait too long", "I hope it's worth the wait", "Just egg sandwiches, huh?", "Hello", "Egg sandwich please", "I'm in a bit of a hurry", "I'll try something new today"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

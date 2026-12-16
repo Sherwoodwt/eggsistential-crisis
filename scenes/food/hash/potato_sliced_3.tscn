@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_4yopc")]([SubResource("Resource_7d83y")])
 id = "potato_sliced_3"
 label = "Potato"
+full_name = "Potato"
 hover_sprite = ExtResource("2_7ujme")
 placed_sprite = ExtResource("2_7ujme")
 icon_sprite = ExtResource("2_7ujme")

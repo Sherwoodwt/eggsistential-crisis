@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://cidgg10yklurj"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_65uee"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_u2y1t"]
+[ext_resource type="Texture2D" uid="uid://btsda6raxy14m" path="res://sprites/cyclops.png" id="2_ukd0d"]
+
+[resource]
+script = ExtResource("2_u2y1t")
+label = "Cyclops"
+texture = ExtResource("2_ukd0d")
+order_sound = ExtResource("1_65uee")
+text_options = Array[String](["One sandwich please", "Good day egg monger!", "Egg sandwich please", "I'm in a bit of a hurry", "Hey, nice setup you got here", "Thank you!", "I've been wanting to try this place", "You know my pick", "I hope it's worth the wait", "Let's see...", "Nobody recommended this place to me", "Hello"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

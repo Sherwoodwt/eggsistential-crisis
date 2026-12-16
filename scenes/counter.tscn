@@ -2,35 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bg1x8p55hr3n6" path="res://scripts/counter.gd" id="1_8e5hq"]
 [ext_resource type="PackedScene" uid="uid://b6aqutmk276wx" path="res://scenes/dropzones/counter_section.tscn" id="1_sc7mx"]
-[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_yttel"]
-[ext_resource type="PackedScene" uid="uid://7hq3ko577vj5" path="res://scenes/tooltips/tooltip.tscn" id="3_skrdt"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yttel"]
-size = Vector2(168, 42)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_5yv1l"]
 
 [node name="Counter" type="Node2D" unique_id=490754155]
 script = ExtResource("1_8e5hq")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1015438279]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=30704998]
-position = Vector2(0, -15.99999)
-shape = SubResource("RectangleShape2D_yttel")
-
-[node name="HoverShow" parent="Area2D" unique_id=859950005 node_paths=PackedStringArray("area") groups=["tooltip"] instance=ExtResource("2_yttel")]
-visible = false
-offset_left = -226.0
-offset_top = -167.99998
-offset_right = -226.0
-offset_bottom = -167.99998
-area = NodePath("..")
-
-[node name="Tooltip" parent="Area2D/HoverShow" unique_id=367528924 instance=ExtResource("3_skrdt")]
-layout_mode = 0
-title = "Counter:"
-text = "Put sandwiches here when they are finished"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=756012200]
 modulate = Color(0.8047426, 0.80474263, 0.8047426, 1)

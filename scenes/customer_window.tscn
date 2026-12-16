@@ -13,24 +13,23 @@ size = Vector2(120, 120)
 visible = true
 script = ExtResource("2_3tb6q")
 wait_time = 0.0
-phrases = Array[String](["One sandwich please", "You know my pick", "I've been wanting to try this place", "Thank you!", "At least I didn't have to wait too long", "One please", "I'll have a... uh....", "Gimme my usual", "Let's see...", "I'll try something new today", "Make it quick!", "I'm in a bit of a hurry", "Hey, nice setup you got here", "Egg sandwich please", "Hey", "Hello", "Just egg sandwiches, huh?", "Thanks", "They all look so good", "Good day egg monger!", "I hope it's worth the wait", "This one looks good"])
 
-[node name="Timer" type="Timer" parent="." index="0" unique_id=2039726343]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="0" unique_id=1060460824]
 
-[node name="CollisionShape2D" parent="." index="1" unique_id=1733873659]
+[node name="Timer" type="Timer" parent="." index="1" unique_id=2039726343]
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=1733873659]
 position = Vector2(1.5, -1.5)
 shape = SubResource("RectangleShape2D_mm354")
 
-[node name="WindowBackground" type="Sprite2D" parent="." index="2" unique_id=366587723]
+[node name="WindowBackground" type="Sprite2D" parent="." index="3" unique_id=366587723]
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("5_m70i0")
 
-[node name="Highlight" parent="." index="3" unique_id=624597074]
+[node name="Highlight" parent="." index="4" unique_id=624597074]
 scale = Vector2(5, 5)
 
-[node name="Sprite2D" type="Sprite2D" parent="." index="4" unique_id=1194949254]
-
-[node name="CustomerSpot" type="Node2D" parent="." index="5" unique_id=1414993167]
+[node name="Sprite2D" type="Sprite2D" parent="." index="5" unique_id=1194949254]
 
 [node name="SpeechSpot" type="Node2D" parent="." index="6" unique_id=1511207558]
 position = Vector2(57, -115)

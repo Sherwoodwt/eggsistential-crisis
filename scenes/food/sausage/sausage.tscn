@@ -29,6 +29,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_matce")]([SubResource("Resource_5lavw"), SubResource("Resource_ea5k0")])
 id = "sausage"
 label = "Sausage"
+full_name = "Sausage"
 is_edible = true
 base_price = 1.0
 cost = 0.35

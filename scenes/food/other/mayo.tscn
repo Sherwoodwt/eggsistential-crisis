@@ -14,6 +14,7 @@ height = 42.0
 [node name="Mayo" unique_id=579245693 instance=ExtResource("1_plo38")]
 id = "mayo"
 label = "Mayo"
+full_name = "Mayo"
 is_edible = true
 is_sauce = true
 cost = 0.2

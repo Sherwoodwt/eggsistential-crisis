@@ -28,6 +28,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_stqsf")]([SubResource("Resource_nx80p"), SubResource("Resource_4yfjo")])
 id = "crispy_hash"
 label = "Hash Crsp"
+full_name = "Cirspy Hash"
 is_edible = true
 base_price = 1.0
 hover_sprite = ExtResource("2_dkf4y")

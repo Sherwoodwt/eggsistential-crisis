@@ -29,6 +29,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_hfkwi")]([SubResource("Resource_eiewd"), SubResource("Resource_vis54")])
 id = "scrambled_egg"
 label = "Egg"
+full_name = "Egg Patty"
 is_edible = true
 hover_sprite = ExtResource("2_ip6a0")
 placed_sprite = ExtResource("2_ip6a0")

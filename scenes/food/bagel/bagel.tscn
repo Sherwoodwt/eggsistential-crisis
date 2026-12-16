@@ -38,6 +38,7 @@ ingredients = []
 cook_methods = Array[ExtResource("3_boru0")]([SubResource("Resource_lgeo7"), SubResource("Resource_nknu2")])
 id = "bagel"
 label = "Bagel"
+full_name = "Bagel"
 is_edible = true
 base_price = 5.0
 cost = 0.2

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://d24rah0ouyp1s"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_3a7yl"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_vfvnx"]
+[ext_resource type="Texture2D" uid="uid://bykn72scj0dw5" path="res://sprites/robinhood.png" id="3_cc22j"]
+
+[resource]
+script = ExtResource("2_vfvnx")
+label = "Robinhood"
+texture = ExtResource("3_cc22j")
+order_sound = ExtResource("1_3a7yl")
+text_options = Array[String](["One sandwich please", "Thank you!", "At least I didn't have to wait too long", "One please", "Gimme my usual", "I'm in a bit of a hurry", "Hey, nice setup you got here", "Just egg sandwiches, huh?", "I hope it's worth the wait", "Hey", "Let's see..."])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

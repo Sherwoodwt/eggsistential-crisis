@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_62a36")]([SubResource("Resource_3c5yv")])
 id = "burnt_cheese"
 label = "Burnt Cheese"
+full_name = "Burnt Cheese"
 is_stuck = true
 base_price = 0.5
 hover_sprite = ExtResource("2_d062f")

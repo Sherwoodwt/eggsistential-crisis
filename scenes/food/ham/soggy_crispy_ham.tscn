@@ -28,6 +28,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_heox3")]([SubResource("Resource_odymy"), SubResource("Resource_heox3")])
 id = "soggy_crispy_ham"
 label = "Ham Crp Sog"
+full_name = "Soggy Crispy Ham"
 is_edible = true
 base_price = 1.0
 hover_sprite = ExtResource("2_5meu5")

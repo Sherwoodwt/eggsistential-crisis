@@ -37,6 +37,7 @@ ingredients = []
 cook_methods = Array[ExtResource("3_n2f6n")]([SubResource("Resource_twa5d"), SubResource("Resource_nnl86")])
 id = "toasted_croissant"
 label = "Crois Tst"
+full_name = "Toasted Croissant"
 is_edible = true
 base_price = 5.0
 cost = 0.2

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://brkoff4yl5ab" path="res://sprites/cirspy_bacon.png" id="2_v2adx"]
 [ext_resource type="PackedScene" uid="uid://brnq8i2pxx2t7" path="res://scenes/food/bacon/burnt_bacon.tscn" id="3_8yxj8"]
 [ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="4_8yxj8"]
-[ext_resource type="PackedScene" uid="uid://b7wfm7ymer8ki" path="res://scenes/food/bacon/burnt_soggy_bacon.tscn" id="5_xhoga"]
+[ext_resource type="PackedScene" uid="uid://b7wfm7ymer8ki" path="res://scenes/food/bacon/soggy_burnt_bacon.tscn" id="5_xhoga"]
 
 [sub_resource type="Resource" id="Resource_78fbx"]
 script = ExtResource("2_8dk5r")
@@ -29,6 +29,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_8dk5r")]([SubResource("Resource_78fbx"), SubResource("Resource_gxx4e")])
 id = "crispy_bacon"
 label = "Bcn Crsp"
+full_name = "Crispy Bacon"
 is_edible = true
 base_price = 1.0
 hover_sprite = ExtResource("2_v2adx")

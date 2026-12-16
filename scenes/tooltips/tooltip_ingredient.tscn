@@ -2,21 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dcpvbq2lpoupg" path="res://scenes/resources/ticket_nine_patch_texture.tres" id="1_f663h"]
 [ext_resource type="Script" uid="uid://dc37y62r31vkw" path="res://scripts/utils/tooltip_ingredient.gd" id="2_ldcld"]
-[ext_resource type="PackedScene" uid="uid://dnngw753lomru" path="res://scenes/tooltips/tooltip_stove_icon.tscn" id="3_0yyjg"]
 [ext_resource type="Texture2D" uid="uid://gverx1r5lsc0" path="res://sprites/egg.png" id="3_gc2qx"]
-[ext_resource type="PackedScene" uid="uid://ci4mlpvbshowx" path="res://scenes/tooltips/tooltip_butter_icon.tscn" id="4_bnl8p"]
-[ext_resource type="PackedScene" uid="uid://g3kkqw0gg6c4" path="res://scenes/tooltips/tooltip_bowl_icon.tscn" id="4_ldcld"]
-[ext_resource type="PackedScene" uid="uid://clet518eswh0q" path="res://scenes/tooltips/tooltip_bread_icon.tscn" id="6_6ba1k"]
-[ext_resource type="PackedScene" uid="uid://dwqsbj18imp0k" path="res://scenes/tooltips/tooltip_spatular_icon.tscn" id="7_vybgy"]
-[ext_resource type="PackedScene" uid="uid://q71okuqnihwq" path="res://scenes/tooltips/tooltip_knife_icon.tscn" id="8_bnl8p"]
-[ext_resource type="PackedScene" uid="uid://8xfxibg76nyu" path="res://scenes/tooltips/tooltip_bowl_icon_disabled.tscn" id="9_w40iu"]
-[ext_resource type="PackedScene" uid="uid://cjsxoytr6kdlp" path="res://scenes/tooltips/tooltip_bread_icon_disabled.tscn" id="10_qcnd3"]
-[ext_resource type="PackedScene" uid="uid://u54vnmix6kqt" path="res://scenes/tooltips/tooltip_butter_icon_disabled.tscn" id="11_8mbhk"]
-[ext_resource type="PackedScene" uid="uid://dvofkerr4d7e0" path="res://scenes/tooltips/tooltip_spatular_icon_disabled.tscn" id="12_f663h"]
-[ext_resource type="PackedScene" uid="uid://0xoli5e13bbh" path="res://scenes/tooltips/tooltip_stove_icon_disabled.tscn" id="13_6nsw1"]
-[ext_resource type="PackedScene" uid="uid://bl8n0paupnmp5" path="res://scenes/tooltips/raw_icon.tscn" id="14_f663h"]
-[ext_resource type="PackedScene" uid="uid://bvtvcclepum4e" path="res://scenes/tooltips/sauce_icon.tscn" id="15_qcnd3"]
-[ext_resource type="PackedScene" uid="uid://cbcsh2bo8j68i" path="res://scenes/tooltips/stuck_icon.tscn" id="16_6nsw1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5yv1l"]
 texture = ExtResource("1_f663h")
@@ -28,33 +14,18 @@ texture_margin_bottom = 4.0
 [node name="TooltipIngredient" type="PanelContainer" unique_id=451933825 node_paths=PackedStringArray("title_label", "text_label")]
 z_index = 10
 custom_minimum_size = Vector2(145, 0)
-offset_right = 223.0
-offset_bottom = 128.0
+offset_right = 182.0
+offset_bottom = 58.0
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_5yv1l")
 script = ExtResource("2_ldcld")
-methods = Dictionary[String, PackedScene]({
-"bread": ExtResource("6_6ba1k"),
-"bread_disabled": ExtResource("10_qcnd3"),
-"buttered_stove": ExtResource("4_bnl8p"),
-"buttered_stove_disabled": ExtResource("11_8mbhk"),
-"egg_bowl": ExtResource("4_ldcld"),
-"egg_bowl_disabled": ExtResource("9_w40iu"),
-"knife": ExtResource("8_bnl8p"),
-"spatular": ExtResource("7_vybgy"),
-"spatular_disabled": ExtResource("12_f663h"),
-"stove": ExtResource("3_0yyjg"),
-"stove_disabled": ExtResource("13_6nsw1")
-})
-raw_icon = ExtResource("14_f663h")
-sauce_icon = ExtResource("15_qcnd3")
-stuck_icon = ExtResource("16_6nsw1")
 title_label = NodePath("MarginContainer2/VBoxContainer/HBoxContainer/Label")
 text_label = NodePath("MarginContainer2/VBoxContainer/Label")
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=815591588]
 layout_mode = 2
-mouse_filter = 0
+mouse_filter = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
@@ -62,22 +33,22 @@ theme_override_constants/margin_bottom = 8
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2" unique_id=2055755612]
 layout_mode = 2
-mouse_filter = 0
+mouse_filter = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=105399156]
 layout_mode = 2
-mouse_filter = 0
+mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="Icon" type="TextureRect" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1199536132]
 layout_mode = 2
-mouse_filter = 0
+mouse_filter = 2
 texture = ExtResource("3_gc2qx")
 stretch_mode = 3
 
 [node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=368815965]
 layout_mode = 2
-mouse_filter = 0
+size_flags_horizontal = 10
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 20
@@ -88,18 +59,7 @@ visible = false
 custom_maximum_size = Vector2(218, -1)
 layout_mode = 2
 size_flags_vertical = 0
-mouse_filter = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 text = "Inedible, Off-Menu, Sauce"
 autowrap_mode = 2
-
-[node name="Props" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=732059488]
-layout_mode = 2
-mouse_filter = 0
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=2070150869]
-custom_minimum_size = Vector2(0, 48)
-custom_maximum_size = Vector2(207, -1)
-layout_mode = 2
-mouse_filter = 0

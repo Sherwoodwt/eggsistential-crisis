@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://blbxig3nj68m1"]
 
 [ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="1_jc0eq"]
-[ext_resource type="Script" uid="uid://gml41pj8c7fs" path="res://scripts/utils/tooltip.gd" id="2_3frkt"]
+[ext_resource type="Script" uid="uid://c5bulm637h1iy" path="res://scripts/utils/tooltip_cook_method.gd" id="2_nnu5e"]
 [ext_resource type="Texture2D" uid="uid://bxa18ahbuiea4" path="res://sprites/stove_cook_icon.png" id="3_jc0eq"]
+[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="4_xepro"]
+[ext_resource type="PackedScene" uid="uid://7hq3ko577vj5" path="res://scenes/tooltips/tooltip.tscn" id="5_n8c6p"]
 
 [node name="TooltipStove" type="NinePatchRect" unique_id=367528924 groups=["tooltip"]]
 z_index = 10
@@ -15,7 +17,7 @@ patch_margin_left = 4
 patch_margin_top = 4
 patch_margin_right = 4
 patch_margin_bottom = 4
-script = ExtResource("2_3frkt")
+script = ExtResource("2_nnu5e")
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=815591588]
 layout_mode = 1
@@ -51,6 +53,30 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "Stove"
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=2006787753]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Result" type="TextureRect" parent="MarginContainer2/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1912993014]
+layout_mode = 2
+size_flags_horizontal = 10
+expand_mode = 2
+stretch_mode = 3
+
+[node name="HoverShow" parent="MarginContainer2/VBoxContainer/HBoxContainer/PanelContainer/Result" unique_id=859950005 node_paths=PackedStringArray("area", "persistent_children") instance=ExtResource("4_xepro")]
+visible = false
+layout_mode = 0
+offset_left = 39.0
+offset_top = -8.0
+offset_right = 39.0
+offset_bottom = -8.0
+area = NodePath("..")
+persistent_children = [null]
+
+[node name="Tooltip" parent="MarginContainer2/VBoxContainer/HBoxContainer/PanelContainer/Result/HoverShow" unique_id=132847402 instance=ExtResource("5_n8c6p")]
+layout_mode = 0
 
 [node name="Label" type="Label" parent="MarginContainer2/VBoxContainer" unique_id=1518672821]
 layout_mode = 2

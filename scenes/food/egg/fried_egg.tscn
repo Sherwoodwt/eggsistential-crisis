@@ -40,6 +40,7 @@ radius = 23.021729
 cook_methods = Array[ExtResource("2_gbq58")]([SubResource("Resource_8x6fu"), SubResource("Resource_6phm8"), SubResource("Resource_ki4sc")])
 id = "fried_egg"
 label = "Egg Frd"
+full_name = "Fried Egg"
 is_edible = true
 hover_sprite = ExtResource("2_hisr7")
 placed_sprite = ExtResource("2_hisr7")

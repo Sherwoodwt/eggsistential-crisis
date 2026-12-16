@@ -34,6 +34,7 @@ height = 46.0
 cook_methods = Array[ExtResource("2_ip4ux")]([SubResource("Resource_e4sdr"), SubResource("Resource_5ngpi")])
 id = "tomato"
 label = "Tomato"
+full_name = "Tomato"
 is_edible = true
 base_price = 0.5
 refill_amount = 6

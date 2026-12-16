@@ -17,6 +17,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_dtebv")]([SubResource("Resource_d5lfn")])
 id = "whole_potato"
 label = "Potato"
+full_name = "Potato"
 cost = 1.2
 refill_amount = 1
 hover_sprite = ExtResource("2_7wnfq")

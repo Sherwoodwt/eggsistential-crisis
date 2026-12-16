@@ -4,7 +4,6 @@ extends Control
 signal done_totaling(total: float)
 
 @onready var highlight_shader: Shader = preload("res://shaders/ready.gdshader")
-@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var items: Node = $MarginContainer/VBoxContainer
 @onready var button: Button = $Button
 @onready var progress: TextureProgressBar = $TextureProgressBar
@@ -32,7 +31,6 @@ func _ready():
 	highlight = ShaderMaterial.new()
 	highlight.shader = highlight_shader
 	if for_order:
-		audio.play()
 		picture.texture = customer.texture
 		timer.wait_time = time
 		timer.timeout.connect(_fail_ticket)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://b13luieranmbs"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_1dxcx"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_mrows"]
+[ext_resource type="Texture2D" uid="uid://fxuo8mlqbq74" path="res://sprites/saint_patrick.png" id="3_khrii"]
+
+[resource]
+script = ExtResource("2_mrows")
+label = "Saint Patrick"
+texture = ExtResource("3_khrii")
+order_sound = ExtResource("1_1dxcx")
+text_options = Array[String](["I'll have a... uh....", "Let's see...", "Gimme my usual", "One please", "One sandwich please", "Egg sandwich please", "They all look so good", "This one looks good"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

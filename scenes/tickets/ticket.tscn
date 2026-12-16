@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://cxd1xuc88ompb" path="res://scenes/tickets/ticket_list_item.tscn" id="3_o7y5v"]
 [ext_resource type="Texture2D" uid="uid://23pgfc7gmr62" path="res://sprites/empty_health_horizontal.png" id="5_vod7w"]
 [ext_resource type="Texture2D" uid="uid://bc02twn5q7n3x" path="res://sprites/full_health_horizontal.png" id="6_28p7m"]
-[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="6_vod7w"]
 [ext_resource type="PackedScene" uid="uid://dxaacyyk1dm5x" path="res://scenes/totaling.tscn" id="7_ocvgo"]
 
 [node name="Ticket" type="NinePatchRect" unique_id=367528924]
@@ -61,6 +60,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=562655296]
 visible = false
@@ -79,6 +79,3 @@ texture_under = ExtResource("5_vod7w")
 texture_progress = ExtResource("6_28p7m")
 
 [node name="Timer" type="Timer" parent="." unique_id=1827039]
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=639508796]
-stream = ExtResource("6_vod7w")

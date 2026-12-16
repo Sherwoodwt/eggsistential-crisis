@@ -44,6 +44,7 @@ height = 50.0
 cook_methods = Array[ExtResource("2_6phm8")]([SubResource("Resource_l64r8"), SubResource("Resource_swolk"), SubResource("Resource_fse4d")])
 id = "egg"
 label = "Egg"
+full_name = "Raw Egg"
 cost = 0.5
 refill_amount = 12
 hover_sprite = ExtResource("3_vh25c")

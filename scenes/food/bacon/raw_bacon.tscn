@@ -32,6 +32,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_qys55")]([SubResource("Resource_t64xj"), SubResource("Resource_0f1yk")])
 id = "raw_bacon"
 label = "Raw Bac"
+full_name = "Raw Bacon"
 base_price = 1.0
 cost = 0.35
 refill_amount = 6

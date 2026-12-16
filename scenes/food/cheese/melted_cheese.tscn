@@ -19,6 +19,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_avd0n")]([SubResource("Resource_g2xcm")])
 id = "melted_cheese"
 label = "Chs Mtd"
+full_name = "Melted Cheese"
 is_edible = true
 base_price = 0.5
 hover_sprite = ExtResource("2_j0sub")

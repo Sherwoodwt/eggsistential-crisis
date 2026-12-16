@@ -14,6 +14,7 @@ requires_top = false
 ingredients = []
 id = "burnt_bagel"
 label = "Burnt Bagel"
+full_name = "Burnt Bagel"
 is_edible = true
 base_price = 5.0
 cost = 0.2

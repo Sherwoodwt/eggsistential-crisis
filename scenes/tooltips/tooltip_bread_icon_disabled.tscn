@@ -2,13 +2,16 @@
 
 [ext_resource type="Texture2D" uid="uid://c6wea0pkbwc1g" path="res://sprites/bread_cook_icon_disabled.png" id="1_imx8j"]
 [ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_bylhe"]
+[ext_resource type="Script" uid="uid://cxua4g6nko6q5" path="res://scripts/utils/tooltip_method_icon.gd" id="2_p5wid"]
 [ext_resource type="PackedScene" uid="uid://0hgtekba0qeb" path="res://scenes/tooltips/tooltip_bread.tscn" id="3_p5wid"]
 
-[node name="TextureRect" type="TextureRect" unique_id=1690100468]
+[node name="TextureRect" type="TextureRect" unique_id=1690100468 node_paths=PackedStringArray("tooltip_bowl")]
 offset_right = 48.0
 offset_bottom = 48.0
 texture = ExtResource("1_imx8j")
 expand_mode = 2
+script = ExtResource("2_p5wid")
+tooltip_bowl = NodePath("HoverShow/TooltipBread")
 
 [node name="HoverShow" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_bylhe")]
 visible = false

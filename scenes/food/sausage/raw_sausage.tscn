@@ -32,6 +32,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 cook_methods = Array[ExtResource("2_o1vqj")]([SubResource("Resource_rjox7"), SubResource("Resource_7o5sp")])
 id = "raw_sausage"
 label = "Raw Saus"
+full_name = "Raw Sausage"
 base_price = 1.0
 cost = 0.35
 refill_amount = 6

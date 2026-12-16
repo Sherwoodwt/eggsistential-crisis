@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://cplu2swefas44"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_pd5yv"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_q5fml"]
+[ext_resource type="Texture2D" uid="uid://bjkqojhx7iveh" path="res://sprites/monk.png" id="3_ot47v"]
+
+[resource]
+script = ExtResource("2_q5fml")
+label = "Friar"
+texture = ExtResource("3_ot47v")
+order_sound = ExtResource("1_pd5yv")
+text_options = Array[String](["One sandwich please", "I've been wanting to try this place", "Thank you!", "One please", "Gimme my usual", "I'll try something new today", "Egg sandwich please", "Hello", "They all look so good", "Good day egg monger!", "This one looks good"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Customer" format=3 uid="uid://yjvoeff5t1bt"]
+
+[ext_resource type="AudioStream" uid="uid://djqdtljup0lsy" path="res://sounds/new_ticket.wav" id="1_xi4xs"]
+[ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="2_pdhxg"]
+[ext_resource type="Texture2D" uid="uid://bhjtyyoxj4ord" path="res://sprites/muffin_man.png" id="3_2vql8"]
+
+[resource]
+script = ExtResource("2_pdhxg")
+label = "Muffin Man"
+texture = ExtResource("3_2vql8")
+order_sound = ExtResource("1_xi4xs")
+text_options = Array[String](["One sandwich please", "You know my pick", "I've been wanting to try this place", "One please", "Gimme my usual", "Let's see...", "Hey, nice setup you got here", "Hey", "This one looks good", "Thanks", "I'll try something new today"])
+metadata/_custom_type_script = "uid://b3hp3ryo22j1c"
