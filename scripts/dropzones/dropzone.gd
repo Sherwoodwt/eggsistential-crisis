@@ -41,7 +41,7 @@ func _on_mouse_entered():
 	entered = true
 	if currently_held != null and can_place(currently_held):
 		currently_held.hide()
-		hover_animation.texture = currently_held.placed_sprite
+		hover_animation.texture = currently_held.data.placed_sprite
 		hover_animation.show()
 
 func _on_mouse_exited():
@@ -52,6 +52,9 @@ func _on_mouse_exited():
 
 func can_place(ingredient: Ingredient) -> bool:
 	return true
+
+func has_ingredient() -> bool:
+	return ingredient != null
 
 func set_ingredient(ingredient: Ingredient):
 	self.ingredient = ingredient
@@ -76,15 +79,15 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if disabled: return
-	if Input.is_action_just_pressed("click") and entered and grabbable and not dragging and ingredient:
+	if Input.is_action_just_pressed("click") and entered and grabbable and not dragging and has_ingredient():
 		get_viewport().set_input_as_handled()
 		dragging = true
+		grabbed.emit()
 		ingredient.global_position = get_global_mouse_position()
 		#if ingredient is Bread:
 			#ingredient.sprite.move_to_front()
 		ingredient.z_index = 10
-		ingredient.sprite.texture = ingredient.hover_sprite
-		grabbed.emit()
+		ingredient.sprite.texture = ingredient.data.hover_sprite
 		SignalBus.ingredient_grabbed.emit(ingredient)
 	elif Input.is_action_just_released("click") and dragging:
 		handle_release()
@@ -99,7 +102,7 @@ func handle_release():
 	hover_animation.hide()
 	if currently_held:
 		currently_held.show()
-	ingredient.sprite.texture = ingredient.placed_sprite
+	ingredient.sprite.texture = ingredient.data.placed_sprite
 	ingredient.z_index = 0
 	dragging = false
 	var dropzones = point_overlap(get_global_mouse_position())

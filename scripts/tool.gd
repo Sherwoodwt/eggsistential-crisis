@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 		var p = a.get_parent()
 		if p is ToolZone: # TODO: This is fragile
 			var zone = p as ToolZone
-			if zone.ingredient and zone.ingredient.cook_methods.any(func(m): return m.cooker == id):
+			if zone.ingredient and zone.ingredient.data.cook_methods.any(func(m): return m.cooker == id):
 				# if on startpoint, and this isn't already the _toolzone
 				if a == zone.start_point:
 					_toolzone = zone
@@ -43,7 +43,7 @@ func _handle_done_cooking(ing: Ingredient):
 		_handle_stop_doing()
 		return
 	_toolzone.place_ingredient(ing)
-	if not ing.cook_methods.any(func(m): return m.cooker == id):
+	if not ing.data.cook_methods.any(func(m): return m.cooker == id):
 		_handle_stop_doing()
 
 func _handle_start_doing():

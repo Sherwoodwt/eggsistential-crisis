@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
 size = Vector2(94, 47)
 
-[node name="SlicedToast" unique_id=579245693 node_paths=PackedStringArray("ingredients") instance=ExtResource("1_nknu2")]
+[node name="FriedToast" unique_id=579245693 node_paths=PackedStringArray("ingredients") instance=ExtResource("1_nknu2")]
 script = ExtResource("2_ey68q")
 requires_top = false
 ingredients = []

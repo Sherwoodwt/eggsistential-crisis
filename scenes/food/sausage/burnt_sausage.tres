@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cl8tb3jxh2voo"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_4qheb"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_rkp5n"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_wc8le"]
+[ext_resource type="Texture2D" uid="uid://cjeo5a8rgwbow" path="res://sprites/burnt_sausage.png" id="4_ag5vh"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_wc8le"]
+
+[sub_resource type="Resource" id="Resource_g0o6c"]
+script = ExtResource("1_4qheb")
+result = ExtResource("4_wc8le")
+cooker = "spatular"
+finish_sound = ExtResource("3_wc8le")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_rkp5n")
+cook_methods = Array[ExtResource("1_4qheb")]([SubResource("Resource_g0o6c")])
+id = "burnt_sausage"
+label = "Saus Brnt"
+full_name = "Burnt Sausage"
+is_stuck = true
+base_price = 2.0
+hover_sprite = ExtResource("4_ag5vh")
+placed_sprite = ExtResource("4_ag5vh")
+icon_sprite = ExtResource("4_ag5vh")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

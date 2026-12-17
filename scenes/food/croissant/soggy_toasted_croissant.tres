@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://cfp33xk087l4j"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_oj2nw"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_658c8"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_ms74m"]
+[ext_resource type="Resource" uid="uid://cqmxkhgjudq45" path="res://scenes/food/croissant/burnt_croissant.tres" id="4_ms74m"]
+[ext_resource type="Texture2D" uid="uid://b84hkg3aio8ab" path="res://sprites/soggy_toasted_croissant_icon.png" id="4_vdflg"]
+[ext_resource type="Texture2D" uid="uid://xfpdbx6tj4wc" path="res://sprites/soggy_toasted_croissant.png" id="5_q5si7"]
+
+[sub_resource type="Resource" id="Resource_ij3v5"]
+script = ExtResource("1_oj2nw")
+result = ExtResource("4_ms74m")
+cooker = "stove"
+cook_time = 4.0
+alternative = true
+finish_sound = ExtResource("3_ms74m")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_1ppui"]
+script = ExtResource("1_oj2nw")
+result = ExtResource("4_ms74m")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_ms74m")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_658c8")
+prepping_sprite = ExtResource("5_q5si7")
+cook_methods = Array[ExtResource("1_oj2nw")]([SubResource("Resource_ij3v5"), SubResource("Resource_1ppui")])
+id = "soggy_toasted_croissant"
+label = "Crois Sog Tst"
+full_name = "Soggy Toasted Croissant"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("4_vdflg")
+placed_sprite = ExtResource("5_q5si7")
+icon_sprite = ExtResource("4_vdflg")
+similar_ingredients = Array[String](["croissant", "toasted_croissant", "soggy_croissant"])
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

@@ -20,14 +20,14 @@ var bonus: float
 
 # runs through animation and dies, sending signal to say its done
 func _ready():
-	var goal = ticket.sandwich
+	var goal_ingredients = ticket.sandwich
 	var attempt = ticket.sandwich_match
 	var items = ticket.items.get_children() as Array[TicketItem]
-	var ing_copy = attempt.ingredients.duplicate() as Array[Ingredient]
+	var ing_copy = attempt.get_ingredient_list().duplicate() as Array[Ingredient]
 	var total = 0
 	var dead := false
 	# loop through expected ingredients and grade
-	for g in goal.ingredients:
+	for g in goal_ingredients:
 		var best = -1
 		var perfect := false
 		audio.stream = hurt_sound

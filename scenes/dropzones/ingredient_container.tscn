@@ -9,9 +9,10 @@ size = Vector2(90, 48)
 
 [node name="IngredientContainer" unique_id=1394619472 instance=ExtResource("1_u5mfx")]
 script = ExtResource("1_coqhe")
-capacity = 12
-amount = 12
 ingredient_scene = null
+data = null
+amount = 12
+capacity = 12
 hide_on_grab = false
 custom_tooltip = false
 last_amount = 1

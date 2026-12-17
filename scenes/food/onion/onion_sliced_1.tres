@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://depym1wb7gyt1"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_2rsto"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_dvoqb"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="3_y16g8"]
+[ext_resource type="Texture2D" uid="uid://ded2mbs66jxjr" path="res://sprites/onion_slice_1.png" id="4_scyw0"]
+[ext_resource type="Resource" uid="uid://crtoibx0gxi5b" path="res://scenes/food/onion/onion_sliced_2.tres" id="4_y16g8"]
+
+[sub_resource type="Resource" id="Resource_w475q"]
+script = ExtResource("1_2rsto")
+result = ExtResource("4_y16g8")
+cooker = "knife"
+finish_sound = ExtResource("3_y16g8")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_dvoqb")
+cook_methods = Array[ExtResource("1_2rsto")]([SubResource("Resource_w475q")])
+id = "onion_sliced_1"
+label = "Onion"
+full_name = "Onion"
+is_edible = true
+hover_sprite = ExtResource("4_scyw0")
+placed_sprite = ExtResource("4_scyw0")
+icon_sprite = ExtResource("4_scyw0")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

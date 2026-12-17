@@ -17,10 +17,13 @@ func _ready():
 	super()
 	ingredients.push_front(self)
 
+func get_ingredient_list() -> Array[IngredientData]:
+	return ingredients.map(func(i): return i.data)
+
 func cook(cook_method: String):
 	super(cook_method)
 	for ing in ingredients:
-		var i = ing.cook_methods.find_custom(func(c): return c.cooker == "bread")
+		var i = ing.data.cook_methods.find_custom(func(c): return c.cooker == "bread")
 		if i >= 0:
 			ing.cook("bread")
 			ing.done_cookin.connect(func(i): add_ingredient(i))
@@ -28,23 +31,23 @@ func cook(cook_method: String):
 func stop_cookin():
 	super()
 	for ing in ingredients:
-		var i = ing.cook_methods.find_custom(func(c): return c.cooker == "bread")
+		var i = ing.data.cook_methods.find_custom(func(c): return c.cooker == "bread")
 		if i >= 0:
 			ing.stop_cookin()
 
 # returns count representing differences between breads ingredients
-func compare_differences(bread: Bread) -> int:
+func compare_differences(other: Array[IngredientData]) -> int:
 	var differences = 0
-	var bread_ingredients_copy := bread.ingredients.duplicate(true)
+	var other_copy := other.duplicate(true)
 	for ingredient in ingredients:
 		var matches = 0
-		for ing: Ingredient in bread_ingredients_copy:
-			var score = ingredient.compare_ingredient(ing)
+		for ing: IngredientData in other_copy:
+			var score = ingredient.data.compare_ingredient(ing)
 			if score > 0:
-				bread_ingredients_copy.remove_at(bread_ingredients_copy.find(ing))
+				other_copy.remove_at(other_copy.find(ing))
 			matches += score
 		differences += 2 - matches # matches of 2 == 0 diffs
-	for ingredient in bread_ingredients_copy:
+	for ingredient in other_copy:
 		differences += 2 # extra unwanted ingredient same penalty as missing ingredient
 	return differences
 
@@ -61,7 +64,7 @@ func add_ingredient(ingredient: Ingredient, no_variance: bool = false):
 		random_variance = Vector2(randf_range(-VARIANCE, VARIANCE), randf_range(-VARIANCE, VARIANCE))
 	ingredient.global_position = ingredient_spot.global_position + random_variance
 	ingredient.z_index = 1
-	if cooking and ingredient.cook_methods.find_custom(func(c): return c.cooker == "bread") >= 0:
+	if cooking and ingredient.data.cook_methods.find_custom(func(c): return c.cooker == "bread") >= 0:
 		ingredient.cook("bread")
 		ingredient.done_cookin.connect(func(i): add_ingredient(i, true))
 	audio.stream = place_sound

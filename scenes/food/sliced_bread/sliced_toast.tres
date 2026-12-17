@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://bxygqwryy1sy5"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_o6y2t"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_lsvcx"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_okxfe"]
+[ext_resource type="Resource" uid="uid://d0vt5bn5vhgpb" path="res://scenes/food/sliced_bread/burnt_toast.tres" id="4_750dl"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="5_750dl"]
+[ext_resource type="Texture2D" uid="uid://dm6ysx0qxe73b" path="res://sprites/sliced_toast_icon.png" id="6_6fs7y"]
+[ext_resource type="Resource" uid="uid://dca81ak8i8b8o" path="res://scenes/food/sliced_bread/fried_toast.tres" id="7_6fs7y"]
+[ext_resource type="Texture2D" uid="uid://b7y53bpqruapb" path="res://sprites/sliced_toast.png" id="7_lrcoo"]
+
+[sub_resource type="Resource" id="Resource_o421x"]
+script = ExtResource("1_o6y2t")
+result = ExtResource("4_750dl")
+cooker = "stove"
+cook_time = 6.0
+finish_sound = ExtResource("3_okxfe")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_xgcu2"]
+script = ExtResource("1_o6y2t")
+result = ExtResource("7_6fs7y")
+cooker = "buttered_stove"
+cook_time = 4.0
+finish_sound = ExtResource("5_750dl")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_lsvcx")
+prepping_sprite = ExtResource("7_lrcoo")
+cook_methods = Array[ExtResource("1_o6y2t")]([SubResource("Resource_o421x"), SubResource("Resource_xgcu2")])
+id = "sliced_toast"
+label = "Toast"
+full_name = "Toast"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("6_6fs7y")
+placed_sprite = ExtResource("7_lrcoo")
+icon_sprite = ExtResource("6_6fs7y")
+similar_ingredients = Array[String](["sliced_bread", "fried_toast"])
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

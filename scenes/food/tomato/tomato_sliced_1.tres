@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cu64a2rs7wlhj"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_1w2gw"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_ohgxc"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="3_kuk0m"]
+[ext_resource type="Texture2D" uid="uid://c0vlu8xjuyvid" path="res://sprites/tomato_slice_1.png" id="4_5cwrf"]
+[ext_resource type="Resource" uid="uid://db8xc1t0skw46" path="res://scenes/food/tomato/tomato_sliced_2.tres" id="4_kuk0m"]
+
+[sub_resource type="Resource" id="Resource_wqb2u"]
+script = ExtResource("1_1w2gw")
+result = ExtResource("4_kuk0m")
+cooker = "knife"
+finish_sound = ExtResource("3_kuk0m")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_ohgxc")
+cook_methods = Array[ExtResource("1_1w2gw")]([SubResource("Resource_wqb2u")])
+id = "tomato_sliced_1"
+label = "Tomato"
+full_name = "Tomato"
+is_edible = true
+hover_sprite = ExtResource("4_5cwrf")
+placed_sprite = ExtResource("4_5cwrf")
+icon_sprite = ExtResource("4_5cwrf")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

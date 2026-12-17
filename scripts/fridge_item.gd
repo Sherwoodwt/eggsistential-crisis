@@ -6,12 +6,12 @@ extends PanelContainer
 @onready var will_take_amount: Label = $Hbox/WillTake
 @onready var quantity: Label = $Hbox/Quantity
 
-@export var container: IngredientContainer
 @export var ingredient_scene: PackedScene # could be different than container
+@export var container: IngredientContainer
+@export var data: IngredientData
 @export var prep_zone: CuttingBoard # if set, put ingredient here instead. Block if occupied. NOT A REAL prep_zone, RENAME THOSE
 @export var arcade_mode: bool = true # TODO: Eventually have non-arcade modes
 
-var _ingredient: Ingredient
 var disabled: bool
 var entered: bool
 
@@ -19,10 +19,10 @@ func _ready():
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	SignalBus.ingredient_used.connect(_check_update)
+	SignalBus.ingredient_refilled.connect(_check_update)
 	SignalBus.sale_made.connect(func(a): _update_text())
-	_ingredient = ingredient_scene.instantiate()
 	# TODO: idfk
-	Globals.inventory.item_stock[_ingredient.id].amount = _ingredient.refill_amount * 4
+	Globals.inventory.item_stock[data.id].amount = data.refill_amount * 4
 	_update_text()
 
 func _on_mouse_entered():
@@ -41,12 +41,13 @@ func _input(event: InputEvent) -> void:
 		if prep_zone:
 			if not prep_zone.ingredient:
 				var inst := ingredient_scene.instantiate() as Ingredient
+				inst.data = data
 				add_child(inst)
 				prep_zone.container = container
 				prep_zone.place_ingredient(inst)
 		else:
 			if arcade_mode:
-				var amount = _ingredient.cost * _ingredient.refill_amount
+				var amount = data.cost * data.refill_amount
 				if Globals.money >= amount or true:
 					Globals.money -= amount
 					SignalBus.inventory_purchased.emit(amount)
@@ -57,9 +58,9 @@ func _input(event: InputEvent) -> void:
 					container.refill()
 			else:
 				container.refill()
-				Globals.inventory.item_stock[_ingredient.id].amount -= _ingredient.refill_amount
-				var stock = Globals.inventory.item_stock[_ingredient.id]
-				SignalBus.inventory_updated.emit(_ingredient.id, stock.amount)
+				Globals.inventory.item_stock[data.id].amount -= data.refill_amount
+				var stock = Globals.inventory.item_stock[data.id]
+				SignalBus.inventory_updated.emit(data.id, stock.amount)
 			_update_text()
 
 func _check_update(container: IngredientContainer):
@@ -68,17 +69,17 @@ func _check_update(container: IngredientContainer):
 
 func _update_text():
 	var diff = container.capacity - container.amount
-	icon.texture = _ingredient.icon_sprite
-	label.text = _ingredient.label
+	icon.texture = data.icon_sprite
+	label.text = data.label
 	will_take_amount.text = ""
 	if arcade_mode:
-		quantity.text = "$%.2f" % (_ingredient.cost * _ingredient.refill_amount)
+		quantity.text = "$%.2f" % (data.cost * data.refill_amount)
 	else:
-		quantity.text = "%d" % Globals.inventory.item_stock[container.ingredient_id].amount
-		if diff >= _ingredient.refill_amount:
-			will_take_amount.text = "-%d" % _ingredient.refill_amount
+		quantity.text = "%d" % Globals.inventory.item_stock[container.data.id].amount
+		if diff >= data.refill_amount:
+			will_take_amount.text = "-%d" % data.refill_amount
 	# disable if container not empty enough, or if too poor to buy 
-	disabled = diff < container._refill_amount or Globals.money < _ingredient.cost * _ingredient.refill_amount
+	disabled = diff < container.data.refill_amount or Globals.money < data.cost * data.refill_amount
 	if disabled:
 		modulate = Color(modulate, .5)
 		_set_highlight(false)

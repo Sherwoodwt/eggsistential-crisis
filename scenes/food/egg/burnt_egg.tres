@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bnw5ql0ytxhd1"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_1q8v6"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_hbsmk"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_bh5r4"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_bh5r4"]
+[ext_resource type="Texture2D" uid="uid://bava8d2dl0ff1" path="res://sprites/burnt_fried_egg.png" id="4_td6i3"]
+
+[sub_resource type="Resource" id="Resource_01o8n"]
+script = ExtResource("1_1q8v6")
+result = ExtResource("4_bh5r4")
+cooker = "spatular"
+finish_sound = ExtResource("3_bh5r4")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_hbsmk")
+cook_methods = Array[ExtResource("1_1q8v6")]([SubResource("Resource_01o8n")])
+id = "burnt_egg"
+label = "Egg Brnt"
+full_name = "Burnt Egg"
+is_stuck = true
+base_price = 2.0
+hover_sprite = ExtResource("4_td6i3")
+placed_sprite = ExtResource("4_td6i3")
+icon_sprite = ExtResource("4_td6i3")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

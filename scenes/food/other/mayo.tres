@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bayqs8gb1apn"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_7yb2w"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_6kqki"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="2_k5uvv"]
+[ext_resource type="Texture2D" uid="uid://blunue4ype6av" path="res://sprites/mayo_container_full.png" id="3_x408t"]
+[ext_resource type="Texture2D" uid="uid://6inavhj73w7d" path="res://sprites/mayo_container_half.png" id="4_k0nlr"]
+[ext_resource type="Texture2D" uid="uid://btp6xhmhe6isg" path="res://sprites/mayo_spoon.png" id="5_3r71g"]
+[ext_resource type="Texture2D" uid="uid://8n3gw112q54l" path="res://sprites/mayo.png" id="6_nqfqh"]
+[ext_resource type="Texture2D" uid="uid://c1kxgcgebdemu" path="res://sprites/mayo_container_last.png" id="7_ptayb"]
+
+[resource]
+script = ExtResource("2_6kqki")
+id = "mayo"
+label = "Mayo"
+full_name = "Mayo"
+is_edible = true
+is_sauce = true
+cost = 0.2
+refill_amount = 6
+hover_sprite = ExtResource("5_3r71g")
+placed_sprite = ExtResource("6_nqfqh")
+icon_sprite = ExtResource("6_nqfqh")
+full_container_sprite = ExtResource("3_x408t")
+half_container_sprite = ExtResource("4_k0nlr")
+last_container_sprite = ExtResource("7_ptayb")
+empty_container_sprite = ExtResource("2_k5uvv")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

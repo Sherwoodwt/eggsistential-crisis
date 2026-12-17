@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://c04rjnhyebpg"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_3vs73"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_ttkua"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_bh137"]
+[ext_resource type="Texture2D" uid="uid://dd6l0omyrg63d" path="res://sprites/crispy_cheese.png" id="4_325n1"]
+[ext_resource type="Resource" uid="uid://djnlnvk7wupyy" path="res://scenes/food/cheese/burnt_cheese.tres" id="4_bh137"]
+
+[sub_resource type="Resource" id="Resource_325n1"]
+script = ExtResource("1_3vs73")
+result = ExtResource("4_bh137")
+cooker = "stove"
+cook_time = 5.0
+alternative = true
+finish_sound = ExtResource("3_bh137")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_ttkua")
+cook_methods = Array[ExtResource("1_3vs73")]([SubResource("Resource_325n1")])
+id = "crispy_cheese"
+label = "Chs Crsp"
+full_name = "Crispy Cheese"
+is_edible = true
+base_price = 0.5
+hover_sprite = ExtResource("4_325n1")
+placed_sprite = ExtResource("4_325n1")
+icon_sprite = ExtResource("4_325n1")
+similar_ingredients = Array[String](["cheese", "melted_cheese", "soggy_cheese"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://r00dvwsg87pw"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_16yqp"]
+[ext_resource type="Script" uid="uid://bqcyyu0587p8t" path="res://scripts/bread.gd" id="2_ihbfu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5yv1l"]
+size = Vector2(94, 47)
+
+[node name="Bread" unique_id=579245693 node_paths=PackedStringArray("ingredients") instance=ExtResource("1_16yqp")]
+script = ExtResource("2_ihbfu")
+requires_top = false
+ingredients = []
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+shape = SubResource("RectangleShape2D_5yv1l")
+
+[node name="ingredient_spot" type="Node2D" parent="." index="4" unique_id=1189701831]
+position = Vector2(-24, 0)

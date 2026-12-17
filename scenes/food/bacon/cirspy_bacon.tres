@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://b2iinueubph5i"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_gklrd"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_by1h8"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_0j7tb"]
+[ext_resource type="Resource" uid="uid://cenh0nofenrvv" path="res://scenes/food/bacon/burnt_bacon.tres" id="4_0j7tb"]
+[ext_resource type="Texture2D" uid="uid://brkoff4yl5ab" path="res://sprites/cirspy_bacon.png" id="5_3ibbk"]
+[ext_resource type="Resource" uid="uid://bsbc65qemvxfp" path="res://scenes/food/bacon/soggy_burnt_bacon.tres" id="6_kko0c"]
+
+[sub_resource type="Resource" id="Resource_78fbx"]
+script = ExtResource("1_gklrd")
+result = ExtResource("4_0j7tb")
+cooker = "stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_0j7tb")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_gxx4e"]
+script = ExtResource("1_gklrd")
+result = ExtResource("6_kko0c")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_0j7tb")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_by1h8")
+cook_methods = Array[ExtResource("1_gklrd")]([SubResource("Resource_78fbx"), SubResource("Resource_gxx4e")])
+id = "crispy_bacon"
+label = "Bcn Crsp"
+full_name = "Crispy Bacon"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("5_3ibbk")
+placed_sprite = ExtResource("5_3ibbk")
+icon_sprite = ExtResource("5_3ibbk")
+similar_ingredients = Array[String](["bacon", "soggy_bacon"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

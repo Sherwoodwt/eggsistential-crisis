@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cvx6jf4mh3mth"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_3evkc"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_41c56"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_ul676"]
+[ext_resource type="Resource" uid="uid://hwhlfp8d7j3e" path="res://scenes/food/egg/scrambled_egg.tres" id="4_p7qi3"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="5_p7qi3"]
+[ext_resource type="Texture2D" uid="uid://bagr1j88cwqpg" path="res://sprites/bowl_with_fork_and_egg.png" id="6_qbdpk"]
+[ext_resource type="Texture2D" uid="uid://c256302l6y06r" path="res://sprites/raw_scrambled_egg.png" id="7_4kigu"]
+[ext_resource type="Resource" uid="uid://bpiepeon0ctk2" path="res://scenes/food/egg/burnt_scrambled_egg.tres" id="7_qbdpk"]
+
+[sub_resource type="Resource" id="Resource_hfkwi"]
+script = ExtResource("1_3evkc")
+result = ExtResource("4_p7qi3")
+cooker = "buttered_stove"
+cook_time = 9.0
+finish_sound = ExtResource("3_ul676")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_xhexe"]
+script = ExtResource("1_3evkc")
+result = ExtResource("7_qbdpk")
+cooker = "stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("5_p7qi3")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_41c56")
+cook_methods = Array[ExtResource("1_3evkc")]([SubResource("Resource_hfkwi"), SubResource("Resource_xhexe")])
+id = "raw_scrambled_egg"
+label = "Egg Scrm Raw"
+full_name = "Raw Scrambled Egg"
+base_price = 2.0
+hover_sprite = ExtResource("6_qbdpk")
+placed_sprite = ExtResource("7_4kigu")
+icon_sprite = ExtResource("7_4kigu")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

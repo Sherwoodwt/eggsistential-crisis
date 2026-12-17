@@ -37,7 +37,7 @@ is_edible = true
 hover_sprite = ExtResource("2_5nd7d")
 placed_sprite = ExtResource("2_5nd7d")
 icon_sprite = ExtResource("2_5nd7d")
-similar_ingredients = Array[String](["over_medium_egg", "over_hard_egg"])
+similar_ingredients = Array[String](["over_medium_egg", "over_hard_egg", "fried_egg"])
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_5nd7d")

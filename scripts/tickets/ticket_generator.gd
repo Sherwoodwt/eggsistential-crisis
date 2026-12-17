@@ -56,27 +56,27 @@ func take_order(customer: Customer):
 	_update_streak()
 	SignalBus.ticket_created.emit(ticket)
 
-# returns sandwich but doesn't add it to tree
-func random_sandwich() -> Bread:
-	if debug_mode:
-		return demo_sandwich.instantiate() as Bread
-	var bread = toppings.bread_scenes.pick_random().instantiate() as Bread
+func random_sandwich() -> Array[IngredientData]:
+	# No longer will work, need to redo if necessary
+	#if debug_mode:
+		#return demo_sandwich.instantiate() as Bread
+	var sandwich: Array[IngredientData] = []
+	sandwich.append(toppings.breads.pick_random())
 	var sauce_roll = randf()
 	if sauce_roll > .5:
-		bread.ingredients.append(toppings.sauce_scenes.pick_random().instantiate())
+		sandwich.append(toppings.sauces.pick_random())
 	if sauce_roll > .9:
-		bread.ingredients.append(toppings.sauce_scenes.pick_random().instantiate())
-	bread.ingredients.append(toppings.egg_scenes.pick_random().instantiate())
+		sandwich.append(toppings.sauces.pick_random())
+	sandwich.append(toppings.eggs.pick_random())
 	var topping_count = randi_range(0, topping_cap)
-	var topping_copy = toppings.topping_scenes.duplicate()
+	var topping_copy = toppings.toppings.duplicate()
 	for i in range(topping_count):
-		var packed_scene = topping_copy.pop_at(randi_range(0, topping_copy.size()-1))
-		var topping = packed_scene.instantiate()
-		for ing in bread.ingredients:
+		var topping = topping_copy.pop_at(randi_range(0, topping_copy.size()-1))
+		for ing in sandwich:
 			if ing.similar_ingredients.any(func(sim): return sim == topping.id):
 				topping = ing.duplicate()
-		bread.ingredients.append(topping)
-	return bread
+		sandwich.append(topping)
+	return sandwich
 
 func _handle_sale(ticket: Ticket):
 	if ticket in tickets:

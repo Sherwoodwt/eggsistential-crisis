@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bdcrods2w542g"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_onnce"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_nvvd3"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="3_lpsad"]
+[ext_resource type="Texture2D" uid="uid://bhlcymukwfiyl" path="res://sprites/whole_tomato.png" id="4_fvwg4"]
+[ext_resource type="Resource" uid="uid://cu64a2rs7wlhj" path="res://scenes/food/tomato/tomato_sliced_1.tres" id="4_lpsad"]
+
+[sub_resource type="Resource" id="Resource_fvwg4"]
+script = ExtResource("1_onnce")
+result = ExtResource("4_lpsad")
+cooker = "knife"
+finish_sound = ExtResource("3_lpsad")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_nvvd3")
+cook_methods = Array[ExtResource("1_onnce")]([SubResource("Resource_fvwg4")])
+id = "whole_tomato"
+label = "Tomato"
+full_name = "Tomato"
+is_edible = true
+cost = 1.05
+refill_amount = 1
+hover_sprite = ExtResource("4_fvwg4")
+placed_sprite = ExtResource("4_fvwg4")
+icon_sprite = ExtResource("4_fvwg4")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

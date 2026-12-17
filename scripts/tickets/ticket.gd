@@ -14,7 +14,7 @@ signal done_totaling(total: float)
 @export var ticket_item_scene: PackedScene
 @export var totaling_scene: PackedScene
 @export var for_order: bool
-@export var sandwich: Bread
+@export var sandwich: Array[IngredientData]
 @export var customer: Customer
 @export var sandwich_match: Bread
 @export var sandwich_match_score: int
@@ -44,8 +44,6 @@ func _ready():
 	SignalBus.counter_updated.connect(check_ready)
 	# store sandwich in ticket and hide it
 	if sandwich:
-		add_child(sandwich)
-		sandwich.visible = false
 		set_sandwich(sandwich)
 
 func _process(delta: float) -> void:
@@ -71,18 +69,16 @@ func _handle_click():
 	timer.stop()
 	SignalBus.send_ticket.emit(self)
 
-func set_sandwich(sandwich: Bread):
-	#for i in range(sandwich.ingredients.size() - 1, -1, -1): # backwards index
-	for i in range(sandwich.ingredients.size()):
+func set_sandwich(sandwich: Array[IngredientData]):
+	for i in range(sandwich.size()):
 		var already_included := false
-		var ing = sandwich.ingredients[i]
 		for ticket_item: TicketItem in items.get_children(): # increment if already exists
-			if ticket_item._ingredient.id == ing.id:
+			if ticket_item._ingredient.id == sandwich[i].id:
 				ticket_item._handle_click()
 				already_included = true
 		if not already_included:
 			var item := ticket_item_scene.instantiate() as TicketItem
-			item._ingredient = ing
+			item._ingredient = sandwich[i]
 			items.add_child(item)
 
 # used for ingredient list
@@ -97,8 +93,8 @@ func check_ready(sandwiches: Array[Bread]):
 	var best_score := -50
 	var best_sandwich: Bread = null
 	for sand in sandwiches:
-		var score := 2 - sandwich.compare_differences(sand)
-		if best_sandwich == null or score > best_score:
+		var score := 2 - sand.compare_differences(sandwich)
+		if score > best_score:
 			best_score = score
 			best_sandwich = sand
 	if best_sandwich:

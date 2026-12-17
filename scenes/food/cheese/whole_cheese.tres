@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cqyn1frofkg52"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_v1k80"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_rskw5"]
+[ext_resource type="AudioStream" uid="uid://8gmxokq75evb" path="res://sounds/crack.wav" id="3_4sp4v"]
+[ext_resource type="Resource" uid="uid://dnjb88n852b3w" path="res://scenes/food/cheese/cheese_sliced_1.tres" id="4_4sp4v"]
+[ext_resource type="Texture2D" uid="uid://cpxw7nmy6le07" path="res://sprites/whole_cheese.png" id="4_8eonc"]
+
+[sub_resource type="Resource" id="Resource_dntnm"]
+script = ExtResource("1_v1k80")
+result = ExtResource("4_4sp4v")
+cooker = "knife"
+finish_sound = ExtResource("3_4sp4v")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_rskw5")
+cook_methods = Array[ExtResource("1_v1k80")]([SubResource("Resource_dntnm")])
+id = "whole_cheese"
+label = "Cheese"
+full_name = "Cheese"
+is_edible = true
+cost = 1.05
+refill_amount = 1
+hover_sprite = ExtResource("4_8eonc")
+placed_sprite = ExtResource("4_8eonc")
+icon_sprite = ExtResource("4_8eonc")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

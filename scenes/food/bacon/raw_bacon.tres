@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://dyfxv8g8pdxwy"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_w2o70"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_dauu0"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_hycku"]
+[ext_resource type="Resource" uid="uid://nwlnhqgljfqd" path="res://scenes/food/bacon/bacon.tres" id="4_hycku"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="5_pcnhn"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="6_w825t"]
+[ext_resource type="Resource" uid="uid://cwjbunm5jke4y" path="res://scenes/food/bacon/soggy_bacon.tres" id="7_brie2"]
+[ext_resource type="Texture2D" uid="uid://bcpoi54rwokym" path="res://sprites/bacon_container_full.png" id="7_hyokl"]
+[ext_resource type="Texture2D" uid="uid://dr1yfrwcbnt31" path="res://sprites/bacon_container_half.png" id="8_ccbiv"]
+[ext_resource type="Texture2D" uid="uid://ks5e6ftfibmr" path="res://sprites/raw_bacon.png" id="9_blt2m"]
+[ext_resource type="Texture2D" uid="uid://crcm43gw81wj" path="res://sprites/bacon_container_last.png" id="10_mrwps"]
+
+[sub_resource type="Resource" id="Resource_t64xj"]
+script = ExtResource("1_w2o70")
+result = ExtResource("4_hycku")
+cooker = "stove"
+cook_time = 8.0
+finish_sound = ExtResource("3_hycku")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_0f1yk"]
+script = ExtResource("1_w2o70")
+result = ExtResource("7_brie2")
+cooker = "buttered_stove"
+cook_time = 8.0
+alternative = true
+finish_sound = ExtResource("5_pcnhn")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_dauu0")
+cook_methods = Array[ExtResource("1_w2o70")]([SubResource("Resource_t64xj"), SubResource("Resource_0f1yk")])
+id = "raw_bacon"
+label = "Bac Raw"
+full_name = "Raw Bacon"
+base_price = 2.0
+cost = 1.0
+refill_amount = 6
+hover_sprite = ExtResource("9_blt2m")
+placed_sprite = ExtResource("9_blt2m")
+icon_sprite = ExtResource("9_blt2m")
+full_container_sprite = ExtResource("7_hyokl")
+half_container_sprite = ExtResource("8_ccbiv")
+last_container_sprite = ExtResource("10_mrwps")
+empty_container_sprite = ExtResource("6_w825t")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

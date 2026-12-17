@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bc3mggc5012s2"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_su4jq"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_ex0an"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_k0lsu"]
+[ext_resource type="Resource" uid="uid://bj5gyhr3wgnlx" path="res://scenes/food/sausage/crispy_sausage.tres" id="4_6ykh4"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="5_6ykh4"]
+[ext_resource type="Texture2D" uid="uid://cxgfsvrxrko7p" path="res://sprites/sausage.png" id="6_agpvl"]
+[ext_resource type="Resource" uid="uid://u6gwp8whqguh" path="res://scenes/food/sausage/soggy_crispy_sausage.tres" id="7_agpvl"]
+
+[sub_resource type="Resource" id="Resource_5lavw"]
+script = ExtResource("1_su4jq")
+result = ExtResource("4_6ykh4")
+cooker = "stove"
+cook_time = 5.0
+finish_sound = ExtResource("3_k0lsu")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_ea5k0"]
+script = ExtResource("1_su4jq")
+result = ExtResource("7_agpvl")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("5_6ykh4")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_ex0an")
+cook_methods = Array[ExtResource("1_su4jq")]([SubResource("Resource_5lavw"), SubResource("Resource_ea5k0")])
+id = "sausage"
+label = "Sausage"
+full_name = "Sausage"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("6_agpvl")
+placed_sprite = ExtResource("6_agpvl")
+icon_sprite = ExtResource("6_agpvl")
+similar_ingredients = Array[String](["crispy_sausage", "soggy_sausage", "soggy_crispy_sausage"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

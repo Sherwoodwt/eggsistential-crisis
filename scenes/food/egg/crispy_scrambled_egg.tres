@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bmceq7gc58sxe"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_yiu1c"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_s5wis"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_4o2gg"]
+[ext_resource type="Resource" uid="uid://bpiepeon0ctk2" path="res://scenes/food/egg/burnt_scrambled_egg.tres" id="4_4o2gg"]
+[ext_resource type="Texture2D" uid="uid://b3oruqjh2rm55" path="res://sprites/crispy_scrambled_egg.png" id="4_16y17"]
+
+[sub_resource type="Resource" id="Resource_83gjh"]
+script = ExtResource("1_yiu1c")
+result = ExtResource("4_4o2gg")
+cooker = "stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_4o2gg")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_iq106"]
+script = ExtResource("1_yiu1c")
+result = ExtResource("4_4o2gg")
+cooker = "buttered_stove"
+cook_time = 4.0
+alternative = true
+finish_sound = ExtResource("3_4o2gg")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_s5wis")
+cook_methods = Array[ExtResource("1_yiu1c")]([SubResource("Resource_83gjh"), SubResource("Resource_iq106")])
+id = "crispy_scrambled_egg"
+label = "Egg Scrm Crsp"
+full_name = "Crispy Scrambled Egg"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("4_16y17")
+placed_sprite = ExtResource("4_16y17")
+icon_sprite = ExtResource("4_16y17")
+similar_ingredients = Array[String](["scrambled_egg"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

@@ -33,20 +33,21 @@ func _add_egg():
 	ingredient.done_cookin.connect(set_ingredient)
 
 func set_ingredient(ingredient: Ingredient):
-	audio.stream = crack_sound if ingredient.id == "egg" else null
+	audio.stream = crack_sound if ingredient.data.id == "egg" else null
 	super(ingredient)
 
 func _pour():
 	sprite.texture = empty_bowl_sprite
 	_done_stirring = false
 	progress.value = 0
+	ingredient.done_cookin.disconnect(set_ingredient)
 	ingredient = null
 
 func _on_dropped():
 	ingredient.visible = false
 
 func can_place(ingredient: Ingredient) -> bool:
-	return ingredient.id == "egg" and self.ingredient == null
+	return ingredient.data.id == "egg" and self.ingredient == null
 
 # override for grabbing spoon
 func _input(event: InputEvent) -> void:
@@ -74,7 +75,7 @@ func _input(event: InputEvent) -> void:
 			audio.stream = done_sound
 			audio.play()
 			ingredient.cook(self.id)
-			ingredient.done_cookin.connect(func(i): i.visible = false)
+			#ingredient.done_cookin.connect(func(i): i.visible = false)
 			sprite.texture = full_bowl_sprite
 			progress.hide()
 			_done_stirring = true

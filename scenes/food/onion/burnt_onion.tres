@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://clsg7ylvr4qi6"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_78hsq"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_cfg12"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_rdpfn"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_bmct7"]
+[ext_resource type="Texture2D" uid="uid://8q5hgkf1dp0q" path="res://sprites/burnt_onion_slice.png" id="4_rdpfn"]
+
+[sub_resource type="Resource" id="Resource_8i3qj"]
+script = ExtResource("1_78hsq")
+result = ExtResource("4_bmct7")
+cooker = "spatular"
+finish_sound = ExtResource("3_rdpfn")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_cfg12")
+cook_methods = Array[ExtResource("1_78hsq")]([SubResource("Resource_8i3qj")])
+id = "burnt_onion"
+label = "Onion Brnt"
+full_name = "Burnt Onion"
+is_stuck = true
+hover_sprite = ExtResource("4_rdpfn")
+placed_sprite = ExtResource("4_rdpfn")
+icon_sprite = ExtResource("4_rdpfn")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

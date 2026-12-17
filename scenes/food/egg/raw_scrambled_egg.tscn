@@ -2,38 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_wptnc"]
 [ext_resource type="Texture2D" uid="uid://bagr1j88cwqpg" path="res://sprites/bowl_with_fork_and_egg.png" id="2_fuskx"]
-[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="2_o4fi0"]
-[ext_resource type="PackedScene" uid="uid://bjfknp1grsf2x" path="res://scenes/food/egg/scrambled_egg.tscn" id="3_fse4d"]
-[ext_resource type="Texture2D" uid="uid://c256302l6y06r" path="res://sprites/raw_scrambled_egg.png" id="3_o4fi0"]
-[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="4_fse4d"]
-[ext_resource type="PackedScene" uid="uid://kkfwgykeq7ct" path="res://scenes/food/egg/burnt_scrambled_egg.tscn" id="5_eemlg"]
-[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="6_hvw4o"]
-
-[sub_resource type="Resource" id="Resource_hfkwi"]
-script = ExtResource("2_o4fi0")
-cooked_ingredient = ExtResource("3_fse4d")
-cooker = "buttered_stove"
-cook_time = 9.0
-finish_sound = ExtResource("4_fse4d")
-metadata/_custom_type_script = "uid://tiglmwd6t4kk"
-
-[sub_resource type="Resource" id="Resource_xhexe"]
-script = ExtResource("2_o4fi0")
-cooked_ingredient = ExtResource("5_eemlg")
-cooker = "stove"
-cook_time = 3.0
-alternative = true
-finish_sound = ExtResource("6_hvw4o")
-metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [node name="RawScrambledEgg" unique_id=579245693 instance=ExtResource("1_wptnc")]
-cook_methods = Array[ExtResource("2_o4fi0")]([SubResource("Resource_hfkwi"), SubResource("Resource_xhexe")])
-id = "raw_scrambled_egg"
-label = "Raw Egg"
-full_name = "Raw Egg"
-hover_sprite = ExtResource("2_fuskx")
-placed_sprite = ExtResource("3_o4fi0")
-icon_sprite = ExtResource("3_o4fi0")
 
 [node name="Sprite2D" parent="." index="0" unique_id=1397792290]
 texture = ExtResource("2_fuskx")

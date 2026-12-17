@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://by8kcovjlpmvr"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_xhna5"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_3cmbg"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_p44vl"]
+[ext_resource type="Resource" uid="uid://bc3mggc5012s2" path="res://scenes/food/sausage/sausage.tres" id="4_qdxrv"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="5_jpp8o"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="6_qgke5"]
+[ext_resource type="Texture2D" uid="uid://ch3htxe21k6ib" path="res://sprites/sausage_container_full.png" id="7_cryly"]
+[ext_resource type="Resource" uid="uid://c44w0ladj0kgy" path="res://scenes/food/sausage/soggy_sausage.tres" id="7_uov8o"]
+[ext_resource type="Texture2D" uid="uid://mgu7nprfsun1" path="res://sprites/sausage_container_half.png" id="8_qdxrv"]
+[ext_resource type="Texture2D" uid="uid://bmqhjjdofwm4h" path="res://sprites/raw_sausage.png" id="9_uov8o"]
+[ext_resource type="Texture2D" uid="uid://1inrkoplmr5d" path="res://sprites/sausage_container_last.png" id="10_75hg0"]
+
+[sub_resource type="Resource" id="Resource_rjox7"]
+script = ExtResource("1_xhna5")
+result = ExtResource("4_qdxrv")
+cooker = "stove"
+cook_time = 6.0
+finish_sound = ExtResource("3_p44vl")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_7o5sp"]
+script = ExtResource("1_xhna5")
+result = ExtResource("7_uov8o")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("5_jpp8o")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_3cmbg")
+cook_methods = Array[ExtResource("1_xhna5")]([SubResource("Resource_rjox7"), SubResource("Resource_7o5sp")])
+id = "raw_sausage"
+label = "Saus Raw"
+full_name = "Raw Sausage"
+base_price = 2.0
+cost = 1.0
+refill_amount = 6
+hover_sprite = ExtResource("9_uov8o")
+placed_sprite = ExtResource("9_uov8o")
+icon_sprite = ExtResource("9_uov8o")
+full_container_sprite = ExtResource("7_cryly")
+half_container_sprite = ExtResource("8_qdxrv")
+last_container_sprite = ExtResource("10_75hg0")
+empty_container_sprite = ExtResource("6_qgke5")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

@@ -1,6 +1,6 @@
 extends Node
 
-@onready var inventory: Inventory = preload("res://scenes/resources/Toppings.tres") as Inventory
+@onready var inventory: Inventory = preload("res://scenes/resources/toppings.tres") as Inventory
 
 var money: float
 var reputation: float
@@ -24,10 +24,8 @@ func _ready():
 		high_scores.append(hs)
 	high_scores.sort_custom(func(a, b): return a.score > b.score)
 	
-	for item in inventory.stock_items:
-		var ing = item.instantiate() as Ingredient
-		inventory.item_stock[ing.id] = {"amount": 0, "scene": item} # TODO: how to handle amounts?
-		ing.queue_free()
+	for item in inventory.stock:
+		inventory.item_stock[item.id] = {"amount": 0, "data": item}
 
 func update_high_scores(label: String, score: float):
 	if high_scores.size() < 3 or high_scores.any(func(hs): return score > hs.score):

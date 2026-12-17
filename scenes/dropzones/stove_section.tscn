@@ -6,7 +6,15 @@
 [ext_resource type="AudioStream" uid="uid://fvjll7ql2j88" path="res://sounds/place.wav" id="4_ki4sc"]
 [ext_resource type="Texture2D" uid="uid://brmov1wu88jgi" path="res://sprites/full_health.png" id="4_obhj3"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="5_obhj3"]
+[ext_resource type="Texture2D" uid="uid://mr00f6j2g0i0" path="res://sprites/smoke.png" id="7_27yhm"]
 [ext_resource type="PackedScene" uid="uid://cwtvcmbwx4waw" path="res://scenes/butter_squares.tscn" id="7_dh1sd"]
+
+[sub_resource type="Curve" id="Curve_ttyjo"]
+_data = [Vector2(0.13300493, 1), 0.0, 0.0, 0, 0, Vector2(0.50246304, 0.11235964), 0.0, 0.0, 0, 0, Vector2(0.99999994, 0.15730345), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_27yhm"]
+curve = SubResource("Curve_ttyjo")
 
 [sub_resource type="Curve" id="Curve_dh1sd"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7919075, 0), 0.0, 0.0, 0, 0]
@@ -17,15 +25,18 @@ curve = SubResource("Curve_dh1sd")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_27yhm"]
 particle_flag_disable_z = true
+emission_shape_scale = Vector3(0.1, 0.02, 1)
+emission_shape = 1
+emission_sphere_radius = 1.0
 direction = Vector3(0, -1, 0)
-spread = 8.0
-initial_velocity_min = 6.0
-initial_velocity_max = 34.0
+spread = 12.0
+initial_velocity_min = 0.19999999
+initial_velocity_max = 0.29999998
 gravity = Vector3(0, 0, 0)
-scale_min = 8.0
-scale_max = 8.0
+scale_min = 0.099999994
+scale_max = 0.39999998
 scale_curve = SubResource("CurveTexture_gmac3")
-color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+alpha_curve = SubResource("CurveTexture_27yhm")
 
 [node name="StoveSection" unique_id=1394619472 instance=ExtResource("1_ki4sc")]
 script = ExtResource("1_cxvxy")
@@ -50,11 +61,13 @@ texture_under = ExtResource("3_gmac3")
 texture_progress = ExtResource("4_obhj3")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." index="4" unique_id=1704098720]
-visible = false
 z_index = 2
-position = Vector2(0, -450)
+position = Vector2(0, -20)
 scale = Vector2(90, 90)
 emitting = false
+amount = 40
+texture = ExtResource("7_27yhm")
+lifetime = 2.71
 process_material = SubResource("ParticleProcessMaterial_27yhm")
 
 [node name="AudioStreamPlayer2D" parent="." index="6" unique_id=2130142318]

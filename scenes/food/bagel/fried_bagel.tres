@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://cxtdlf2xjkgst"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_1mstj"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_b3xff"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_fis0e"]
+[ext_resource type="Texture2D" uid="uid://dnd0ecmoicwgk" path="res://sprites/fried_bagel_icon.png" id="4_8gr8n"]
+[ext_resource type="Resource" uid="uid://bowxpvhneu7l" path="res://scenes/food/bagel/burnt_bagel.tres" id="4_fis0e"]
+[ext_resource type="Texture2D" uid="uid://igp5hkauwjb8" path="res://sprites/fried_bagel.png" id="5_gp2bh"]
+
+[sub_resource type="Resource" id="Resource_lgeo7"]
+script = ExtResource("1_1mstj")
+result = ExtResource("4_fis0e")
+cooker = "stove"
+cook_time = 6.0
+alternative = true
+finish_sound = ExtResource("3_fis0e")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_nknu2"]
+script = ExtResource("1_1mstj")
+result = ExtResource("4_fis0e")
+cooker = "buttered_stove"
+cook_time = 12.0
+alternative = true
+finish_sound = ExtResource("3_fis0e")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_b3xff")
+prepping_sprite = ExtResource("5_gp2bh")
+cook_methods = Array[ExtResource("1_1mstj")]([SubResource("Resource_lgeo7"), SubResource("Resource_nknu2")])
+id = "fried_bagel"
+label = "Bagel Frd"
+full_name = "Fried Bagel"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("4_8gr8n")
+placed_sprite = ExtResource("5_gp2bh")
+icon_sprite = ExtResource("4_8gr8n")
+similar_ingredients = Array[String](["bagel", "toasted_bagel"])
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

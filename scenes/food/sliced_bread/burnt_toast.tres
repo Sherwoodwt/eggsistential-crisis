@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://d0vt5bn5vhgpb"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_rmvsh"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_3qmcf"]
+[ext_resource type="Texture2D" uid="uid://bpg5f55o66lga" path="res://sprites/burnt_toast_icon.png" id="2_hvnlh"]
+[ext_resource type="Texture2D" uid="uid://d4mwdi5gne3i1" path="res://sprites/burnt_toast.png" id="3_yac2j"]
+
+[resource]
+script = ExtResource("2_3qmcf")
+prepping_sprite = ExtResource("3_yac2j")
+id = "burnt_toast"
+label = "Toast Brnt"
+full_name = "Burnt Toast"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("2_hvnlh")
+placed_sprite = ExtResource("3_yac2j")
+icon_sprite = ExtResource("2_hvnlh")
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

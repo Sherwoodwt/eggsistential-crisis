@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cln5ucjs0ytr1"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_ojw0n"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_oijwy"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_v6kqd"]
+[ext_resource type="Resource" uid="uid://bnw5ql0ytxhd1" path="res://scenes/food/egg/burnt_egg.tres" id="4_ev3ni"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="5_ev3ni"]
+[ext_resource type="Texture2D" uid="uid://b40q8cqf8dymj" path="res://sprites/fried_egg.png" id="6_qh0rd"]
+[ext_resource type="Resource" uid="uid://b0np8ymxpfsdx" path="res://scenes/food/egg/over_easy_egg.tres" id="7_qh0rd"]
+
+[sub_resource type="Resource" id="Resource_8x6fu"]
+script = ExtResource("1_ojw0n")
+result = ExtResource("4_ev3ni")
+cooker = "buttered_stove"
+cook_time = 5.0
+alternative = true
+finish_sound = ExtResource("3_v6kqd")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_6phm8"]
+script = ExtResource("1_ojw0n")
+result = ExtResource("4_ev3ni")
+cooker = "stove"
+cook_time = 5.0
+alternative = true
+finish_sound = ExtResource("3_v6kqd")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_ki4sc"]
+script = ExtResource("1_ojw0n")
+result = ExtResource("7_qh0rd")
+cooker = "spatular"
+finish_sound = ExtResource("5_ev3ni")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_oijwy")
+cook_methods = Array[ExtResource("1_ojw0n")]([SubResource("Resource_8x6fu"), SubResource("Resource_6phm8"), SubResource("Resource_ki4sc")])
+id = "fried_egg"
+label = "Egg Frd"
+full_name = "Fried Egg"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("6_qh0rd")
+placed_sprite = ExtResource("6_qh0rd")
+icon_sprite = ExtResource("6_qh0rd")
+similar_ingredients = Array[String](["over_easy_egg", "over_medium_egg", "over_hard_egg"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://bojkiyj2slmi1"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_5vbtm"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_h0wvm"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_e410f"]
+[ext_resource type="Resource" uid="uid://c657cvn2cr10q" path="res://scenes/food/croissant/toasted_croissant.tres" id="4_7v6xt"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="5_2n84g"]
+[ext_resource type="Texture2D" uid="uid://bvvx4nxr8aik2" path="res://sprites/croissant_icon.png" id="6_ecbg5"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="6_qw4is"]
+[ext_resource type="Texture2D" uid="uid://dyuk0udq7bh66" path="res://sprites/croissant_container_full.png" id="7_7v6xt"]
+[ext_resource type="Resource" uid="uid://byx8lkf2b0rj" path="res://scenes/food/croissant/soggy_croissant.tres" id="7_7yhc7"]
+[ext_resource type="Texture2D" uid="uid://naml4dah11y" path="res://sprites/croissant.png" id="7_qw4is"]
+[ext_resource type="Texture2D" uid="uid://c2y4a7se0m8i5" path="res://sprites/croissant_container_half.png" id="8_7yhc7"]
+[ext_resource type="Texture2D" uid="uid://bnkfqlt342hik" path="res://sprites/croissant_container_last.png" id="10_oo4u3"]
+
+[sub_resource type="Resource" id="Resource_x1tno"]
+script = ExtResource("1_5vbtm")
+result = ExtResource("4_7v6xt")
+cooker = "stove"
+cook_time = 8.0
+finish_sound = ExtResource("3_e410f")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_mu0rf"]
+script = ExtResource("1_5vbtm")
+result = ExtResource("7_7yhc7")
+cooker = "buttered_stove"
+alternative = true
+finish_sound = ExtResource("5_2n84g")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_h0wvm")
+prepping_sprite = ExtResource("7_qw4is")
+cook_methods = Array[ExtResource("1_5vbtm")]([SubResource("Resource_x1tno"), SubResource("Resource_mu0rf")])
+id = "croissant"
+label = "Croissant"
+full_name = "Croissant"
+is_edible = true
+base_price = 2.0
+cost = 1.0
+refill_amount = 6
+hover_sprite = ExtResource("6_ecbg5")
+placed_sprite = ExtResource("7_qw4is")
+icon_sprite = ExtResource("6_ecbg5")
+full_container_sprite = ExtResource("7_7v6xt")
+half_container_sprite = ExtResource("8_7yhc7")
+last_container_sprite = ExtResource("10_oo4u3")
+empty_container_sprite = ExtResource("6_qw4is")
+similar_ingredients = Array[String](["toasted_croissant", "soggy_croissant", "soggy_toasted_croissant"])
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

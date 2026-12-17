@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 	if not highlight_menu.visible and tooltip_ingredient.visible:
 		tooltip_ingredient.hide()
 
-func show_ingredient(ing: Ingredient):
+func show_ingredient(ing: IngredientData):
 	if not ing:
 		tooltip_ingredient.hide()
 	else:
@@ -34,13 +34,10 @@ func _load_dir(path: String) -> void:
 		if DirAccess.dir_exists_absolute(full_path):
 			_load_dir(full_path)
 		elif FileAccess.file_exists(full_path):
-			var inst = load(full_path) as PackedScene
-			if inst:
-				var ing = inst.instantiate() as Ingredient
+			var data = load(full_path) as IngredientData
+			if data:
 				var icon = generic_ingredient_icon.instantiate() as GenericIngredientIcon
-				icon.ingredient = ing
-				icon.add_child(ing)
-				ing.hide()
+				icon.data = data
 				icon.menu = self
 				icon.global_position = get_global_mouse_position()
 				grid_container.add_child(icon)

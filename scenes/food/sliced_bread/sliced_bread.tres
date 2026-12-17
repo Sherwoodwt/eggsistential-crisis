@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://cqaa0vfsctkbc"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_oe7sy"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_gtjq6"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_4ofrf"]
+[ext_resource type="Resource" uid="uid://bxygqwryy1sy5" path="res://scenes/food/sliced_bread/sliced_toast.tres" id="4_gjime"]
+[ext_resource type="Texture2D" uid="uid://dt8ugc7y4knpd" path="res://sprites/sliced_bread_icon.png" id="5_gjime"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="5_olq3i"]
+[ext_resource type="Texture2D" uid="uid://bfvk7f6c62ysd" path="res://sprites/bread_container_full.png" id="6_2isqy"]
+[ext_resource type="Texture2D" uid="uid://cl5a6lflsh3rl" path="res://sprites/sliced_bread.png" id="6_olq3i"]
+[ext_resource type="Resource" uid="uid://dca81ak8i8b8o" path="res://scenes/food/sliced_bread/fried_toast.tres" id="6_rkhgc"]
+[ext_resource type="Texture2D" uid="uid://begtpdh5ljpur" path="res://sprites/bread_container_half.png" id="7_3da1t"]
+[ext_resource type="Texture2D" uid="uid://wdql01c8x3wi" path="res://sprites/bread_container_last.png" id="9_101e1"]
+
+[sub_resource type="Resource" id="Resource_lgeo7"]
+script = ExtResource("1_oe7sy")
+result = ExtResource("4_gjime")
+cooker = "stove"
+cook_time = 12.0
+finish_sound = ExtResource("3_4ofrf")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_nknu2"]
+script = ExtResource("1_oe7sy")
+result = ExtResource("6_rkhgc")
+cooker = "buttered_stove"
+cook_time = 6.0
+finish_sound = ExtResource("3_4ofrf")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_gtjq6")
+prepping_sprite = ExtResource("6_olq3i")
+cook_methods = Array[ExtResource("1_oe7sy")]([SubResource("Resource_lgeo7"), SubResource("Resource_nknu2")])
+id = "sliced_bread"
+label = "Bread"
+full_name = "Bread"
+is_edible = true
+base_price = 2.0
+cost = 1.0
+refill_amount = 6
+hover_sprite = ExtResource("5_gjime")
+placed_sprite = ExtResource("6_olq3i")
+icon_sprite = ExtResource("5_gjime")
+full_container_sprite = ExtResource("6_2isqy")
+half_container_sprite = ExtResource("7_3da1t")
+last_container_sprite = ExtResource("9_101e1")
+empty_container_sprite = ExtResource("5_olq3i")
+similar_ingredients = Array[String](["sliced_toast", "fried_toast"])
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

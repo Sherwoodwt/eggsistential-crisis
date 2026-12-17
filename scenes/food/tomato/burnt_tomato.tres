@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bn17dk8gf74n8"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_3hcnt"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_aibtn"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_er0p1"]
+[ext_resource type="Texture2D" uid="uid://2nokkm1o0tjd" path="res://sprites/tomato_slice_overcooked.png" id="4_1sjln"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_er0p1"]
+
+[sub_resource type="Resource" id="Resource_22q65"]
+script = ExtResource("1_3hcnt")
+result = ExtResource("4_er0p1")
+cooker = "spatular"
+finish_sound = ExtResource("3_er0p1")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_aibtn")
+cook_methods = Array[ExtResource("1_3hcnt")]([SubResource("Resource_22q65")])
+id = "burnt_tomato"
+label = "Tom Brnt"
+full_name = "Burnt Tomato"
+is_stuck = true
+base_price = 0.5
+hover_sprite = ExtResource("4_1sjln")
+placed_sprite = ExtResource("4_1sjln")
+icon_sprite = ExtResource("4_1sjln")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

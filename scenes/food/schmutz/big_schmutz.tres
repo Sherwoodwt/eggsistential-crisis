@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://dxlrry2dwbm2w"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_72kuw"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_3los4"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_5wrwt"]
+[ext_resource type="Resource" uid="uid://b3eskm8sdfyhc" path="res://scenes/food/schmutz/medium_schmutz.tres" id="4_5wrwt"]
+[ext_resource type="Texture2D" uid="uid://co76ohnj0vd2m" path="res://sprites/schmutz1.png" id="4_w1url"]
+
+[sub_resource type="Resource" id="Resource_8n0bq"]
+script = ExtResource("1_72kuw")
+result = ExtResource("4_5wrwt")
+cooker = "spatular"
+finish_sound = ExtResource("3_5wrwt")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_3los4")
+cook_methods = Array[ExtResource("1_72kuw")]([SubResource("Resource_8n0bq")])
+id = "big_schmutz"
+label = "Schmutz"
+full_name = "Big Schmutz"
+is_stuck = true
+hover_sprite = ExtResource("4_w1url")
+placed_sprite = ExtResource("4_w1url")
+icon_sprite = ExtResource("4_w1url")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

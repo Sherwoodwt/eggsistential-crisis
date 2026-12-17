@@ -12,47 +12,45 @@
 [ext_resource type="PackedScene" uid="uid://bbiey0godthw7" path="res://scenes/counter.tscn" id="7_m2k7s"]
 [ext_resource type="Script" uid="uid://bkh3pltca8hmv" path="res://scripts/tickets/ticket_generator.gd" id="8_ppkft"]
 [ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/tickets/ticket.tscn" id="9_gsl5m"]
-[ext_resource type="PackedScene" uid="uid://lxxwk60bbusg" path="res://scenes/food/sliced_bread/sliced_bread.tscn" id="10_6etr0"]
-[ext_resource type="Resource" uid="uid://cc7cuvbkk5nhq" path="res://scenes/resources/Toppings.tres" id="10_f56yk"]
-[ext_resource type="PackedScene" uid="uid://b25rm10ldtn16" path="res://scenes/food/other/mayo.tscn" id="12_msh6b"]
-[ext_resource type="PackedScene" uid="uid://c5objske73avg" path="res://scenes/food/bagel/bagel.tscn" id="12_t2cd6"]
+[ext_resource type="Resource" uid="uid://cc7cuvbkk5nhq" path="res://scenes/resources/toppings.tres" id="10_f56yk"]
 [ext_resource type="PackedScene" uid="uid://d36lm8tt6r3x1" path="res://scenes/food/sliced_bread/demo_sandwich.tscn" id="12_y8gw5"]
-[ext_resource type="PackedScene" uid="uid://c4wh55841kw1p" path="res://scenes/food/sausage/raw_sausage.tscn" id="13_lhjoq"]
-[ext_resource type="PackedScene" uid="uid://b0afoxikfnin7" path="res://scenes/food/other/hot_sauce.tscn" id="13_y8gw5"]
-[ext_resource type="PackedScene" uid="uid://ds3p1hfin8w3r" path="res://scenes/food/croissant/croissant.tscn" id="14_snjlb"]
-[ext_resource type="PackedScene" uid="uid://b5u02kyx8r01v" path="res://scenes/food/ham/ham.tscn" id="15_dtwf3"]
-[ext_resource type="PackedScene" uid="uid://2i3rfon2nkok" path="res://scenes/food/tomato/tomato.tscn" id="17_iw6wy"]
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="20_n5f0a"]
 [ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/food/cheese/cheese.tscn" id="21_dtwf3"]
-[ext_resource type="PackedScene" uid="uid://d238dc83tljt" path="res://scenes/food/hash/raw_hash.tscn" id="24_2s0o4"]
-[ext_resource type="PackedScene" uid="uid://bxcmhejtvf7vx" path="res://scenes/food/onion/onion.tscn" id="24_6ba64"]
+[ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="21_w02cq"]
+[ext_resource type="Resource" uid="uid://cqaa0vfsctkbc" path="res://scenes/food/sliced_bread/sliced_bread.tres" id="23_w02cq"]
+[ext_resource type="Resource" uid="uid://bojkiyj2slmi1" path="res://scenes/food/croissant/croissant.tres" id="24_n343i"]
+[ext_resource type="Resource" uid="uid://by8kcovjlpmvr" path="res://scenes/food/sausage/raw_sausage.tres" id="25_qp8qj"]
+[ext_resource type="Resource" uid="uid://dyfxv8g8pdxwy" path="res://scenes/food/bacon/raw_bacon.tres" id="26_4khfn"]
 [ext_resource type="PackedScene" uid="uid://b3m1q45tufqcj" path="res://scenes/dropzones/egg_carton.tscn" id="26_m2k7s"]
 [ext_resource type="PackedScene" uid="uid://bhuknbsq0bggq" path="res://scenes/dropzones/ingredient_container.tscn" id="27_3d88f"]
-[ext_resource type="PackedScene" uid="uid://ddsnxiwns2guq" path="res://scenes/food/bacon/raw_bacon.tscn" id="28_5y2qq"]
+[ext_resource type="Resource" uid="uid://bayucq2fkmul3" path="res://scenes/food/ham/ham.tres" id="27_rbfrq"]
 [ext_resource type="Script" uid="uid://c8rakr4jhl50p" path="res://scripts/dropzones/ingredient_container.gd" id="28_n5f0a"]
 [ext_resource type="PackedScene" uid="uid://4lhhkf1nifd3" path="res://scenes/tooltips/tooltip_ingredient.tscn" id="29_dd4ty"]
-[ext_resource type="PackedScene" uid="uid://iol6wwxsgbtg" path="res://scenes/food/egg/egg.tscn" id="29_ffiuj"]
 [ext_resource type="Script" uid="uid://bt261aoxnyex3" path="res://scripts/fridge.gd" id="29_jfjvf"]
+[ext_resource type="Resource" uid="uid://dc33qakmjr0qk" path="res://scenes/food/egg/egg.tres" id="29_ttyhf"]
 [ext_resource type="PackedScene" uid="uid://cq8su4nwlrp4q" path="res://scenes/dropzones/egg_bowl.tscn" id="30_e5qi5"]
 [ext_resource type="Texture2D" uid="uid://cc8buwwqmv4fp" path="res://sprites/freezer.png" id="30_wpbe2"]
 [ext_resource type="PackedScene" uid="uid://dnctu2rg73guj" path="res://scenes/dropzones/trash.tscn" id="31_6ba37"]
 [ext_resource type="Texture2D" uid="uid://l8ytwfhteqq" path="res://sprites/freezer_highlight.png" id="31_iw6wy"]
+[ext_resource type="Resource" uid="uid://cvrbfgbe0bowb" path="res://scenes/food/hash/raw_hash.tres" id="31_ttyhf"]
 [ext_resource type="Texture2D" uid="uid://bx70h0q7u3md0" path="res://sprites/hot_sauce_full.png" id="31_w02cq"]
 [ext_resource type="Texture2D" uid="uid://djeqd8g8wnrmd" path="res://sprites/freezer_open.png" id="32_c8lg5"]
 [ext_resource type="PackedScene" uid="uid://bekijt06egs6s" path="res://scenes/customer_window.tscn" id="32_mx7y2"]
 [ext_resource type="Shader" uid="uid://cbfis3pml5sgc" path="res://shaders/hover.gdshader" id="32_n343i"]
 [ext_resource type="PackedScene" uid="uid://cxyso3ve5d14g" path="res://scenes/dropzones/cutting_board.tscn" id="32_ppkft"]
 [ext_resource type="Script" uid="uid://dttpywie2j1cp" path="res://scripts/customer_generator.gd" id="33_1lii2"]
+[ext_resource type="Resource" uid="uid://d3gqpe3k7l6xt" path="res://scenes/food/cheese/cheese.tres" id="33_4bl4f"]
 [ext_resource type="Texture2D" uid="uid://b40q8cqf8dymj" path="res://sprites/fried_egg.png" id="33_qp8qj"]
+[ext_resource type="Resource" uid="uid://cbo87vxag2wh6" path="res://scenes/food/tomato/tomato.tres" id="34_4bl4f"]
 [ext_resource type="AudioStream" uid="uid://fvjll7ql2j88" path="res://sounds/place.wav" id="34_4khfn"]
 [ext_resource type="PackedScene" uid="uid://23knctddjng5" path="res://scenes/highlight.tscn" id="34_hn3sa"]
+[ext_resource type="Resource" uid="uid://buflt8dgqq17y" path="res://scenes/food/onion/onion.tres" id="35_4bl4f"]
 [ext_resource type="PackedScene" uid="uid://bxavyvahq3ttp" path="res://scenes/fridge_item.tscn" id="35_16ywg"]
 [ext_resource type="Texture2D" uid="uid://m7rbpw6360u4" path="res://sprites/ticket.png" id="35_lhjoq"]
-[ext_resource type="PackedScene" uid="uid://b1hr3p4rrtflp" path="res://scenes/food/cheese/whole_cheese.tscn" id="36_jfjvf"]
-[ext_resource type="PackedScene" uid="uid://8r6gphw6215d" path="res://scenes/food/tomato/whole_tomato.tscn" id="36_wpbe2"]
+[ext_resource type="Resource" uid="uid://bayqs8gb1apn" path="res://scenes/food/other/mayo.tres" id="36_jc0yn"]
 [ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="37_ffiuj"]
-[ext_resource type="PackedScene" uid="uid://cmaa33l36gbja" path="res://scenes/food/hash/whole_potato.tscn" id="38_2s0o4"]
+[ext_resource type="Resource" uid="uid://4u1yytsemhvi" path="res://scenes/food/other/hot_sauce.tres" id="38_6b2x5"]
 [ext_resource type="PackedScene" uid="uid://7hq3ko577vj5" path="res://scenes/tooltips/tooltip.tscn" id="38_e5qi5"]
-[ext_resource type="PackedScene" uid="uid://cf3fl8s04lndj" path="res://scenes/food/onion/whole_onion.tscn" id="38_wpbe2"]
 [ext_resource type="PackedScene" uid="uid://dqqeqg7382n0g" path="res://scenes/menu.tscn" id="39_f56yk"]
 [ext_resource type="PackedScene" uid="uid://c8rppq2yh077f" path="res://scenes/dropzones/grab_zone.tscn" id="41_jfjvf"]
 [ext_resource type="PackedScene" uid="uid://ci0um4xxfcfj5" path="res://scenes/cashier.tscn" id="42_4khfn"]
@@ -62,14 +60,20 @@
 [ext_resource type="PackedScene" uid="uid://csrwlhaqynmem" path="res://scenes/tools/spatular.tscn" id="44_hn3sa"]
 [ext_resource type="PackedScene" uid="uid://d4cdfv7njnvty" path="res://scenes/dropzones/prep_zone.tscn" id="45_e5qi5"]
 [ext_resource type="Texture2D" uid="uid://1c05xa11w5xi" path="res://sprites/spatular_sideways.png" id="45_lhjoq"]
+[ext_resource type="Resource" uid="uid://bs3lrb3tnxcel" path="res://scenes/food/other/butter.tres" id="45_s7o8j"]
 [ext_resource type="PackedScene" uid="uid://blbxig3nj68m1" path="res://scenes/tooltips/tooltip_stove.tscn" id="46_dd4ty"]
 [ext_resource type="Texture2D" uid="uid://23pgfc7gmr62" path="res://sprites/empty_health_horizontal.png" id="48_3d88f"]
 [ext_resource type="Texture2D" uid="uid://bc02twn5q7n3x" path="res://sprites/full_health_horizontal.png" id="49_5y2qq"]
+[ext_resource type="PackedScene" uid="uid://r00dvwsg87pw" path="res://scenes/bread.tscn" id="53_ttyhf"]
+[ext_resource type="Resource" uid="uid://cqyn1frofkg52" path="res://scenes/food/cheese/whole_cheese.tres" id="55_n343i"]
+[ext_resource type="Resource" uid="uid://bmmhbhjmppr7n" path="res://scenes/food/hash/whole_potato.tres" id="55_qp8qj"]
+[ext_resource type="Resource" uid="uid://bdcrods2w542g" path="res://scenes/food/tomato/whole_tomato.tres" id="56_qp8qj"]
+[ext_resource type="Resource" uid="uid://14etgnll57m1" path="res://scenes/food/onion/whole_onion.tres" id="57_qp8qj"]
 [ext_resource type="Script" uid="uid://b3hp3ryo22j1c" path="res://scripts/resources/customer.gd" id="65_imbu8"]
 [ext_resource type="Resource" uid="uid://cidgg10yklurj" path="res://scenes/resources/customers/cyclops.tres" id="66_6mohm"]
 [ext_resource type="Resource" uid="uid://dg88h380a6xm6" path="res://scenes/resources/customers/easter_bunny.tres" id="67_n5f0a"]
 [ext_resource type="Resource" uid="uid://bgv2gkjms27u3" path="res://scenes/resources/customers/king_arthur.tres" id="68_w02cq"]
-[ext_resource type="Resource" uid="uid://cplu2swefas44" path="res://scenes/resources/customers/monk.tres" id="69_n343i"]
+[ext_resource type="Resource" uid="uid://cplu2swefas44" path="res://scenes/resources/customers/friar.tres" id="69_n343i"]
 [ext_resource type="Resource" uid="uid://yjvoeff5t1bt" path="res://scenes/resources/customers/muffin_man.tres" id="70_qp8qj"]
 [ext_resource type="Resource" uid="uid://d24rah0ouyp1s" path="res://scenes/resources/customers/robinhood.tres" id="71_4khfn"]
 [ext_resource type="Resource" uid="uid://b13luieranmbs" path="res://scenes/resources/customers/saint_patrick.tres" id="72_rbfrq"]
@@ -292,8 +296,9 @@ text = "Put sandwiches here when they are finished"
 
 [node name="Bread1" parent="." unique_id=1394619472 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-475, 99)
+ingredient_scene = ExtResource("53_ttyhf")
+data = ExtResource("21_w02cq")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("12_t2cd6")
 
 [node name="HoverShow" parent="Bread1" unique_id=456411106 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -308,8 +313,9 @@ layout_mode = 0
 
 [node name="Bread2" parent="." unique_id=1638330012 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-475, 147)
+ingredient_scene = ExtResource("53_ttyhf")
+data = ExtResource("23_w02cq")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("10_6etr0")
 
 [node name="HoverShow" parent="Bread2" unique_id=511835879 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -324,8 +330,9 @@ layout_mode = 0
 
 [node name="Bread3" parent="." unique_id=904751094 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-475, 195)
+ingredient_scene = ExtResource("53_ttyhf")
+data = ExtResource("24_n343i")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("14_snjlb")
 
 [node name="HoverShow" parent="Bread3" unique_id=1572327601 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -340,8 +347,9 @@ layout_mode = 0
 
 [node name="Meat1" parent="." unique_id=594305454 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-295, 54)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("25_qp8qj")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("13_lhjoq")
 
 [node name="HoverShow" parent="Meat1" unique_id=1675125792 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -356,8 +364,9 @@ layout_mode = 0
 
 [node name="Meat2" parent="." unique_id=387531494 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-205, 54)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("26_4khfn")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("28_5y2qq")
 
 [node name="HoverShow" parent="Meat2" unique_id=344735732 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -372,8 +381,9 @@ layout_mode = 0
 
 [node name="Meat3" parent="." unique_id=1777064189 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-115, 54)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("27_rbfrq")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("15_dtwf3")
 
 [node name="HoverShow" parent="Meat3" unique_id=898281239 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -427,8 +437,9 @@ texture = SubResource("CanvasTexture_w1l53")
 
 [node name="EggCarton" parent="." unique_id=1624508887 node_paths=PackedStringArray("tooltip") instance=ExtResource("26_m2k7s")]
 position = Vector2(-385, 99)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("29_ttyhf")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("29_ffiuj")
 
 [node name="HoverShow" parent="EggCarton" unique_id=269012552 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -463,8 +474,9 @@ text = "Add egg and stir."
 
 [node name="Hash" parent="." unique_id=974809223 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-26, 54)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("31_ttyhf")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("24_2s0o4")
 
 [node name="HoverShow" parent="Hash" unique_id=676845800 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -479,8 +491,9 @@ layout_mode = 0
 
 [node name="Cheese" parent="." unique_id=777425780 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(64, 54)
-tooltip = NodePath("HoverShow/TooltipIngredient")
 ingredient_scene = ExtResource("21_dtwf3")
+data = ExtResource("33_4bl4f")
+tooltip = NodePath("HoverShow/TooltipIngredient")
 
 [node name="HoverShow" parent="Cheese" unique_id=1029122525 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -495,8 +508,9 @@ layout_mode = 0
 
 [node name="Tomato" parent="." unique_id=1816807359 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(153.99998, 54)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("34_4bl4f")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("17_iw6wy")
 
 [node name="HoverShow" parent="Tomato" unique_id=1140072140 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -511,8 +525,9 @@ layout_mode = 0
 
 [node name="Onion" parent="." unique_id=1455765072 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(243.99997, 54)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("35_4bl4f")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-ingredient_scene = ExtResource("24_6ba64")
 
 [node name="HoverShow" parent="Onion" unique_id=543200998 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -527,10 +542,11 @@ layout_mode = 0
 
 [node name="Mayo" parent="." unique_id=1344460085 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(333.99997, 54)
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("36_jc0yn")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-capacity = 6
 amount = 6
-ingredient_scene = ExtResource("12_msh6b")
+capacity = 6
 
 [node name="HoverShow" parent="Mayo" unique_id=1213653312 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -546,10 +562,11 @@ layout_mode = 0
 [node name="HotSauce" type="Area2D" parent="." unique_id=1331350026 node_paths=PackedStringArray("tooltip")]
 position = Vector2(406, 56)
 script = ExtResource("28_n5f0a")
+ingredient_scene = ExtResource("20_n5f0a")
+data = ExtResource("38_6b2x5")
 tooltip = NodePath("HoverShow/TooltipIngredient")
-capacity = 6
 amount = 6
-ingredient_scene = ExtResource("13_y8gw5")
+capacity = 6
 id = "container"
 metadata/_custom_type_script = "uid://cgwon0x2yxwar"
 
@@ -599,6 +616,7 @@ layout_mode = 0
 
 [node name="ButterContainer" parent="." unique_id=1206972042 instance=ExtResource("42_iw6wy")]
 position = Vector2(-250, 280)
+data = ExtResource("45_s7o8j")
 
 [node name="HoverShow" parent="ButterContainer" unique_id=1665678090 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
 visible = false
@@ -703,43 +721,51 @@ size_flags_horizontal = 3
 
 [node name="FridgeItem" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1795975125 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../EggCarton")
-ingredient_scene = ExtResource("29_ffiuj")
+data = ExtResource("29_ttyhf")
 
 [node name="FridgeItem2" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=541903428 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../Meat1")
-ingredient_scene = ExtResource("13_lhjoq")
+data = ExtResource("25_qp8qj")
 
 [node name="FridgeItem5" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=495422029 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../Meat2")
-ingredient_scene = ExtResource("28_5y2qq")
+data = ExtResource("26_4khfn")
 
 [node name="FridgeItem7" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2030359867 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../Meat3")
-ingredient_scene = ExtResource("15_dtwf3")
+data = ExtResource("27_rbfrq")
 
 [node name="FridgeItem6" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1002439810 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("53_ttyhf")
 container = NodePath("../../../../../../Bread1")
-ingredient_scene = ExtResource("12_t2cd6")
+data = ExtResource("21_w02cq")
 
 [node name="FridgeItem3" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=239714712 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("53_ttyhf")
 container = NodePath("../../../../../../Bread2")
-ingredient_scene = ExtResource("10_6etr0")
+data = ExtResource("23_w02cq")
 
 [node name="FridgeItem8" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=75418595 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("53_ttyhf")
 container = NodePath("../../../../../../Bread3")
-ingredient_scene = ExtResource("14_snjlb")
+data = ExtResource("24_n343i")
 
 [node name="FridgeItem4" parent="Fridge/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=775579265 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
-container = NodePath("../../../../../../ButterContainer")
 ingredient_scene = ExtResource("43_c8lg5")
+container = NodePath("../../../../../../ButterContainer")
+data = ExtResource("45_s7o8j")
 
 [node name="Fridge2" type="Area2D" parent="." unique_id=791325126]
 position = Vector2(536, 272)
@@ -815,37 +841,43 @@ size_flags_horizontal = 3
 
 [node name="FridgeItem" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1336253745 node_paths=PackedStringArray("container", "prep_zone") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("21_dtwf3")
 container = NodePath("../../../../../../Cheese")
-ingredient_scene = ExtResource("36_jfjvf")
+data = ExtResource("55_n343i")
 prep_zone = NodePath("../../../../../../CuttingBoard")
 
 [node name="FridgeItem6" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1491603046 node_paths=PackedStringArray("container", "prep_zone") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../Hash")
-ingredient_scene = ExtResource("38_2s0o4")
+data = ExtResource("55_qp8qj")
 prep_zone = NodePath("../../../../../../CuttingBoard")
 
 [node name="FridgeItem2" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1841764326 node_paths=PackedStringArray("container", "prep_zone") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../Tomato")
-ingredient_scene = ExtResource("36_wpbe2")
+data = ExtResource("56_qp8qj")
 prep_zone = NodePath("../../../../../../CuttingBoard")
 
 [node name="FridgeItem3" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=215535150 node_paths=PackedStringArray("container", "prep_zone") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../Onion")
-ingredient_scene = ExtResource("38_wpbe2")
+data = ExtResource("57_qp8qj")
 prep_zone = NodePath("../../../../../../CuttingBoard")
 
 [node name="FridgeItem4" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=780552216 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../Mayo")
-ingredient_scene = ExtResource("12_msh6b")
+data = ExtResource("36_jc0yn")
 
 [node name="FridgeItem5" parent="Fridge2/Menu/ScrollContainer/MarginContainer/VBoxContainer" unique_id=194846818 node_paths=PackedStringArray("container") instance=ExtResource("35_16ywg")]
 layout_mode = 2
+ingredient_scene = ExtResource("20_n5f0a")
 container = NodePath("../../../../../../HotSauce")
-ingredient_scene = ExtResource("13_y8gw5")
+data = ExtResource("38_6b2x5")
 
 [node name="Stove" type="Node2D" parent="." unique_id=2106285633]
 position = Vector2(-160, 144)
@@ -868,7 +900,7 @@ area = NodePath("..")
 layout_mode = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Stove" unique_id=1853354067]
-modulate = Color(0.37413925, 0.37413928, 0.37413922, 1)
+modulate = Color(0.26657534, 0.26657513, 0.2665752, 1)
 position = Vector2(-1.5258789e-05, 4.7683716e-06)
 scale = Vector2(360.00003, 179.99998)
 texture = SubResource("CanvasTexture_5yv1l")

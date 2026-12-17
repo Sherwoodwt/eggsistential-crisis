@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://co7kksw7s3q6l"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_0byx6"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_g3v8q"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_3hilf"]
+[ext_resource type="Resource" uid="uid://bn17dk8gf74n8" path="res://scenes/food/tomato/burnt_tomato.tres" id="4_3hilf"]
+[ext_resource type="Texture2D" uid="uid://du001bhuw60jt" path="res://sprites/tomato_slice_charred.png" id="4_83djy"]
+
+[sub_resource type="Resource" id="Resource_jmhup"]
+script = ExtResource("1_0byx6")
+result = ExtResource("4_3hilf")
+cooker = "stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_3hilf")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_nrnsd"]
+script = ExtResource("1_0byx6")
+result = ExtResource("4_3hilf")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_3hilf")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_g3v8q")
+cook_methods = Array[ExtResource("1_0byx6")]([SubResource("Resource_jmhup"), SubResource("Resource_nrnsd")])
+id = "cooked_tomato"
+label = "Tom Chrd"
+full_name = "Charred Tomato"
+is_edible = true
+base_price = 0.5
+hover_sprite = ExtResource("4_83djy")
+placed_sprite = ExtResource("4_83djy")
+icon_sprite = ExtResource("4_83djy")
+similar_ingredients = Array[String](["tomato"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

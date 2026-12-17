@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://dipelr7m0q05k"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_di62b"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_hvpub"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_3ekvx"]
+[ext_resource type="Texture2D" uid="uid://f11x6o4x54wx" path="res://sprites/cooked_onion_slice.png" id="4_1t2l7"]
+[ext_resource type="Resource" uid="uid://clsg7ylvr4qi6" path="res://scenes/food/onion/burnt_onion.tres" id="4_3ekvx"]
+
+[sub_resource type="Resource" id="Resource_8ool0"]
+script = ExtResource("1_di62b")
+result = ExtResource("4_3ekvx")
+cooker = "stove"
+cook_time = 10.0
+finish_sound = ExtResource("3_3ekvx")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_hvpub")
+cook_methods = Array[ExtResource("1_di62b")]([SubResource("Resource_8ool0")])
+id = "cooked_onion"
+label = "Onion Grld"
+full_name = "Grilled Onion"
+is_edible = true
+base_price = 0.5
+hover_sprite = ExtResource("4_1t2l7")
+placed_sprite = ExtResource("4_1t2l7")
+icon_sprite = ExtResource("4_1t2l7")
+similar_ingredients = Array[String](["crispy_onion", "onion"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

@@ -5,7 +5,7 @@ extends Dropzone
 
 func can_place(ing: Ingredient) -> bool:
 	if !ingredient:
-		return !ing.is_sauce
+		return !ing.data.is_sauce
 	return ingredient is Bread and ing is not Bread
 
 func set_ingredient(ingredient: Ingredient):
@@ -20,7 +20,10 @@ func _on_mouse_entered():
 	super()
 	if ingredient is Bread and not currently_held:
 		ingredient_list.show()
-		ingredient_list.set_sandwich(ingredient)
+		# have to do it this dumbass way because of how nothing else works
+		var list: Array[IngredientData] = []
+		list.assign((ingredient as Bread).get_ingredient_list())
+		ingredient_list.set_sandwich(list)
 
 func _on_mouse_exited():
 	super()

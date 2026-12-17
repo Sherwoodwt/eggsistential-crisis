@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://b3dyovf03yvpq"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_12ucd"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_kskoj"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_bkeuk"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_bkeuk"]
+[ext_resource type="Texture2D" uid="uid://kyah5p71xlw3" path="res://sprites/burnt_ham.png" id="4_wo6kj"]
+
+[sub_resource type="Resource" id="Resource_wo6kj"]
+script = ExtResource("1_12ucd")
+result = ExtResource("4_bkeuk")
+cooker = "spatular"
+finish_sound = ExtResource("3_bkeuk")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_kskoj")
+cook_methods = Array[ExtResource("1_12ucd")]([SubResource("Resource_wo6kj")])
+id = "burnt_ham"
+label = "Ham Brnt"
+full_name = "Burnt Ham"
+is_stuck = true
+hover_sprite = ExtResource("4_wo6kj")
+placed_sprite = ExtResource("4_wo6kj")
+icon_sprite = ExtResource("4_wo6kj")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

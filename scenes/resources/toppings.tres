@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://cc7cuvbkk5nhq"]
+
+[ext_resource type="Script" uid="uid://bhkki7l3h3npl" path="res://scripts/resources/inventory.gd" id="8_c7pss"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="9_q53cu"]
+[ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="10_ekkdg"]
+[ext_resource type="Resource" uid="uid://ccl7vut4ccca8" path="res://scenes/food/bagel/toasted_bagel.tres" id="11_q0bav"]
+[ext_resource type="Resource" uid="uid://cxtdlf2xjkgst" path="res://scenes/food/bagel/fried_bagel.tres" id="12_6tu22"]
+[ext_resource type="Resource" uid="uid://cqaa0vfsctkbc" path="res://scenes/food/sliced_bread/sliced_bread.tres" id="13_nctdl"]
+[ext_resource type="Resource" uid="uid://bxygqwryy1sy5" path="res://scenes/food/sliced_bread/sliced_toast.tres" id="14_gxmtw"]
+[ext_resource type="Resource" uid="uid://dca81ak8i8b8o" path="res://scenes/food/sliced_bread/fried_toast.tres" id="15_63n0q"]
+[ext_resource type="Resource" uid="uid://bojkiyj2slmi1" path="res://scenes/food/croissant/croissant.tres" id="16_llsuo"]
+[ext_resource type="Resource" uid="uid://c657cvn2cr10q" path="res://scenes/food/croissant/toasted_croissant.tres" id="17_v73c7"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="24_ybcnd"]
+[ext_resource type="Resource" uid="uid://cln5ucjs0ytr1" path="res://scenes/food/egg/fried_egg.tres" id="25_v73c7"]
+[ext_resource type="Resource" uid="uid://hwhlfp8d7j3e" path="res://scenes/food/egg/scrambled_egg.tres" id="26_ybcnd"]
+[ext_resource type="Resource" uid="uid://bmceq7gc58sxe" path="res://scenes/food/egg/crispy_scrambled_egg.tres" id="27_owef3"]
+[ext_resource type="Resource" uid="uid://bayqs8gb1apn" path="res://scenes/food/other/mayo.tres" id="27_q0bav"]
+[ext_resource type="Resource" uid="uid://b0np8ymxpfsdx" path="res://scenes/food/egg/over_easy_egg.tres" id="28_3urlm"]
+[ext_resource type="Resource" uid="uid://4u1yytsemhvi" path="res://scenes/food/other/hot_sauce.tres" id="28_6tu22"]
+[ext_resource type="Resource" uid="uid://ifmftl8t76sy" path="res://scenes/food/egg/over_medium_egg.tres" id="29_q2fcc"]
+[ext_resource type="Resource" uid="uid://doy10t4pe3roc" path="res://scenes/food/egg/over_hard_egg.tres" id="30_fffs4"]
+[ext_resource type="Resource" uid="uid://by8kcovjlpmvr" path="res://scenes/food/sausage/raw_sausage.tres" id="36_s7efr"]
+[ext_resource type="Resource" uid="uid://dyfxv8g8pdxwy" path="res://scenes/food/bacon/raw_bacon.tres" id="37_64rc5"]
+[ext_resource type="Resource" uid="uid://dc33qakmjr0qk" path="res://scenes/food/egg/egg.tres" id="39_247ey"]
+[ext_resource type="Resource" uid="uid://bs3lrb3tnxcel" path="res://scenes/food/other/butter.tres" id="40_l567o"]
+[ext_resource type="Resource" uid="uid://cqyn1frofkg52" path="res://scenes/food/cheese/whole_cheese.tres" id="41_ckgvb"]
+[ext_resource type="Resource" uid="uid://bmmhbhjmppr7n" path="res://scenes/food/hash/whole_potato.tres" id="42_o2j3o"]
+[ext_resource type="Resource" uid="uid://14etgnll57m1" path="res://scenes/food/onion/whole_onion.tres" id="43_0jf8k"]
+[ext_resource type="Resource" uid="uid://bdcrods2w542g" path="res://scenes/food/tomato/whole_tomato.tres" id="44_w2cru"]
+[ext_resource type="Resource" uid="uid://bc3mggc5012s2" path="res://scenes/food/sausage/sausage.tres" id="56_135o0"]
+[ext_resource type="Resource" uid="uid://bj5gyhr3wgnlx" path="res://scenes/food/sausage/crispy_sausage.tres" id="57_oklnh"]
+[ext_resource type="Resource" uid="uid://nwlnhqgljfqd" path="res://scenes/food/bacon/bacon.tres" id="58_s7efr"]
+[ext_resource type="Resource" uid="uid://b2iinueubph5i" path="res://scenes/food/bacon/cirspy_bacon.tres" id="59_64rc5"]
+[ext_resource type="Resource" uid="uid://bayucq2fkmul3" path="res://scenes/food/ham/ham.tres" id="60_iyhbp"]
+[ext_resource type="Resource" uid="uid://dhc4lsr244ww7" path="res://scenes/food/ham/crispy_ham.tres" id="61_k62ka"]
+[ext_resource type="Resource" uid="uid://d3gqpe3k7l6xt" path="res://scenes/food/cheese/cheese.tres" id="62_sp2hd"]
+[ext_resource type="Resource" uid="uid://ch3s7y2kymv1m" path="res://scenes/food/cheese/melted_cheese.tres" id="63_s0pfr"]
+[ext_resource type="Resource" uid="uid://cfe3bbr88irdx" path="res://scenes/food/hash/hash.tres" id="64_247ey"]
+[ext_resource type="Resource" uid="uid://d3n425e2bq1km" path="res://scenes/food/hash/crispy_hash.tres" id="65_l567o"]
+[ext_resource type="Resource" uid="uid://buflt8dgqq17y" path="res://scenes/food/onion/onion.tres" id="66_ckgvb"]
+[ext_resource type="Resource" uid="uid://cbo87vxag2wh6" path="res://scenes/food/tomato/tomato.tres" id="67_o2j3o"]
+
+[resource]
+script = ExtResource("8_c7pss")
+breads = Array[ExtResource("9_q53cu")]([ExtResource("10_ekkdg"), ExtResource("11_q0bav"), ExtResource("12_6tu22"), ExtResource("13_nctdl"), ExtResource("14_gxmtw"), ExtResource("15_63n0q"), ExtResource("16_llsuo"), ExtResource("17_v73c7")])
+sauces = Array[ExtResource("24_ybcnd")]([ExtResource("27_q0bav"), ExtResource("28_6tu22")])
+eggs = Array[ExtResource("24_ybcnd")]([ExtResource("25_v73c7"), ExtResource("26_ybcnd"), ExtResource("27_owef3"), ExtResource("28_3urlm"), ExtResource("29_q2fcc"), ExtResource("30_fffs4")])
+toppings = Array[ExtResource("24_ybcnd")]([ExtResource("56_135o0"), ExtResource("57_oklnh"), ExtResource("58_s7efr"), ExtResource("59_64rc5"), ExtResource("60_iyhbp"), ExtResource("61_k62ka"), ExtResource("62_sp2hd"), ExtResource("63_s0pfr"), ExtResource("64_247ey"), ExtResource("65_l567o"), ExtResource("66_ckgvb"), ExtResource("67_o2j3o")])
+stock = Array[ExtResource("24_ybcnd")]([ExtResource("10_ekkdg"), ExtResource("13_nctdl"), ExtResource("16_llsuo"), ExtResource("36_s7efr"), ExtResource("37_64rc5"), ExtResource("60_iyhbp"), ExtResource("39_247ey"), ExtResource("40_l567o"), ExtResource("41_ckgvb"), ExtResource("42_o2j3o"), ExtResource("43_0jf8k"), ExtResource("44_w2cru"), ExtResource("27_q0bav"), ExtResource("28_6tu22")])
+metadata/_custom_type_script = "uid://bhkki7l3h3npl"

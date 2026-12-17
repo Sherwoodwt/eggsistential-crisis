@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cs872iy6ep8qt"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_ptssi"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_pmsky"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_jhbm6"]
+[ext_resource type="Texture2D" uid="uid://x7qrxmgnpmap" path="res://sprites/soggy_cheese.png" id="4_ciscd"]
+[ext_resource type="Resource" uid="uid://ch3s7y2kymv1m" path="res://scenes/food/cheese/melted_cheese.tres" id="4_jhbm6"]
+
+[sub_resource type="Resource" id="Resource_8a07t"]
+script = ExtResource("1_ptssi")
+result = ExtResource("4_jhbm6")
+cooker = "stove"
+cook_time = 4.0
+finish_sound = ExtResource("3_jhbm6")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_pmsky")
+cook_methods = Array[ExtResource("1_ptssi")]([SubResource("Resource_8a07t")])
+id = "soggy_cheese"
+label = "Chs Sog"
+full_name = "Soggy Cheese"
+is_edible = true
+base_price = 0.5
+hover_sprite = ExtResource("4_ciscd")
+placed_sprite = ExtResource("4_ciscd")
+icon_sprite = ExtResource("4_ciscd")
+similar_ingredients = Array[String](["cheese", "melted_cheese", "crispy_cheese"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

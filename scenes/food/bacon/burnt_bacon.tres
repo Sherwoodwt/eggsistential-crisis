@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cenh0nofenrvv"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_d4tqw"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_ddwuk"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_ldvo7"]
+[ext_resource type="Texture2D" uid="uid://umlfw3dny0nl" path="res://sprites/burnt_bacon.png" id="4_ldvo7"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_rogie"]
+
+[sub_resource type="Resource" id="Resource_2fbtf"]
+script = ExtResource("1_d4tqw")
+result = ExtResource("4_rogie")
+cooker = "spatular"
+finish_sound = ExtResource("3_ldvo7")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_ddwuk")
+cook_methods = Array[ExtResource("1_d4tqw")]([SubResource("Resource_2fbtf")])
+id = "burnt_bacon"
+label = "Bacon Brnt"
+full_name = "Burnt Bacon"
+is_stuck = true
+base_price = 2.0
+hover_sprite = ExtResource("4_ldvo7")
+placed_sprite = ExtResource("4_ldvo7")
+icon_sprite = ExtResource("4_ldvo7")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

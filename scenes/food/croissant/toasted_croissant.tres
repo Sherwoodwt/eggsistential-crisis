@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://c657cvn2cr10q"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_qvh8c"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_br1kx"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_bk76m"]
+[ext_resource type="Resource" uid="uid://cqmxkhgjudq45" path="res://scenes/food/croissant/burnt_croissant.tres" id="4_wf05e"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="5_wf05e"]
+[ext_resource type="Texture2D" uid="uid://dbha3sg8ita8q" path="res://sprites/toasted_croissant_icon.png" id="6_gmn8f"]
+[ext_resource type="Texture2D" uid="uid://dih442u58xj6j" path="res://sprites/toasted_croissant.png" id="7_2fyob"]
+[ext_resource type="Resource" uid="uid://cfp33xk087l4j" path="res://scenes/food/croissant/soggy_toasted_croissant.tres" id="7_gmn8f"]
+
+[sub_resource type="Resource" id="Resource_twa5d"]
+script = ExtResource("1_qvh8c")
+result = ExtResource("4_wf05e")
+cooker = "stove"
+cook_time = 6.0
+alternative = true
+finish_sound = ExtResource("3_bk76m")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_nnl86"]
+script = ExtResource("1_qvh8c")
+result = ExtResource("7_gmn8f")
+cooker = "buttered_stove"
+alternative = true
+finish_sound = ExtResource("5_wf05e")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_br1kx")
+prepping_sprite = ExtResource("7_2fyob")
+cook_methods = Array[ExtResource("1_qvh8c")]([SubResource("Resource_twa5d"), SubResource("Resource_nnl86")])
+id = "toasted_croissant"
+label = "Crois Tstd"
+full_name = "Toasted Croissant"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("6_gmn8f")
+placed_sprite = ExtResource("7_2fyob")
+icon_sprite = ExtResource("6_gmn8f")
+similar_ingredients = Array[String](["croissant", "soggy_croissant", "soggy_toasted_croissant"])
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

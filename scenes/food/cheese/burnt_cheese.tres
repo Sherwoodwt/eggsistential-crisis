@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://djnlnvk7wupyy"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_0156w"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_pwxb6"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_olh6s"]
+[ext_resource type="Texture2D" uid="uid://bkpsf6l6wxkan" path="res://sprites/burnt_cheese.png" id="4_6c8ht"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_olh6s"]
+
+[sub_resource type="Resource" id="Resource_3c5yv"]
+script = ExtResource("1_0156w")
+result = ExtResource("4_olh6s")
+cooker = "spatular"
+finish_sound = ExtResource("3_olh6s")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_pwxb6")
+cook_methods = Array[ExtResource("1_0156w")]([SubResource("Resource_3c5yv")])
+id = "burnt_cheese"
+label = "Chs Brnt"
+full_name = "Burnt Cheese"
+is_stuck = true
+base_price = 0.5
+hover_sprite = ExtResource("4_6c8ht")
+placed_sprite = ExtResource("4_6c8ht")
+icon_sprite = ExtResource("4_6c8ht")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

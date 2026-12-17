@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cvrbfgbe0bowb"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_ekd04"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_oucxk"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_gnbwy"]
+[ext_resource type="Resource" uid="uid://cfe3bbr88irdx" path="res://scenes/food/hash/hash.tres" id="4_roa4t"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="5_roa4t"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="6_vq8mq"]
+[ext_resource type="Texture2D" uid="uid://bmsqpqw4mxoms" path="res://sprites/hash_container_full.png" id="7_dbk2k"]
+[ext_resource type="Resource" uid="uid://5x8fiibxyhn7" path="res://scenes/food/hash/burnt_hash.tres" id="7_vq8mq"]
+[ext_resource type="Texture2D" uid="uid://d3hjphaovfjmj" path="res://sprites/hash_container_half.png" id="8_i20se"]
+[ext_resource type="Texture2D" uid="uid://5d6ya2uroifw" path="res://sprites/raw_hash.png" id="9_q5pfd"]
+[ext_resource type="Texture2D" uid="uid://c07u2h4whpqht" path="res://sprites/hash_container_last.png" id="10_0ys68"]
+
+[sub_resource type="Resource" id="Resource_ko6j2"]
+script = ExtResource("1_ekd04")
+result = ExtResource("4_roa4t")
+cooker = "buttered_stove"
+cook_time = 9.0
+finish_sound = ExtResource("3_gnbwy")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_4ect7"]
+script = ExtResource("1_ekd04")
+result = ExtResource("7_vq8mq")
+cooker = "stove"
+cook_time = 4.0
+alternative = true
+finish_sound = ExtResource("5_roa4t")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_oucxk")
+cook_methods = Array[ExtResource("1_ekd04")]([SubResource("Resource_ko6j2"), SubResource("Resource_4ect7")])
+id = "raw_hash"
+label = "Hash Raw"
+full_name = "Raw Hash"
+base_price = 1.0
+cost = 0.2
+refill_amount = 6
+hover_sprite = ExtResource("9_q5pfd")
+placed_sprite = ExtResource("9_q5pfd")
+icon_sprite = ExtResource("9_q5pfd")
+full_container_sprite = ExtResource("7_dbk2k")
+half_container_sprite = ExtResource("8_i20se")
+last_container_sprite = ExtResource("10_0ys68")
+empty_container_sprite = ExtResource("6_vq8mq")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

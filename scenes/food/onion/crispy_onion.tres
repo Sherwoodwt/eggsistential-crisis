@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://hsonyn8lxygj"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_y35te"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_budtc"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_2p784"]
+[ext_resource type="Resource" uid="uid://clsg7ylvr4qi6" path="res://scenes/food/onion/burnt_onion.tres" id="4_2p784"]
+[ext_resource type="Texture2D" uid="uid://hlm2tejwtsvf" path="res://sprites/crispy_onion_slice.png" id="4_dkbok"]
+
+[sub_resource type="Resource" id="Resource_7m18n"]
+script = ExtResource("1_y35te")
+result = ExtResource("4_2p784")
+cooker = "stove"
+cook_time = 6.0
+alternative = true
+finish_sound = ExtResource("3_2p784")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_qmt17"]
+script = ExtResource("1_y35te")
+result = ExtResource("4_2p784")
+cooker = "buttered_stove"
+cook_time = 4.0
+alternative = true
+finish_sound = ExtResource("3_2p784")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_budtc")
+cook_methods = Array[ExtResource("1_y35te")]([SubResource("Resource_7m18n"), SubResource("Resource_qmt17")])
+id = "crispy_onion"
+label = "Onion Crsp"
+full_name = "Crispy Onion"
+is_edible = true
+base_price = 0.5
+hover_sprite = ExtResource("4_dkbok")
+placed_sprite = ExtResource("4_dkbok")
+icon_sprite = ExtResource("4_dkbok")
+similar_ingredients = Array[String](["cooked_onion", "onion"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

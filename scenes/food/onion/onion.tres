@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://buflt8dgqq17y"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_b1oo4"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_v7o7h"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_ndt53"]
+[ext_resource type="Resource" uid="uid://dipelr7m0q05k" path="res://scenes/food/onion/cooked_onion.tres" id="4_11u1e"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="5_11u1e"]
+[ext_resource type="Resource" uid="uid://hsonyn8lxygj" path="res://scenes/food/onion/crispy_onion.tres" id="6_045mg"]
+[ext_resource type="Texture2D" uid="uid://cx82yp6wc3wit" path="res://sprites/full_onion_container.png" id="6_p1l07"]
+[ext_resource type="Texture2D" uid="uid://8nbaq2gtd0gv" path="res://sprites/half_onion_container.png" id="7_045mg"]
+[ext_resource type="Texture2D" uid="uid://cee10n2e5byey" path="res://sprites/onion_slice.png" id="8_5qe4h"]
+[ext_resource type="Texture2D" uid="uid://gs4vyfdv6hfl" path="res://sprites/last_onion_container.png" id="9_6bbt7"]
+
+[sub_resource type="Resource" id="Resource_m4url"]
+script = ExtResource("1_b1oo4")
+result = ExtResource("4_11u1e")
+cooker = "stove"
+cook_time = 10.0
+alternative = true
+finish_sound = ExtResource("3_ndt53")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_vcqpk"]
+script = ExtResource("1_b1oo4")
+result = ExtResource("6_045mg")
+cooker = "buttered_stove"
+cook_time = 10.0
+finish_sound = ExtResource("3_ndt53")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_v7o7h")
+cook_methods = Array[ExtResource("1_b1oo4")]([SubResource("Resource_m4url"), SubResource("Resource_vcqpk")])
+id = "onion"
+label = "Onion"
+full_name = "Onion"
+is_edible = true
+base_price = 0.5
+refill_amount = 6
+hover_sprite = ExtResource("8_5qe4h")
+placed_sprite = ExtResource("8_5qe4h")
+icon_sprite = ExtResource("8_5qe4h")
+full_container_sprite = ExtResource("6_p1l07")
+half_container_sprite = ExtResource("7_045mg")
+last_container_sprite = ExtResource("9_6bbt7")
+empty_container_sprite = ExtResource("5_11u1e")
+similar_ingredients = Array[String](["cooked_onion", "crispy_onion"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

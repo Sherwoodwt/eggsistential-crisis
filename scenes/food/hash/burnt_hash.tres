@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://5x8fiibxyhn7"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_jsuqc"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_wj2ol"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_55jev"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_55jev"]
+[ext_resource type="Texture2D" uid="uid://cty7m7ssrjd58" path="res://sprites/burnt_hash.png" id="4_wd03o"]
+
+[sub_resource type="Resource" id="Resource_0s412"]
+script = ExtResource("1_jsuqc")
+result = ExtResource("4_55jev")
+cooker = "spatular"
+finish_sound = ExtResource("3_55jev")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_wj2ol")
+cook_methods = Array[ExtResource("1_jsuqc")]([SubResource("Resource_0s412")])
+id = "burnt_hash"
+label = "Hash Brnt"
+full_name = "Burnt Hash"
+is_stuck = true
+hover_sprite = ExtResource("4_wd03o")
+placed_sprite = ExtResource("4_wd03o")
+icon_sprite = ExtResource("4_wd03o")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

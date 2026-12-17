@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bj5gyhr3wgnlx"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_ij4xw"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_cflf7"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="3_ufi1t"]
+[ext_resource type="Texture2D" uid="uid://bllfnb847b1yu" path="res://sprites/crispy_sausage.png" id="4_mmgp7"]
+[ext_resource type="Resource" uid="uid://cl8tb3jxh2voo" path="res://scenes/food/sausage/burnt_sausage.tres" id="4_ufi1t"]
+
+[sub_resource type="Resource" id="Resource_00tfg"]
+script = ExtResource("1_ij4xw")
+result = ExtResource("4_ufi1t")
+cooker = "stove"
+cook_time = 4.0
+alternative = true
+finish_sound = ExtResource("3_ufi1t")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_ukkf3"]
+script = ExtResource("1_ij4xw")
+result = ExtResource("4_ufi1t")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_ufi1t")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_cflf7")
+cook_methods = Array[ExtResource("1_ij4xw")]([SubResource("Resource_00tfg"), SubResource("Resource_ukkf3")])
+id = "crispy_sausage"
+label = "Saus Crsp"
+full_name = "Crispy Sausage"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("4_mmgp7")
+placed_sprite = ExtResource("4_mmgp7")
+icon_sprite = ExtResource("4_mmgp7")
+similar_ingredients = Array[String](["sausage", "soggy_sausage", "soggy_crispy_sausage"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

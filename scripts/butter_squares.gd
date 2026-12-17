@@ -45,7 +45,7 @@ func toggle_disabled(disabled: bool):
 		quad.disabled = disabled
 
 # handle ingredient starting to cook
-func start_cooking(ing: Ingredient):
+func start_cooking(ing: IngredientData):
 	if not fully_buttered:
 		for quad in quads:
 			quad.remove_butter()

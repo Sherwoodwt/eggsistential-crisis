@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BreadData" format=3 uid="uid://bowxpvhneu7l"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_6wxf8"]
+[ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="2_6ab3h"]
+[ext_resource type="Texture2D" uid="uid://uw3fqcgt2grg" path="res://sprites/burnt_bagel_icon.png" id="2_aukov"]
+[ext_resource type="Texture2D" uid="uid://dkem8kcrsca5r" path="res://sprites/burnt_bagel.png" id="3_x16dt"]
+
+[resource]
+script = ExtResource("2_6ab3h")
+prepping_sprite = ExtResource("3_x16dt")
+id = "burnt_bagel"
+label = "Bagel Bnt"
+full_name = "Burnt Bagel"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("2_aukov")
+placed_sprite = ExtResource("3_x16dt")
+icon_sprite = ExtResource("2_aukov")
+metadata/_custom_type_script = "uid://1iosx5axrcqt"

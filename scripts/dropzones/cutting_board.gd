@@ -9,19 +9,32 @@ extends ToolZone
 
 var container: IngredientContainer
 var _knife: Tool
+var _original_scale: Vector2
+
+func _ready():
+	super()
+	moved.connect(_on_moved)
 
 func can_place(ingredient: Ingredient) -> bool:
 	return false
 
 func place_ingredient(ingredient: Ingredient):
+	if ingredient != self.ingredient:
+		_original_scale = ingredient.global_scale
 	super(ingredient)
+	ingredient.sprite.global_scale = 2.5 * _original_scale
 	disabled = true
-	if _knife and not ingredient.cook_methods.any(func(c): return c.cooker == _knife.id):
+	if _knife and not ingredient.data.cook_methods.any(func(c): return c.cooker == _knife.id):
 		audio.play()
 		container.refill()
+		SignalBus.ingredient_refilled.emit(container)
 		ingredient.queue_free()
 		_knife.queue_free()
 		_sprite.texture = with_knife_sprite
+
+func _on_moved():
+	ingredient.sprite.global_scale = _original_scale
+	ingredient = null
 
 func _input(event: InputEvent) -> void:
 	super(event)

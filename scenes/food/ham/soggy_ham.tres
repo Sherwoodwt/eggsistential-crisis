@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://b12a2ir1igya6"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_gdfrl"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_h51nf"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_8jaxb"]
+[ext_resource type="Resource" uid="uid://dhc4lsr244ww7" path="res://scenes/food/ham/crispy_ham.tres" id="4_hpbsd"]
+[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="5_hpbsd"]
+[ext_resource type="Texture2D" uid="uid://upa35lq5gkqp" path="res://sprites/soggy_ham.png" id="6_mupho"]
+[ext_resource type="Resource" uid="uid://b0boed3woy5vh" path="res://scenes/food/ham/soggy_crispy_ham.tres" id="7_mupho"]
+
+[sub_resource type="Resource" id="Resource_3e7a8"]
+script = ExtResource("1_gdfrl")
+result = ExtResource("4_hpbsd")
+cooker = "stove"
+cook_time = 5.0
+finish_sound = ExtResource("3_8jaxb")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_s8thh"]
+script = ExtResource("1_gdfrl")
+result = ExtResource("7_mupho")
+cooker = "buttered_stove"
+cook_time = 4.0
+alternative = true
+finish_sound = ExtResource("5_hpbsd")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_h51nf")
+cook_methods = Array[ExtResource("1_gdfrl")]([SubResource("Resource_3e7a8"), SubResource("Resource_s8thh")])
+id = "soggy_ham"
+label = "Ham Sog"
+full_name = "Soggy Ham"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("6_mupho")
+placed_sprite = ExtResource("6_mupho")
+icon_sprite = ExtResource("6_mupho")
+similar_ingredients = Array[String](["ham", "crispy_ham", "soggy_crispy_ham"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

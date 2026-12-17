@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://ifmftl8t76sy"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_orwu6"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_084dv"]
+[ext_resource type="Resource" uid="uid://doy10t4pe3roc" path="res://scenes/food/egg/over_hard_egg.tres" id="4_084dv"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="5_ofhqq"]
+[ext_resource type="Texture2D" uid="uid://b3u0yc3dmb5yk" path="res://sprites/over_medium_egg.png" id="6_cprjk"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="7_48ebj"]
+[ext_resource type="Resource" uid="uid://xjaaqe4c3rga" path="res://scenes/food/egg/over_burnt_egg.tres" id="7_hy2or"]
+
+[sub_resource type="Resource" id="Resource_ji1av"]
+script = ExtResource("1_orwu6")
+result = ExtResource("4_084dv")
+cooker = "buttered_stove"
+cook_time = 3.0
+finish_sound = ExtResource("3_084dv")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_yfkh8"]
+script = ExtResource("1_orwu6")
+result = ExtResource("7_hy2or")
+cooker = "stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("5_ofhqq")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("7_48ebj")
+cook_methods = Array[ExtResource("1_orwu6")]([SubResource("Resource_ji1av"), SubResource("Resource_yfkh8")])
+id = "over_medium_egg"
+label = "Egg OM"
+full_name = "Over-Med Egg"
+is_edible = true
+base_price = 2.0
+hover_sprite = ExtResource("6_cprjk")
+placed_sprite = ExtResource("6_cprjk")
+icon_sprite = ExtResource("6_cprjk")
+similar_ingredients = Array[String](["over_easy_egg", "over_hard_egg", "fried_egg"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

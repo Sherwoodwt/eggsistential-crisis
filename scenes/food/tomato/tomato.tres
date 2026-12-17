@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://cbo87vxag2wh6"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_njgv1"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_afmh5"]
+[ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_akwlm"]
+[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="4_33hjc"]
+[ext_resource type="Resource" uid="uid://co7kksw7s3q6l" path="res://scenes/food/tomato/cooked_tomato.tres" id="4_akwlm"]
+[ext_resource type="Texture2D" uid="uid://cvyh3g522ss05" path="res://sprites/tomato_container_full.png" id="5_48nck"]
+[ext_resource type="Texture2D" uid="uid://dxy8w7j4gl4k1" path="res://sprites/tomato_container_half.png" id="6_3rqle"]
+[ext_resource type="Texture2D" uid="uid://ki8ir3c532jc" path="res://sprites/tomato_slice.png" id="7_s86d3"]
+[ext_resource type="Texture2D" uid="uid://pk5vkae8fdht" path="res://sprites/tomato_container_last.png" id="8_72m1a"]
+
+[sub_resource type="Resource" id="Resource_33hjc"]
+script = ExtResource("1_njgv1")
+result = ExtResource("4_akwlm")
+cooker = "stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("3_akwlm")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_48nck"]
+script = ExtResource("1_njgv1")
+result = ExtResource("4_akwlm")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_afmh5")
+cook_methods = Array[ExtResource("1_njgv1")]([SubResource("Resource_33hjc"), SubResource("Resource_48nck")])
+id = "tomato"
+label = "Tomato"
+full_name = "Tomato"
+is_edible = true
+base_price = 0.5
+refill_amount = 6
+hover_sprite = ExtResource("7_s86d3")
+placed_sprite = ExtResource("7_s86d3")
+icon_sprite = ExtResource("7_s86d3")
+full_container_sprite = ExtResource("5_48nck")
+half_container_sprite = ExtResource("6_3rqle")
+last_container_sprite = ExtResource("8_72m1a")
+empty_container_sprite = ExtResource("4_33hjc")
+similar_ingredients = Array[String](["cooked_tomato"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

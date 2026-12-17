@@ -46,9 +46,9 @@ func _on_mouse_entered():
 	super()
 	if hover_animation.visible:
 		hover_animation.texture = wrapping
-	if ingredient:
+	if ingredient and ingredient is Bread:
 		ingredient_list.show()
-		ingredient_list.set_sandwich(ingredient)
+		ingredient_list.set_sandwich((ingredient as Bread).get_ingredient_list())
 
 func _on_mouse_exited():
 	super()

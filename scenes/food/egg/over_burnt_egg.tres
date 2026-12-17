@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://xjaaqe4c3rga"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_4m2qa"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_qq8se"]
+[ext_resource type="AudioStream" uid="uid://dxuf4kqd01gfv" path="res://sounds/scrape.wav" id="3_fg170"]
+[ext_resource type="Resource" uid="uid://dxlrry2dwbm2w" path="res://scenes/food/schmutz/big_schmutz.tres" id="4_fg170"]
+[ext_resource type="Texture2D" uid="uid://du1puwg4wtqy8" path="res://sprites/over_burnt_egg.png" id="4_r8j3w"]
+
+[sub_resource type="Resource" id="Resource_r8j3w"]
+script = ExtResource("1_4m2qa")
+result = ExtResource("4_fg170")
+cooker = "spatular"
+finish_sound = ExtResource("3_fg170")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[resource]
+script = ExtResource("2_qq8se")
+cook_methods = Array[ExtResource("1_4m2qa")]([SubResource("Resource_r8j3w")])
+id = "over_burnt_egg"
+label = "Egg OB"
+full_name = "Over-Burnt Egg"
+is_stuck = true
+hover_sprite = ExtResource("4_r8j3w")
+placed_sprite = ExtResource("4_r8j3w")
+icon_sprite = ExtResource("4_r8j3w")
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"
