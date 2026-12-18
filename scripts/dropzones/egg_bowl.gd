@@ -55,7 +55,7 @@ func _input(event: InputEvent) -> void:
 		_holding_spoon = false
 	if _done_stirring: # when can you pick it up
 		super(event)
-	elif Input.is_action_just_pressed("click") and ingredient:
+	elif entered and Input.is_action_just_pressed("click") and ingredient:
 			audio.stream = stir_sound
 			_holding_spoon = true
 			_start_point = get_global_mouse_position().x

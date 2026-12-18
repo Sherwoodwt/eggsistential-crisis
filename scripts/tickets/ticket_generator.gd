@@ -3,7 +3,7 @@ extends Node
 
 const MAX_TICKETS := 4
 const MAX_TOPPINGS := 6
-const STREAK_THRESHOLD := 3
+const STREAK_THRESHOLD := 2
 const STREAK_MULTIPLIER := .1
 const STREAK_DEPLETE := .05
 
@@ -80,25 +80,26 @@ func random_sandwich() -> Array[IngredientData]:
 
 func _handle_sale(ticket: Ticket):
 	if ticket in tickets:
-		remove_ticket(ticket)
 		if ticket.sandwich_match_score == 2:
 			streak_amount += 1
 		else:
 			streak_amount = 0
-		_update_streak()
+		remove_ticket(ticket)
 	if Globals.served_count > 2 * topping_cap:
 		topping_cap = min(topping_cap + 1, MAX_TOPPINGS)
 
 func _handle_expired(ticket: Ticket):
 	streak_amount = 0
-	_update_streak()
 	remove_ticket(ticket)
 
 func _update_streak():
 	bonus = 1.0
+	for ticket in tickets:
+		ticket.set_time_multiplier(1 + (tickets.size() * .2))
 	if streak_amount < STREAK_THRESHOLD:
 		streak_bar.hide()
 		return
+	streak_bar.show()
 	bonus = 1 + (streak_amount * STREAK_MULTIPLIER)
 	streak_amount_label.text = "Streak: %d" % streak_amount
 	streak_mult_label.text = "X %.1f" % bonus
@@ -115,3 +116,4 @@ func remove_ticket(ticket: Ticket):
 	var i = tickets.find(ticket)
 	tickets[i].queue_free()
 	tickets.remove_at(i)
+	_update_streak()

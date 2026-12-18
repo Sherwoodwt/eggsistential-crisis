@@ -95,5 +95,3 @@ visible = false
 scale = Vector2(1.4, 1.4)
 sprite_frames = SubResource("SpriteFrames_5yv1l")
 autoplay = "default"
-frame = 4
-frame_progress = 0.58617336

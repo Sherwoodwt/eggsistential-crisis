@@ -24,6 +24,7 @@ var original_height: float
 var shifted_height: float
 var sent: bool
 var ticket_generator: TicketGenerator
+var time_multiplier: float
 
 func _ready():
 	original_height = global_position.y
@@ -69,6 +70,13 @@ func _handle_click():
 	timer.stop()
 	SignalBus.send_ticket.emit(self)
 
+func set_time_multiplier(multiplier: float):
+	time_multiplier = multiplier
+	var ratio = timer.time_left / timer.wait_time
+	var max_time = time * time_multiplier
+	progress.max_value = max_time
+	timer.start(max_time * ratio)
+
 func set_sandwich(sandwich: Array[IngredientData]):
 	for i in range(sandwich.size()):
 		var already_included := false
@@ -108,6 +116,7 @@ func check_ready(sandwiches: Array[Bread]):
 
 func start_totaling():
 	ticket_generator.pause_streak(true)
+	z_index = 20
 	var inst = totaling_scene.instantiate() as Totaling
 	inst.ticket = self
 	inst.bonus = ticket_generator.bonus

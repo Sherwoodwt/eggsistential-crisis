@@ -1,6 +1,9 @@
 class_name Ingredient
 extends Area2D
 
+# TODO: Remove once i figure it out
+const MULTIPLER = 2.0
+
 signal done_cookin(ingredient: Ingredient)
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -24,7 +27,7 @@ func cook(cook_method: String) -> void:
 	var same := method and method.cooker == m.cooker
 	method = m
 	if not same:
-		timer.wait_time = method.cook_time
+		timer.wait_time = method.cook_time * MULTIPLER
 		timer.start()
 	timer.paused = false
 	cooking = true

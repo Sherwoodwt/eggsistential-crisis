@@ -68,6 +68,7 @@ func _abandon_line():
 		var cust: Customer = line[0]
 		line.remove_at(0)
 		speech_spot.add_child(GuiLogger.print("$%@&!", Color.RED))
+		timer.wait_time = wait_time
 		if line.size() == 0:
 			timer.stop()
 	_refresh()

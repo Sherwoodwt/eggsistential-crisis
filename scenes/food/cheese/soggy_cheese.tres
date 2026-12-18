@@ -3,20 +3,32 @@
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_ptssi"]
 [ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_pmsky"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_jhbm6"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="4_6mu44"]
 [ext_resource type="Texture2D" uid="uid://x7qrxmgnpmap" path="res://sprites/soggy_cheese.png" id="4_ciscd"]
 [ext_resource type="Resource" uid="uid://ch3s7y2kymv1m" path="res://scenes/food/cheese/melted_cheese.tres" id="4_jhbm6"]
+[ext_resource type="Resource" uid="uid://djnlnvk7wupyy" path="res://scenes/food/cheese/burnt_cheese.tres" id="5_stj1l"]
 
 [sub_resource type="Resource" id="Resource_8a07t"]
 script = ExtResource("1_ptssi")
 result = ExtResource("4_jhbm6")
 cooker = "stove"
 cook_time = 4.0
+alternative = true
 finish_sound = ExtResource("3_jhbm6")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_3kyfw"]
+script = ExtResource("1_ptssi")
+result = ExtResource("5_stj1l")
+cooker = "buttered_stove"
+cook_time = 6.0
+alternative = true
+finish_sound = ExtResource("4_6mu44")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [resource]
 script = ExtResource("2_pmsky")
-cook_methods = Array[ExtResource("1_ptssi")]([SubResource("Resource_8a07t")])
+cook_methods = Array[ExtResource("1_ptssi")]([SubResource("Resource_8a07t"), SubResource("Resource_3kyfw")])
 id = "soggy_cheese"
 label = "Chs Sog"
 full_name = "Soggy Cheese"

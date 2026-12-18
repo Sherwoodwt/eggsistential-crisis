@@ -5,8 +5,9 @@ const RECENT_POOL_SIZE := 4
 
 @onready var timer: Timer = $Timer
 
-@export var min_time: float
-@export var max_time: float
+@export var day_manager: DayManager
+@export var calmest_time_range: Vector2
+@export var busiest_time_range: Vector2
 @export var customers: Array[Customer]
 
 # customers available to choose
@@ -16,7 +17,6 @@ var recent: Array[Customer]
 
 func _ready():
 	pool = customers.duplicate()
-	SignalBus.sale_made.connect(func(t): _adjust_times())
 	timer.timeout.connect(make_customer)
 	make_customer() # first one
 	_random_timer()
@@ -27,12 +27,10 @@ func make_customer():
 	if recent.size() > RECENT_POOL_SIZE:
 		pool.append(recent.pop_front())
 	SignalBus.new_customer.emit(customer)
+	_random_timer()
 
 func _random_timer():
-	timer.wait_time = randf_range(min_time, max_time)
+	var time_range = calmest_time_range.lerp(busiest_time_range, day_manager.business)
+	timer.wait_time = randf_range(time_range.x, time_range.y)
+	print("min: %f, max: %f" % [time_range.x, time_range.y])
 	timer.start()
-
-func _adjust_times():
-	if Globals.served_count == 5: # level up one time
-		min_time = 8.0
-		max_time = 14.0

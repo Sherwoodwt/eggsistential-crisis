@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c8rakr4jhl50p" path="res://scripts/dropzones/ingredient_container.gd" id="1_w7grb"]
 [ext_resource type="Texture2D" uid="uid://bsaex75ngm6il" path="res://sprites/butter_full.png" id="2_43gdx"]
-[ext_resource type="PackedScene" uid="uid://c8vg52fhkcygf" path="res://scenes/food/other/butter.tscn" id="2_ga0vh"]
+[ext_resource type="PackedScene" uid="uid://c8vg52fhkcygf" path="res://scenes/butter.tscn" id="2_ga0vh"]
 [ext_resource type="PackedScene" uid="uid://23knctddjng5" path="res://scenes/highlight.tscn" id="3_ki0er"]
 [ext_resource type="Shader" uid="uid://cbfis3pml5sgc" path="res://shaders/hover.gdshader" id="5_ml6bc"]
 [ext_resource type="Texture2D" uid="uid://b40q8cqf8dymj" path="res://sprites/fried_egg.png" id="6_t6nwi"]

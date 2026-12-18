@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_3kyfw"]
 [ext_resource type="Resource" uid="uid://c04rjnhyebpg" path="res://scenes/food/cheese/crispy_cheese.tres" id="4_3kyfw"]
 [ext_resource type="Texture2D" uid="uid://dku8a0ct0f138" path="res://sprites/melted_cheese.png" id="4_5nfgj"]
+[ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="4_asahv"]
 
 [sub_resource type="Resource" id="Resource_g2xcm"]
 script = ExtResource("1_w6qbj")
@@ -15,9 +16,18 @@ alternative = true
 finish_sound = ExtResource("3_3kyfw")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
+[sub_resource type="Resource" id="Resource_gupyl"]
+script = ExtResource("1_w6qbj")
+result = ExtResource("4_3kyfw")
+cooker = "buttered_stove"
+cook_time = 3.0
+alternative = true
+finish_sound = ExtResource("4_asahv")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
 [resource]
 script = ExtResource("2_yn5u1")
-cook_methods = Array[ExtResource("1_w6qbj")]([SubResource("Resource_g2xcm")])
+cook_methods = Array[ExtResource("1_w6qbj")]([SubResource("Resource_g2xcm"), SubResource("Resource_gupyl")])
 id = "melted_cheese"
 label = "Chs Mltd"
 full_name = "Melted Cheese"

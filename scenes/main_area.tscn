@@ -8,14 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://bqn7u1u5nqp5f" path="res://scenes/menus/pause_menu.tscn" id="4_rfkww"]
 [ext_resource type="Script" uid="uid://c0woveat4ed5d" path="res://scripts/utils/bump.gd" id="4_y8gw5"]
 [ext_resource type="Texture2D" uid="uid://c3qs5s5fnedhu" path="res://sprites/full_rating_horizontal.png" id="5_ggshf"]
+[ext_resource type="Script" uid="uid://sc7rh1edocvu" path="res://scripts/day_manager.gd" id="5_n343i"]
 [ext_resource type="PackedScene" uid="uid://cps5phybvh0hl" path="res://scenes/order_window.tscn" id="6_ggshf"]
 [ext_resource type="PackedScene" uid="uid://bbiey0godthw7" path="res://scenes/counter.tscn" id="7_m2k7s"]
 [ext_resource type="Script" uid="uid://bkh3pltca8hmv" path="res://scripts/tickets/ticket_generator.gd" id="8_ppkft"]
 [ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/tickets/ticket.tscn" id="9_gsl5m"]
 [ext_resource type="Resource" uid="uid://cc7cuvbkk5nhq" path="res://scenes/resources/toppings.tres" id="10_f56yk"]
-[ext_resource type="PackedScene" uid="uid://d36lm8tt6r3x1" path="res://scenes/food/sliced_bread/demo_sandwich.tscn" id="12_y8gw5"]
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="20_n5f0a"]
-[ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/food/cheese/cheese.tscn" id="21_dtwf3"]
+[ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/cheese.tscn" id="21_dtwf3"]
 [ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="21_w02cq"]
 [ext_resource type="Resource" uid="uid://cqaa0vfsctkbc" path="res://scenes/food/sliced_bread/sliced_bread.tres" id="23_w02cq"]
 [ext_resource type="Resource" uid="uid://bojkiyj2slmi1" path="res://scenes/food/croissant/croissant.tres" id="24_n343i"]
@@ -55,7 +55,7 @@
 [ext_resource type="PackedScene" uid="uid://c8rppq2yh077f" path="res://scenes/dropzones/grab_zone.tscn" id="41_jfjvf"]
 [ext_resource type="PackedScene" uid="uid://ci0um4xxfcfj5" path="res://scenes/cashier.tscn" id="42_4khfn"]
 [ext_resource type="PackedScene" uid="uid://rfo2j7rwppq2" path="res://scenes/dropzones/butter_container.tscn" id="42_iw6wy"]
-[ext_resource type="PackedScene" uid="uid://c8vg52fhkcygf" path="res://scenes/food/other/butter.tscn" id="43_c8lg5"]
+[ext_resource type="PackedScene" uid="uid://c8vg52fhkcygf" path="res://scenes/butter.tscn" id="43_c8lg5"]
 [ext_resource type="PackedScene" uid="uid://di5ujrudev4ja" path="res://scenes/dropzones/stove_section.tscn" id="44_ffiuj"]
 [ext_resource type="PackedScene" uid="uid://csrwlhaqynmem" path="res://scenes/tools/spatular.tscn" id="44_hn3sa"]
 [ext_resource type="PackedScene" uid="uid://d4cdfv7njnvty" path="res://scenes/dropzones/prep_zone.tscn" id="45_e5qi5"]
@@ -81,6 +81,9 @@
 [ext_resource type="Resource" uid="uid://ck336wdwetrfo" path="res://scenes/resources/customers/ugly_duckling.tres" id="74_4bl4f"]
 [ext_resource type="Resource" uid="uid://x2xmkb1gptqi" path="res://scenes/resources/customers/witch.tres" id="75_jc0yn"]
 [ext_resource type="Script" uid="uid://dotc8v5157lws" path="res://scripts/comp_button.gd" id="81_n343i"]
+
+[sub_resource type="Resource" id="Resource_w02cq"]
+metadata/__load_path__ = "res://scenes/food/sliced_bread/demo_sandwich.tscn"
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_6ba37"]
 
@@ -116,6 +119,11 @@ game_lost_sound = ExtResource("2_m2k7s")
 fail_sound = ExtResource("2_w1l53")
 purchase_sound = ExtResource("4_16ywg")
 metadata/_edit_horizontal_guides_ = [-36.0]
+
+[node name="DayManager" type="Node2D" parent="." unique_id=1886334942]
+script = ExtResource("5_n343i")
+
+[node name="Timer" type="Timer" parent="DayManager" unique_id=1521119548]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1309884900]
 stream = ExtResource("2_w1l53")
@@ -199,7 +207,7 @@ position = Vector2(-0.9999695, 81)
 script = ExtResource("8_ppkft")
 toppings = ExtResource("10_f56yk")
 ticket_prefab = ExtResource("9_gsl5m")
-demo_sandwich = ExtResource("12_y8gw5")
+demo_sandwich = SubResource("Resource_w02cq")
 
 [node name="StreakBar" type="Control" parent="TicketGenerator" unique_id=2028023003]
 layout_mode = 3
@@ -678,7 +686,9 @@ shape = SubResource("RectangleShape2D_5yv1l")
 
 [node name="Highlight" parent="Fridge" unique_id=1765421857 instance=ExtResource("34_hn3sa")]
 visible = false
-scale = Vector2(3.5, 3.5)
+z_index = 2
+position = Vector2(-69.999985, -8.999996)
+scale = Vector2(9.312499, 3.9999995)
 
 [node name="Sprite2D" type="Sprite2D" parent="Fridge" unique_id=2058345994]
 position = Vector2(-73.00001, 1.0000141)
@@ -798,7 +808,9 @@ shape = SubResource("RectangleShape2D_5yv1l")
 
 [node name="Highlight" parent="Fridge2" unique_id=2094316631 instance=ExtResource("34_hn3sa")]
 visible = false
-scale = Vector2(3.5, 3.5)
+z_index = 2
+position = Vector2(-78.00001, 2.7500167)
+scale = Vector2(9.312499, 3.9218743)
 
 [node name="Sprite2D" type="Sprite2D" parent="Fridge2" unique_id=1427099267]
 position = Vector2(-78.00001, 9.000013)
@@ -900,7 +912,7 @@ area = NodePath("..")
 layout_mode = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Stove" unique_id=1853354067]
-modulate = Color(0.26657534, 0.26657513, 0.2665752, 1)
+modulate = Color(0.26666668, 0.26666668, 0.26666668, 1)
 position = Vector2(-1.5258789e-05, 4.7683716e-06)
 scale = Vector2(360.00003, 179.99998)
 texture = SubResource("CanvasTexture_5yv1l")
@@ -999,18 +1011,19 @@ text = "Flip certain ingredients and scrape stuck food."
 [node name="CustomerWindow" parent="." unique_id=759986310 node_paths=PackedStringArray("ticket_generator") instance=ExtResource("32_mx7y2")]
 position = Vector2(-440, -94)
 ticket_generator = NodePath("../TicketGenerator")
-wait_time = 30.0
+wait_time = 40.0
 
 [node name="Menu" parent="." unique_id=996889747 instance=ExtResource("39_f56yk")]
 visible = false
 z_index = 1
 position = Vector2(-485, -5)
 
-[node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632]
+[node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632 node_paths=PackedStringArray("day_manager")]
 position = Vector2(0, 81)
 script = ExtResource("33_1lii2")
-min_time = 15.0
-max_time = 25.0
+day_manager = NodePath("../DayManager")
+calmest_time_range = Vector2(17, 27)
+busiest_time_range = Vector2(8, 13)
 customers = Array[ExtResource("65_imbu8")]([ExtResource("66_6mohm"), ExtResource("67_n5f0a"), ExtResource("68_w02cq"), ExtResource("69_n343i"), ExtResource("70_qp8qj"), ExtResource("71_4khfn"), ExtResource("72_rbfrq"), ExtResource("73_ttyhf"), ExtResource("74_4bl4f"), ExtResource("75_jc0yn")])
 
 [node name="Timer" type="Timer" parent="CustomerGenerator" unique_id=290292201]

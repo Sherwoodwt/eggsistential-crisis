@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ButterData" format=3 uid="uid://bs3lrb3tnxcel"]
 
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_17cyf"]
+[ext_resource type="Texture2D" uid="uid://b0cennbxm8muh" path="res://sprites/butter_empty.png" id="2_8jeki"]
 [ext_resource type="Texture2D" uid="uid://bsaex75ngm6il" path="res://sprites/butter_full.png" id="2_lv5sn"]
 [ext_resource type="Script" uid="uid://c2ipggbwf2e7y" path="res://scripts/resources/butter_data.gd" id="2_ny1d8"]
 [ext_resource type="Texture2D" uid="uid://bwo74x0yencv8" path="res://sprites/butter_flipped_full.png" id="3_8jeki"]
@@ -25,4 +26,5 @@ icon_sprite = ExtResource("3_8jeki")
 full_container_sprite = ExtResource("2_lv5sn")
 half_container_sprite = ExtResource("4_e4tav")
 last_container_sprite = ExtResource("6_lftxs")
+empty_container_sprite = ExtResource("2_8jeki")
 metadata/_custom_type_script = "uid://c2ipggbwf2e7y"

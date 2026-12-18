@@ -24,12 +24,15 @@ func _refresh(ticket: Ticket):
 	ui_served.text = "SERVED: %d" % Globals.served_count
 	ui_money.text = "$%.2f" % Globals.money
 	var score := ticket.sandwich_match_score
-	_change_reputation(score - 1)
+	if score >= 2:
+		_change_reputation(1)
+	else:
+		_change_reputation((score - 1) * .5)
 
 func _handle_expire():
 	audio.stream = fail_sound
 	audio.play()
-	_change_reputation(-2)
+	_change_reputation(-4)
 
 func _handle_purchase(amount: float):
 	audio.stream = purchase_sound

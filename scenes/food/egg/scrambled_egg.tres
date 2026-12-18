@@ -12,7 +12,7 @@
 script = ExtResource("1_kvvyf")
 result = ExtResource("4_8y0a2")
 cooker = "buttered_stove"
-cook_time = 4.0
+cook_time = 5.0
 finish_sound = ExtResource("3_0kgv7")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 script = ExtResource("1_kvvyf")
 result = ExtResource("7_qd3cy")
 cooker = "stove"
-cook_time = 3.0
+cook_time = 2.0
 alternative = true
 finish_sound = ExtResource("5_8y0a2")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"

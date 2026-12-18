@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c8vg52fhkcygf"]
+
+[ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="1_teleq"]
+[ext_resource type="Script" uid="uid://c8l8x8qj5dlgv" path="res://scripts/butter.gd" id="2_pn6vw"]
+[ext_resource type="Texture2D" uid="uid://bwo74x0yencv8" path="res://sprites/butter_flipped_full.png" id="3_um6kc"]
+[ext_resource type="Texture2D" uid="uid://bv3m6m2yv47ko" path="res://sprites/butter_flipped_half.png" id="4_5wnre"]
+[ext_resource type="Texture2D" uid="uid://dpylhrlflaatk" path="res://sprites/butter_flipped_last.png" id="5_y48w8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4ogq"]
+size = Vector2(28, 26)
+
+[node name="Butter" unique_id=579245693 instance=ExtResource("1_teleq")]
+script = ExtResource("2_pn6vw")
+full_sprite = ExtResource("3_um6kc")
+half_sprite = ExtResource("4_5wnre")
+last_sprite = ExtResource("5_y48w8")
+
+[node name="Sprite2D" parent="." index="0" unique_id=1397792290]
+texture = ExtResource("3_um6kc")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_e4ogq")

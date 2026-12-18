@@ -10,7 +10,7 @@
 script = ExtResource("1_hu46t")
 result = ExtResource("4_mg8y3")
 cooker = "stove"
-cook_time = 3.0
+cook_time = 2.0
 alternative = true
 finish_sound = ExtResource("3_mg8y3")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"

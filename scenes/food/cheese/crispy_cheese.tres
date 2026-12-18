@@ -10,14 +10,23 @@
 script = ExtResource("1_3vs73")
 result = ExtResource("4_bh137")
 cooker = "stove"
-cook_time = 5.0
+cook_time = 4.0
+alternative = true
+finish_sound = ExtResource("3_bh137")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
+[sub_resource type="Resource" id="Resource_bbk4d"]
+script = ExtResource("1_3vs73")
+result = ExtResource("4_bh137")
+cooker = "buttered_stove"
+cook_time = 2.0
 alternative = true
 finish_sound = ExtResource("3_bh137")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
 [resource]
 script = ExtResource("2_ttkua")
-cook_methods = Array[ExtResource("1_3vs73")]([SubResource("Resource_325n1")])
+cook_methods = Array[ExtResource("1_3vs73")]([SubResource("Resource_325n1"), SubResource("Resource_bbk4d")])
 id = "crispy_cheese"
 label = "Chs Crsp"
 full_name = "Crispy Cheese"

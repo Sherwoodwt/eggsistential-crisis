@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bf7i2s6pryyd4" path="res://sprites/egg_life4.png" id="6_50afj"]
 
 [node name="Totaling" type="Control" unique_id=2110284584]
+z_index = -1
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_8wigp")
@@ -49,6 +50,7 @@ dead_health = ExtResource("6_50afj")
 bump = NodePath("..")
 
 [node name="Bump" type="Control" parent="Panel" unique_id=1628542793]
+z_index = 20
 anchors_preset = 0
 offset_left = 84.0
 offset_top = 130.0
