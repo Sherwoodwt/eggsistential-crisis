@@ -1,16 +1,28 @@
 [gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://4u1yytsemhvi"]
 
 [ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_mavgu"]
+[ext_resource type="AudioStream" uid="uid://ddo3cif0ccnbv" path="res://sounds/squarsh.wav" id="2_73ppa"]
 [ext_resource type="Texture2D" uid="uid://dk1xr4vngo6ls" path="res://sprites/hot_sauce_empty.png" id="2_kt8y0"]
 [ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_m6f81"]
+[ext_resource type="Resource" uid="uid://bckjppludcywr" path="res://scenes/food/other/broken_hot_sauce.tres" id="3_2l6sd"]
 [ext_resource type="Texture2D" uid="uid://bx70h0q7u3md0" path="res://sprites/hot_sauce_full.png" id="3_pnarf"]
 [ext_resource type="Texture2D" uid="uid://botnp06ouv4xv" path="res://sprites/hot_sauce_half.png" id="4_73ppa"]
 [ext_resource type="Texture2D" uid="uid://bvj3unktqwfq1" path="res://sprites/hot_sauce_flipped.png" id="5_2l6sd"]
 [ext_resource type="Texture2D" uid="uid://hr4oq6m6b43q" path="res://sprites/hot_sauce_drizzle.png" id="6_7qupw"]
 [ext_resource type="Texture2D" uid="uid://cjf1xf3prfcb1" path="res://sprites/hot_sauce_last.png" id="7_iyo0p"]
 
+[sub_resource type="Resource" id="Resource_kt8y0"]
+script = ExtResource("1_mavgu")
+result = ExtResource("3_2l6sd")
+cooker = "bread"
+cook_time = 2.0
+alternative = true
+finish_sound = ExtResource("2_73ppa")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
 [resource]
 script = ExtResource("2_m6f81")
+cook_methods = Array[ExtResource("1_mavgu")]([SubResource("Resource_kt8y0")])
 id = "hot_sauce"
 label = "Hot Sauce"
 full_name = "Hot Sauce"
@@ -25,4 +37,5 @@ full_container_sprite = ExtResource("3_pnarf")
 half_container_sprite = ExtResource("4_73ppa")
 last_container_sprite = ExtResource("7_iyo0p")
 empty_container_sprite = ExtResource("2_kt8y0")
+similar_ingredients = Array[String](["broken_hot_sauce"])
 metadata/_custom_type_script = "uid://bpp7ymhdh001q"

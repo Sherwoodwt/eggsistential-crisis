@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_afmh5"]
 [ext_resource type="AudioStream" uid="uid://bbbha071yewq5" path="res://sounds/cook.wav" id="3_akwlm"]
 [ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="4_33hjc"]
+[ext_resource type="AudioStream" uid="uid://ddo3cif0ccnbv" path="res://sounds/squarsh.wav" id="4_48nck"]
 [ext_resource type="Resource" uid="uid://co7kksw7s3q6l" path="res://scenes/food/tomato/cooked_tomato.tres" id="4_akwlm"]
 [ext_resource type="Texture2D" uid="uid://cvyh3g522ss05" path="res://sprites/tomato_container_full.png" id="5_48nck"]
 [ext_resource type="Texture2D" uid="uid://dxy8w7j4gl4k1" path="res://sprites/tomato_container_half.png" id="6_3rqle"]
@@ -27,9 +28,18 @@ cook_time = 3.0
 alternative = true
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 
+[sub_resource type="Resource" id="Resource_bbk4d"]
+script = ExtResource("1_njgv1")
+result = ExtResource("4_akwlm")
+cooker = "bread"
+cook_time = 2.0
+alternative = true
+finish_sound = ExtResource("4_48nck")
+metadata/_custom_type_script = "uid://tiglmwd6t4kk"
+
 [resource]
 script = ExtResource("2_afmh5")
-cook_methods = Array[ExtResource("1_njgv1")]([SubResource("Resource_33hjc"), SubResource("Resource_48nck")])
+cook_methods = Array[ExtResource("1_njgv1")]([SubResource("Resource_33hjc"), SubResource("Resource_48nck"), SubResource("Resource_bbk4d")])
 id = "tomato"
 label = "Tomato"
 full_name = "Tomato"

@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://del7oih61qxeh" path="res://scripts/butter_squares.gd" id="1_djf32"]
 [ext_resource type="PackedScene" uid="uid://dp1exiaoc8rn7" path="res://scenes/butter_quad.tscn" id="2_8ckme"]
 [ext_resource type="AudioStream" uid="uid://b4tuernh06eku" path="res://sounds/spread.wav" id="2_utpuy"]
-[ext_resource type="AudioStream" uid="uid://c6wf1g01tywqx" path="res://sounds/bubbling.wav" id="3_ypa1d"]
+[ext_resource type="AudioStream" uid="uid://ddo3cif0ccnbv" path="res://sounds/squarsh.wav" id="3_utpuy"]
 
 [node name="ButterSquares" type="Node2D" unique_id=303653134]
 script = ExtResource("1_djf32")
 butter_sound = ExtResource("2_utpuy")
-evaporate_sound = ExtResource("3_ypa1d")
+evaporate_sound = ExtResource("3_utpuy")
 
 [node name="Timer" type="Timer" parent="." unique_id=1356824566]
 

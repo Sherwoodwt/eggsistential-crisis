@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://bckjppludcywr"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_8kqkn"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_cv6ps"]
+[ext_resource type="Texture2D" uid="uid://bciduxnv0vebs" path="res://sprites/broken_hot_sauce.png" id="2_qbuhq"]
+
+[resource]
+script = ExtResource("2_cv6ps")
+id = "broken_hot_sauce"
+label = "Hot Sauce Brk"
+full_name = "Broken Hot Sauce"
+is_edible = true
+is_sauce = true
+hover_sprite = ExtResource("2_qbuhq")
+placed_sprite = ExtResource("2_qbuhq")
+icon_sprite = ExtResource("2_qbuhq")
+similar_ingredients = Array[String](["hot_sauce"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"

@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="21_w02cq"]
 [ext_resource type="Resource" uid="uid://cqaa0vfsctkbc" path="res://scenes/food/sliced_bread/sliced_bread.tres" id="23_w02cq"]
 [ext_resource type="Resource" uid="uid://bojkiyj2slmi1" path="res://scenes/food/croissant/croissant.tres" id="24_n343i"]
+[ext_resource type="PackedScene" uid="uid://be0h3eaap6aj" path="res://scenes/croissant.tscn" id="24_qp8qj"]
 [ext_resource type="Resource" uid="uid://by8kcovjlpmvr" path="res://scenes/food/sausage/raw_sausage.tres" id="25_qp8qj"]
 [ext_resource type="Resource" uid="uid://dyfxv8g8pdxwy" path="res://scenes/food/bacon/raw_bacon.tres" id="26_4khfn"]
 [ext_resource type="PackedScene" uid="uid://b3m1q45tufqcj" path="res://scenes/dropzones/egg_carton.tscn" id="26_m2k7s"]
@@ -338,7 +339,7 @@ layout_mode = 0
 
 [node name="Bread3" parent="." unique_id=904751094 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-475, 195)
-ingredient_scene = ExtResource("53_ttyhf")
+ingredient_scene = ExtResource("24_qp8qj")
 data = ExtResource("24_n343i")
 tooltip = NodePath("HoverShow/TooltipIngredient")
 
@@ -516,7 +517,7 @@ layout_mode = 0
 
 [node name="Tomato" parent="." unique_id=1816807359 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(153.99998, 54)
-ingredient_scene = ExtResource("20_n5f0a")
+ingredient_scene = ExtResource("21_dtwf3")
 data = ExtResource("34_4bl4f")
 tooltip = NodePath("HoverShow/TooltipIngredient")
 
@@ -550,7 +551,7 @@ layout_mode = 0
 
 [node name="Mayo" parent="." unique_id=1344460085 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(333.99997, 54)
-ingredient_scene = ExtResource("20_n5f0a")
+ingredient_scene = ExtResource("21_dtwf3")
 data = ExtResource("36_jc0yn")
 tooltip = NodePath("HoverShow/TooltipIngredient")
 amount = 6
@@ -570,7 +571,7 @@ layout_mode = 0
 [node name="HotSauce" type="Area2D" parent="." unique_id=1331350026 node_paths=PackedStringArray("tooltip")]
 position = Vector2(406, 56)
 script = ExtResource("28_n5f0a")
-ingredient_scene = ExtResource("20_n5f0a")
+ingredient_scene = ExtResource("21_dtwf3")
 data = ExtResource("38_6b2x5")
 tooltip = NodePath("HoverShow/TooltipIngredient")
 amount = 6

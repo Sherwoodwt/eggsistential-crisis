@@ -24,7 +24,7 @@ metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 script = ExtResource("1_68nnd")
 result = ExtResource("4_8bvgh")
 cooker = "bread"
-cook_time = 4.0
+cook_time = 3.0
 finish_sound = ExtResource("3_8bvgh")
 metadata/_custom_type_script = "uid://tiglmwd6t4kk"
 

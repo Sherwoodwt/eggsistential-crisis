@@ -57,7 +57,8 @@ func toggle_prepping(prepping: bool):
 			ing.position = ingredient_spot.position if prepping else Vector2.ZERO
 
 func add_ingredient(ingredient: Ingredient, no_variance: bool = false):
-	ingredients.push_back(ingredient)
+	if ingredients.find(ingredient) < 0:
+		ingredients.push_back(ingredient)
 	ingredient.reparent(ingredient_spot)
 	var random_variance := Vector2.ZERO
 	if not no_variance:

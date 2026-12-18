@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://c7rcfgpdoihxb"]
+
+[ext_resource type="Script" uid="uid://tiglmwd6t4kk" path="res://scripts/cook_method.gd" id="1_aif0x"]
+[ext_resource type="Script" uid="uid://bpp7ymhdh001q" path="res://scripts/resources/ingredient_data.gd" id="2_aa3f2"]
+[ext_resource type="Texture2D" uid="uid://c6ljtl8xt7y57" path="res://sprites/broken_mayo.png" id="2_ulqmd"]
+
+[resource]
+script = ExtResource("2_aa3f2")
+id = "broken_mayo"
+label = "Mayo Brk"
+full_name = "Broken Mayo"
+is_edible = true
+is_sauce = true
+hover_sprite = ExtResource("2_ulqmd")
+placed_sprite = ExtResource("2_ulqmd")
+icon_sprite = ExtResource("2_ulqmd")
+similar_ingredients = Array[String](["mayo"])
+metadata/_custom_type_script = "uid://bpp7ymhdh001q"
