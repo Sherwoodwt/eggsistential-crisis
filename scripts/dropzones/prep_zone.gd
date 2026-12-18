@@ -5,7 +5,7 @@ extends Dropzone
 
 func can_place(ing: Ingredient) -> bool:
 	if !ingredient:
-		return !ing.data.is_sauce
+		return !ing.data.is_sauce and ing is not Butter
 	return ingredient is Bread and ing is not Bread
 
 func set_ingredient(ingredient: Ingredient):

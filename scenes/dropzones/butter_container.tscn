@@ -16,9 +16,9 @@ shader = ExtResource("5_ml6bc")
 
 [node name="ButterContainer" type="Area2D" unique_id=1394619472]
 script = ExtResource("1_w7grb")
-capacity = 64
-amount = 64
 ingredient_scene = ExtResource("2_ga0vh")
+amount = 64
+capacity = 64
 hide_on_grab = true
 last_amount = 4
 id = "container"

@@ -38,10 +38,10 @@ func pickup_ingredient():
 
 func on_moved():
 	amount = max(amount - 1, 0)
-	SignalBus.ingredient_used.emit(self)
 	ingredient = null # don't queue free, it has flown the nest
 	highlight.hide()
 	refresh_textures()
+	SignalBus.ingredient_used.emit(self)
 	if hide_on_grab:
 		sprite.show()
 

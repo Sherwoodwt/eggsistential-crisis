@@ -28,6 +28,7 @@ func place_ingredient(ingredient: Ingredient):
 		audio.play()
 		container.refill()
 		SignalBus.ingredient_refilled.emit(container)
+		SignalBus.inventory_purchased.emit(container.data.refill_amount)
 		ingredient.queue_free()
 		_knife.queue_free()
 		_sprite.texture = with_knife_sprite

@@ -22,6 +22,8 @@ func _ready():
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	SignalBus.ingredient_used.connect(_check_empties)
+	SignalBus.ingredient_refilled.connect(_check_empties)
+	SignalBus.inventory_purchased.connect(_handle_purchase)
 
 func _on_mouse_entered() -> void:
 	entered = true
@@ -35,7 +37,15 @@ func _on_mouse_exited() -> void:
 
 func _check_empties(c: IngredientContainer):
 	for item in _items:
-		highlight.visible = item.container.amount == 0
+		if item.container.amount == 0:
+			highlight.show()
+			return
+	highlight.hide()
+
+func _handle_purchase(_a: int):
+	for container in _items \
+		.map(func(i): return i.container):
+		_check_empties(container)
 
 func _input(event: InputEvent) -> void:
 	if entered and Input.is_action_just_pressed("click"):

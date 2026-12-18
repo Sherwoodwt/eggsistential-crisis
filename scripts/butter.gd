@@ -45,3 +45,4 @@ func _set_sprite():
 		sprite.texture = last_sprite
 	if container.amount <= 0:
 		container.handle_release()
+		SignalBus.ingredient_used.emit(container)

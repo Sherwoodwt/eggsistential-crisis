@@ -20,6 +20,7 @@ func _ready():
 	mouse_exited.connect(_on_mouse_exited)
 	SignalBus.ingredient_used.connect(_check_update)
 	SignalBus.ingredient_refilled.connect(_check_update)
+	SignalBus.inventory_purchased.connect(func(a): _check_update(container))
 	SignalBus.sale_made.connect(func(a): _update_text())
 	# TODO: idfk
 	Globals.inventory.item_stock[data.id].amount = data.refill_amount * 4
@@ -50,12 +51,12 @@ func _input(event: InputEvent) -> void:
 				var amount = data.cost * data.refill_amount
 				if Globals.money >= amount or true:
 					Globals.money -= amount
-					SignalBus.inventory_purchased.emit(amount)
 					# TODO: Move this to just happen at money in main HUD
 					var log = GuiLogger.print("-%.2f" % amount, Color.RED)
 					log.global_position = global_position
 					get_tree().root.add_child(log)
 					container.refill()
+					SignalBus.inventory_purchased.emit(amount)
 			else:
 				container.refill()
 				Globals.inventory.item_stock[data.id].amount -= data.refill_amount

@@ -3,7 +3,7 @@ extends Node
 
 const MAX_TICKETS := 4
 const MAX_TOPPINGS := 6
-const STREAK_THRESHOLD := 2
+const STREAK_THRESHOLD := 1
 const STREAK_MULTIPLIER := .1
 const STREAK_DEPLETE := .05
 

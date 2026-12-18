@@ -30,6 +30,7 @@ func do_action():
 func cash_out(comped: bool = false):
 	if animator.visible and ticket:
 		animator.hide()
+		animation.play()
 		# TODO: Money transaction here
 		ticket.start_totaling()
 		var price = await ticket.done_totaling
@@ -63,8 +64,6 @@ func cash_out(comped: bool = false):
 		audio.stream = sound
 		audio.play()
 		speech_spot.add_child(GuiLogger.print(log, color))
-		if price > 0:
-			animation.play()
-		await get_tree().create_timer(2).timeout
 		SignalBus.sale_made.emit(ticket)
+		await get_tree().create_timer(2).timeout
 		animation.frame = 0

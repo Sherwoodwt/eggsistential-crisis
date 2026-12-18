@@ -2,7 +2,8 @@ extends Node
 
 @onready var inventory: Inventory = preload("res://scenes/resources/toppings.tres") as Inventory
 
-var money: float
+var money: float = 20.0
+
 var reputation: float
 var served_count: int
 
