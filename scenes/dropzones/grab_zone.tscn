@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://s426u62r6glt" path="res://scenes/dropzones/dropzone.tscn" id="1_wbshu"]
 [ext_resource type="Script" uid="uid://ctenrtnor283h" path="res://scripts/dropzones/grab_zone.gd" id="2_gd1qa"]
+[ext_resource type="Texture2D" uid="uid://1c05xa11w5xi" path="res://sprites/spatular_sideways.png" id="3_2tka6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hk2n"]
+size = Vector2(64, 32)
 
 [node name="GrabZone" unique_id=1394619472 instance=ExtResource("1_wbshu")]
 script = ExtResource("2_gd1qa")
@@ -9,5 +13,9 @@ _item_scene = null
 texture = null
 id = "spatula_zone"
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+shape = SubResource("RectangleShape2D_7hk2n")
+
 [node name="Sprite2D" type="Sprite2D" parent="." index="1" unique_id=654615372]
 scale = Vector2(2, 2)
+texture = ExtResource("3_2tka6")

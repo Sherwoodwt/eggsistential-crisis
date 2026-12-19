@@ -41,7 +41,7 @@ scale = Vector2(2, 2)
 scale = Vector2(144, 144)
 
 [node name="StartPoint" parent="." index="6" unique_id=1963526420]
-position = Vector2(38, -54)
+position = Vector2(38, -41)
 
 [node name="CollisionShape2D" parent="StartPoint" index="0" unique_id=1439805831]
 shape = SubResource("RectangleShape2D_macbj")

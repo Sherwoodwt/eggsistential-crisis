@@ -91,8 +91,6 @@ metadata/__load_path__ = "res://scenes/food/sliced_bread/demo_sandwich.tscn"
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_6ba37"]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_w1l53"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pwp7i"]
 size = Vector2(53, 98)
 
@@ -305,7 +303,7 @@ alignment = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Bread1" parent="." unique_id=1394619472 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
-position = Vector2(-475, 99)
+position = Vector2(-385, 99)
 ingredient_scene = ExtResource("53_ttyhf")
 data = ExtResource("21_w02cq")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -324,7 +322,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="Bread2" parent="." unique_id=1638330012 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
-position = Vector2(-475, 147)
+position = Vector2(-385, 147)
 ingredient_scene = ExtResource("53_ttyhf")
 data = ExtResource("23_w02cq")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -343,7 +341,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="Bread3" parent="." unique_id=904751094 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
-position = Vector2(-475, 195)
+position = Vector2(-385, 195)
 ingredient_scene = ExtResource("24_qp8qj")
 data = ExtResource("24_n343i")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -420,45 +418,9 @@ container = NodePath("../..")
 
 [node name="Countertop" type="Node2D" parent="." unique_id=2004282592]
 position = Vector2(-385, 144)
-scale = Vector2(89.999985, 180.00002)
-
-[node name="Sprite2D" type="Sprite2D" parent="Countertop" unique_id=1313313486]
-modulate = Color(0.5211406, 0.52114064, 0.52114046, 1)
-texture = SubResource("CanvasTexture_w1l53")
-
-[node name="Sprite2D3" type="Sprite2D" parent="Countertop" unique_id=396287648]
-modulate = Color(0.5211406, 0.52114064, 0.52114046, 1)
-position = Vector2(-0.5, 0.39999998)
-scale = Vector2(2.0000002, 0.20000005)
-texture = SubResource("CanvasTexture_w1l53")
-
-[node name="Sprite2D5" type="Sprite2D" parent="Countertop" unique_id=949971412]
-modulate = Color(0.5211406, 0.52114064, 0.52114046, 1)
-position = Vector2(-0.5, 0.39999998)
-scale = Vector2(2.0000002, 0.20000005)
-texture = SubResource("CanvasTexture_w1l53")
-
-[node name="Sprite2D6" type="Sprite2D" parent="Countertop" unique_id=126701759]
-modulate = Color(0.5211406, 0.52114064, 0.52114046, 1)
-z_index = -1
-position = Vector2(4.277778, -0.6444444)
-scale = Vector2(12.800001, 0.28888884)
-texture = SubResource("CanvasTexture_w1l53")
-
-[node name="Sprite2D4" type="Sprite2D" parent="Countertop" unique_id=1162488931]
-modulate = Color(0.5211406, 0.52114064, 0.52114046, 1)
-position = Vector2(-1.8111115, 0)
-scale = Vector2(0.6222225, 0.99999994)
-texture = SubResource("CanvasTexture_w1l53")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Countertop" unique_id=699681504]
-modulate = Color(0.5211406, 0.52114064, 0.52114046, 1)
-position = Vector2(9.580557, -0.13680553)
-scale = Vector2(2.1944456, 1.2708333)
-texture = SubResource("CanvasTexture_w1l53")
 
 [node name="EggCarton" parent="." unique_id=1624508887 node_paths=PackedStringArray("tooltip") instance=ExtResource("26_m2k7s")]
-position = Vector2(-385, 99)
+position = Vector2(-475, 99)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("29_ttyhf")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -477,7 +439,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="EggBowl" parent="." unique_id=831779814 instance=ExtResource("30_e5qi5")]
-position = Vector2(-385, 189)
+position = Vector2(-475, 189)
 
 [node name="HoverShow2" parent="EggBowl" unique_id=614992545 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
@@ -651,7 +613,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="ButterContainer" parent="." unique_id=1206972042 instance=ExtResource("42_iw6wy")]
-position = Vector2(-250, 280)
+position = Vector2(-548, 202)
 data = ExtResource("45_s7o8j")
 
 [node name="HoverShow" parent="ButterContainer" unique_id=1665678090 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
@@ -1016,7 +978,7 @@ title = "Trash:"
 text = "Throw away burnt ingredients and bad sandwiches."
 
 [node name="SpautlaZone" parent="." unique_id=1664975067 instance=ExtResource("41_jfjvf")]
-position = Vector2(-161, 279)
+position = Vector2(-385, 216)
 _item_scene = ExtResource("44_hn3sa")
 texture = ExtResource("45_lhjoq")
 
