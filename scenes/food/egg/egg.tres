@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://cln5ucjs0ytr1" path="res://scenes/food/egg/fried_egg.tres" id="4_tnjed"]
 [ext_resource type="AudioStream" uid="uid://6vsw6do7qnmd" path="res://sounds/burn.wav" id="5_1wtlm"]
 [ext_resource type="Resource" uid="uid://bnw5ql0ytxhd1" path="res://scenes/food/egg/burnt_egg.tres" id="7_cb1cl"]
-[ext_resource type="Texture2D" uid="uid://bs2pphu21180t" path="res://sprites/empty_container.png" id="7_ormso"]
+[ext_resource type="Texture2D" uid="uid://c1dibkgag35iy" path="res://sprites/egg_container_empty.png" id="7_ormso"]
 [ext_resource type="Texture2D" uid="uid://byc0sysee8la8" path="res://sprites/egg_container_full.png" id="8_sio6o"]
 [ext_resource type="Texture2D" uid="uid://nwifivybx1wh" path="res://sprites/egg_container_half.png" id="9_cht2d"]
 [ext_resource type="Resource" uid="uid://cvx6jf4mh3mth" path="res://scenes/food/egg/raw_scrambled_egg.tres" id="9_tykxk"]

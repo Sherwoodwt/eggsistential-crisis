@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ptktv6348yn0"]
+
+[ext_resource type="Texture2D" uid="uid://bsl7rl8qqhbo2" path="res://sprites/bread_icon.png" id="1_2hx4w"]
+[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_d342o"]
+[ext_resource type="PackedScene" uid="uid://7hq3ko577vj5" path="res://scenes/tooltips/tooltip.tscn" id="3_jr0pa"]
+
+[node name="BreadIcon" type="TextureRect" unique_id=1355613588]
+texture = ExtResource("1_2hx4w")
+
+[node name="HoverShow" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_d342o")]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+area = NodePath("..")
+
+[node name="Tooltip" parent="HoverShow" unique_id=367528924 instance=ExtResource("3_jr0pa")]
+layout_mode = 0
+title = "Sauce:"
+text = "Can only be placed on a sandwich."

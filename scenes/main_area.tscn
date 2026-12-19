@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="20_n5f0a"]
 [ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/cheese.tscn" id="21_dtwf3"]
 [ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="21_w02cq"]
+[ext_resource type="PackedScene" uid="uid://bic51tonjr0o8" path="res://scenes/tooltips/tooltip_ingredient_container.tscn" id="22_4khfn"]
 [ext_resource type="Resource" uid="uid://cqaa0vfsctkbc" path="res://scenes/food/sliced_bread/sliced_bread.tres" id="23_w02cq"]
 [ext_resource type="Resource" uid="uid://bojkiyj2slmi1" path="res://scenes/food/croissant/croissant.tres" id="24_n343i"]
 [ext_resource type="PackedScene" uid="uid://be0h3eaap6aj" path="res://scenes/croissant.tscn" id="24_qp8qj"]
@@ -26,7 +27,6 @@
 [ext_resource type="PackedScene" uid="uid://bhuknbsq0bggq" path="res://scenes/dropzones/ingredient_container.tscn" id="27_3d88f"]
 [ext_resource type="Resource" uid="uid://bayucq2fkmul3" path="res://scenes/food/ham/ham.tres" id="27_rbfrq"]
 [ext_resource type="Script" uid="uid://c8rakr4jhl50p" path="res://scripts/dropzones/ingredient_container.gd" id="28_n5f0a"]
-[ext_resource type="PackedScene" uid="uid://4lhhkf1nifd3" path="res://scenes/tooltips/tooltip_ingredient.tscn" id="29_dd4ty"]
 [ext_resource type="Script" uid="uid://bt261aoxnyex3" path="res://scripts/fridge.gd" id="29_jfjvf"]
 [ext_resource type="Resource" uid="uid://dc33qakmjr0qk" path="res://scenes/food/egg/egg.tres" id="29_ttyhf"]
 [ext_resource type="PackedScene" uid="uid://cq8su4nwlrp4q" path="res://scenes/dropzones/egg_bowl.tscn" id="30_e5qi5"]
@@ -64,7 +64,9 @@
 [ext_resource type="Resource" uid="uid://bs3lrb3tnxcel" path="res://scenes/food/other/butter.tres" id="45_s7o8j"]
 [ext_resource type="PackedScene" uid="uid://blbxig3nj68m1" path="res://scenes/tooltips/tooltip_stove.tscn" id="46_dd4ty"]
 [ext_resource type="Texture2D" uid="uid://23pgfc7gmr62" path="res://sprites/empty_health_horizontal.png" id="48_3d88f"]
+[ext_resource type="PackedScene" uid="uid://kadnin6a40vo" path="res://scenes/tooltips/tooltip_butter.tscn" id="48_4khfn"]
 [ext_resource type="Texture2D" uid="uid://bc02twn5q7n3x" path="res://sprites/full_health_horizontal.png" id="49_5y2qq"]
+[ext_resource type="PackedScene" uid="uid://dj5t2d4gs7x0g" path="res://scenes/tooltips/tooltip_knife.tscn" id="50_rbfrq"]
 [ext_resource type="PackedScene" uid="uid://r00dvwsg87pw" path="res://scenes/bread.tscn" id="53_ttyhf"]
 [ext_resource type="Resource" uid="uid://cqyn1frofkg52" path="res://scenes/food/cheese/whole_cheese.tres" id="55_n343i"]
 [ext_resource type="Resource" uid="uid://bmmhbhjmppr7n" path="res://scenes/food/hash/whole_potato.tres" id="55_qp8qj"]
@@ -75,6 +77,7 @@
 [ext_resource type="Resource" uid="uid://dg88h380a6xm6" path="res://scenes/resources/customers/easter_bunny.tres" id="67_n5f0a"]
 [ext_resource type="Resource" uid="uid://bgv2gkjms27u3" path="res://scenes/resources/customers/king_arthur.tres" id="68_w02cq"]
 [ext_resource type="Resource" uid="uid://cplu2swefas44" path="res://scenes/resources/customers/friar.tres" id="69_n343i"]
+[ext_resource type="PackedScene" uid="uid://byeqk2hscless" path="res://scenes/tooltips/tooltip_spatular.tscn" id="69_ttyhf"]
 [ext_resource type="Resource" uid="uid://yjvoeff5t1bt" path="res://scenes/resources/customers/muffin_man.tres" id="70_qp8qj"]
 [ext_resource type="Resource" uid="uid://d24rah0ouyp1s" path="res://scenes/resources/customers/robinhood.tres" id="71_4khfn"]
 [ext_resource type="Resource" uid="uid://b13luieranmbs" path="res://scenes/resources/customers/saint_patrick.tres" id="72_rbfrq"]
@@ -88,13 +91,10 @@ metadata/__load_path__ = "res://scenes/food/sliced_bread/demo_sandwich.tscn"
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_6ba37"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi30j"]
-size = Vector2(168, 42)
-
 [sub_resource type="CanvasTexture" id="CanvasTexture_w1l53"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pwp7i"]
-size = Vector2(54, 98)
+size = Vector2(53, 98)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5yv1l"]
 shader = ExtResource("32_n343i")
@@ -111,6 +111,9 @@ size = Vector2(356, 178)
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_l64r8"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi30j"]
+size = Vector2(168, 42)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8rkis"]
 size = Vector2(64, 40)
 
@@ -120,6 +123,94 @@ game_lost_sound = ExtResource("2_m2k7s")
 fail_sound = ExtResource("2_w1l53")
 purchase_sound = ExtResource("4_16ywg")
 metadata/_edit_horizontal_guides_ = [-36.0]
+
+[node name="UI" type="Control" parent="." unique_id=2044118573]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0
+
+[node name="Bump2" type="Control" parent="UI" unique_id=101029423]
+anchors_preset = 0
+offset_left = 1067.0
+offset_top = 108.0
+offset_right = 1144.0
+offset_bottom = 131.0
+pivot_offset = Vector2(71, 12)
+script = ExtResource("4_y8gw5")
+metadata/_custom_type_script = "uid://c0woveat4ed5d"
+
+[node name="Served" type="Label" parent="UI/Bump2" unique_id=1391484796]
+layout_mode = 0
+offset_left = -29.0
+offset_right = 77.0
+offset_bottom = 23.0
+text = "SERVED: 0"
+horizontal_alignment = 2
+
+[node name="Bump" type="Control" parent="UI" unique_id=1561131473]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1067.0
+offset_top = 130.0
+offset_right = 1144.0
+offset_bottom = 153.0
+grow_horizontal = 0
+pivot_offset = Vector2(49, 11)
+script = ExtResource("4_y8gw5")
+metadata/_custom_type_script = "uid://c0woveat4ed5d"
+
+[node name="Money" type="Label" parent="UI/Bump" unique_id=397595126]
+layout_mode = 0
+offset_right = 77.0
+offset_bottom = 23.0
+text = "$0"
+horizontal_alignment = 2
+
+[node name="Score_DEBUG" type="Label" parent="UI" unique_id=256397573]
+visible = false
+layout_mode = 0
+offset_left = 1023.0
+offset_top = 74.0
+offset_right = 1119.0
+offset_bottom = 123.0
+text = "SCORE: 0123
+"
+horizontal_alignment = 2
+
+[node name="Reputation" type="TextureProgressBar" parent="UI" unique_id=484231487]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 986.0
+offset_top = 5.0
+offset_right = 1306.0
+offset_bottom = 325.0
+grow_horizontal = 0
+scale = Vector2(0.5, 0.5)
+max_value = 10.0
+value = 10.0
+texture_under = ExtResource("4_lcc8y")
+texture_progress = ExtResource("5_ggshf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=2046455351]
+layout_mode = 0
+offset_left = 1051.0
+offset_top = 53.0
+offset_right = 1141.0
+offset_bottom = 93.0
+
+[node name="CheckBox" type="CheckBox" parent="UI/HBoxContainer" unique_id=999848334]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/HBoxContainer" unique_id=407424005]
+layout_mode = 2
+text = "Tooltips"
 
 [node name="DayManager" type="Node2D" parent="." unique_id=1886334942]
 script = ExtResource("5_n343i")
@@ -131,77 +222,10 @@ stream = ExtResource("2_w1l53")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1040675970]
 
-[node name="Bump2" type="Control" parent="CanvasLayer" unique_id=101029423]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1043.0
-offset_top = 31.0
-offset_right = 1120.0
-offset_bottom = 54.0
-pivot_offset = Vector2(71, 12)
-script = ExtResource("4_y8gw5")
-metadata/_custom_type_script = "uid://c0woveat4ed5d"
-
-[node name="Served" type="Label" parent="CanvasLayer/Bump2" unique_id=1391484796]
-layout_mode = 0
-offset_left = -29.0
-offset_right = 77.0
-offset_bottom = 23.0
-text = "SERVED: 0"
-horizontal_alignment = 2
-
-[node name="Bump" type="Control" parent="CanvasLayer" unique_id=1561131473]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1043.0
-offset_top = 54.0
-offset_right = 1120.0
-offset_bottom = 77.0
-pivot_offset = Vector2(49, 11)
-script = ExtResource("4_y8gw5")
-metadata/_custom_type_script = "uid://c0woveat4ed5d"
-
-[node name="Money" type="Label" parent="CanvasLayer/Bump" unique_id=397595126]
-layout_mode = 0
-offset_right = 77.0
-offset_bottom = 23.0
-text = "$0"
-horizontal_alignment = 2
-
-[node name="Score_DEBUG" type="Label" parent="CanvasLayer" unique_id=256397573]
-visible = false
-offset_left = 1023.0
-offset_top = 74.0
-offset_right = 1119.0
-offset_bottom = 123.0
-text = "SCORE: 0123
-"
-horizontal_alignment = 2
-
-[node name="Reputation" type="TextureProgressBar" parent="CanvasLayer" unique_id=484231487]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -632.0
-offset_right = 80.0
-offset_bottom = -312.0
-grow_vertical = 0
-scale = Vector2(0.5, 0.5)
-max_value = 10.0
-value = 10.0
-texture_under = ExtResource("4_lcc8y")
-texture_progress = ExtResource("5_ggshf")
-metadata/_edit_use_anchors_ = true
-
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1692395480 instance=ExtResource("4_rfkww")]
 visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2138205377]
-
-[node name="OrderWindow" parent="." unique_id=2129481675 instance=ExtResource("6_ggshf")]
-position = Vector2(472, -94)
-scale = Vector2(1, 1)
 
 [node name="TicketGenerator" type="Node2D" parent="." unique_id=1710143925]
 position = Vector2(-0.9999695, 81)
@@ -280,130 +304,119 @@ grow_horizontal = 2
 alignment = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Counter" parent="." unique_id=490754155 node_paths=PackedStringArray("hover") instance=ExtResource("7_m2k7s")]
-position = Vector2(472, -12.00001)
-hover = NodePath("HoverShow")
-
-[node name="Area2D" type="Area2D" parent="Counter" unique_id=927411278]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Counter/Area2D" unique_id=569188870]
-position = Vector2(0, -15.99999)
-shape = SubResource("RectangleShape2D_qi30j")
-
-[node name="HoverShow" parent="Counter" unique_id=859950005 node_paths=PackedStringArray("area") groups=["tooltip"] instance=ExtResource("37_ffiuj")]
-visible = false
-offset_left = -352.0
-offset_top = -191.99998
-offset_right = -352.0
-offset_bottom = -191.99998
-area = NodePath("../Area2D")
-
-[node name="Tooltip" parent="Counter/HoverShow" unique_id=367528924 instance=ExtResource("38_e5qi5")]
-layout_mode = 0
-title = "Counter:"
-text = "Put sandwiches here when they are finished"
-
 [node name="Bread1" parent="." unique_id=1394619472 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-475, 99)
 ingredient_scene = ExtResource("53_ttyhf")
 data = ExtResource("21_w02cq")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Bread1" unique_id=456411106 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Bread1" unique_id=456411106 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 55.0
-offset_top = -84.0
-offset_right = 55.0
-offset_bottom = -84.0
+offset_left = -82.0
+offset_top = -414.0
+offset_right = -82.0
+offset_bottom = -414.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Bread1/HoverShow" unique_id=451933825 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Bread1/HoverShow" unique_id=451933825 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Bread2" parent="." unique_id=1638330012 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-475, 147)
 ingredient_scene = ExtResource("53_ttyhf")
 data = ExtResource("23_w02cq")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Bread2" unique_id=511835879 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Bread2" unique_id=511835879 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 55.0
-offset_top = -84.0
-offset_right = 55.0
-offset_bottom = -84.0
+offset_left = -83.0
+offset_top = -460.0
+offset_right = -83.0
+offset_bottom = -460.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Bread2/HoverShow" unique_id=2012587217 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Bread2/HoverShow" unique_id=1726587603 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Bread3" parent="." unique_id=904751094 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-475, 195)
 ingredient_scene = ExtResource("24_qp8qj")
 data = ExtResource("24_n343i")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Bread3" unique_id=1572327601 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Bread3" unique_id=1572327601 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 55.0
-offset_top = -84.0
-offset_right = 55.0
-offset_bottom = -84.0
+offset_left = -83.0
+offset_top = -506.0
+offset_right = -83.0
+offset_bottom = -506.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Bread3/HoverShow" unique_id=1911274311 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Bread3/HoverShow" unique_id=1208227265 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Meat1" parent="." unique_id=594305454 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-295, 54)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("25_qp8qj")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Meat1" unique_id=1675125792 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Meat1" unique_id=1675125792 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 99.0
-offset_top = 14.0
-offset_right = 99.0
-offset_bottom = 14.0
+offset_left = -265.0
+offset_top = -368.0
+offset_right = -265.0
+offset_bottom = -368.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Meat1/HoverShow" unique_id=41677413 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Meat1/HoverShow" unique_id=1853058035 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Meat2" parent="." unique_id=387531494 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-205, 54)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("26_4khfn")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Meat2" unique_id=344735732 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Meat2" unique_id=344735732 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 67.0
-offset_top = 14.0
-offset_right = 67.0
-offset_bottom = 14.0
+offset_left = -355.0
+offset_top = -369.0
+offset_right = -355.0
+offset_bottom = -369.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Meat2/HoverShow" unique_id=316502551 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Meat2/HoverShow" unique_id=396032679 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Meat3" parent="." unique_id=1777064189 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(-115, 54)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("27_rbfrq")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Meat3" unique_id=898281239 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Meat3" unique_id=898281239 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 29.0
-offset_top = 14.0
-offset_right = 29.0
-offset_bottom = 14.0
+offset_left = -445.0
+offset_top = -370.0
+offset_right = -445.0
+offset_bottom = -370.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Meat3/HoverShow" unique_id=1828099243 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Meat3/HoverShow" unique_id=72861146 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Countertop" type="Node2D" parent="." unique_id=2004282592]
 position = Vector2(-385, 144)
@@ -448,28 +461,30 @@ texture = SubResource("CanvasTexture_w1l53")
 position = Vector2(-385, 99)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("29_ttyhf")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="EggCarton" unique_id=269012552 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="EggCarton" unique_id=269012552 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -9.0
-offset_top = -113.0
-offset_right = -9.0
-offset_bottom = -113.0
+offset_left = -176.0
+offset_top = -414.0
+offset_right = -176.0
+offset_bottom = -414.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="EggCarton/HoverShow" unique_id=1959183236 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="EggCarton/HoverShow" unique_id=118797496 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="EggBowl" parent="." unique_id=831779814 instance=ExtResource("30_e5qi5")]
 position = Vector2(-385, 189)
 
-[node name="HoverShow2" parent="EggBowl" unique_id=614992545 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow2" parent="EggBowl" unique_id=614992545 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 79.0
-offset_top = -134.0
-offset_right = 79.0
-offset_bottom = -134.0
+offset_left = -177.0
+offset_top = -489.0
+offset_right = -177.0
+offset_bottom = -489.0
 area = NodePath("..")
 
 [node name="Tooltip" parent="EggBowl/HoverShow2" unique_id=319064848 instance=ExtResource("38_e5qi5")]
@@ -485,102 +500,112 @@ text = "Add egg and stir."
 position = Vector2(-26, 54)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("31_ttyhf")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Hash" unique_id=676845800 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Hash" unique_id=676845800 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -9.0
-offset_top = 14.0
-offset_right = -9.0
-offset_bottom = 14.0
+offset_left = -534.0
+offset_top = -367.0
+offset_right = -534.0
+offset_bottom = -367.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Hash/HoverShow" unique_id=204662356 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Hash/HoverShow" unique_id=774137724 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Cheese" parent="." unique_id=777425780 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(64, 54)
 ingredient_scene = ExtResource("21_dtwf3")
 data = ExtResource("33_4bl4f")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Cheese" unique_id=1029122525 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Cheese" unique_id=1029122525 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -47.0
-offset_top = 14.0
-offset_right = -47.0
-offset_bottom = 14.0
+offset_left = -624.0
+offset_top = -369.0
+offset_right = -624.0
+offset_bottom = -369.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Cheese/HoverShow" unique_id=958690032 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Cheese/HoverShow" unique_id=1161592129 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Tomato" parent="." unique_id=1816807359 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(153.99998, 54)
 ingredient_scene = ExtResource("21_dtwf3")
 data = ExtResource("34_4bl4f")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Tomato" unique_id=1140072140 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
-visible = false
-offset_left = -88.999985
-offset_top = 14.0
-offset_right = -88.999985
-offset_bottom = 14.0
+[node name="HoverShow" parent="Tomato" unique_id=1140072140 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
+offset_left = -714.0
+offset_top = -370.0
+offset_right = -714.0
+offset_bottom = -370.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Tomato/HoverShow" unique_id=972062677 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Tomato/HoverShow" unique_id=1250292059 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
+visible = false
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Onion" parent="." unique_id=1455765072 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(243.99997, 54)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("35_4bl4f")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 
-[node name="HoverShow" parent="Onion" unique_id=543200998 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Onion" unique_id=543200998 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -126.99997
-offset_top = 14.0
-offset_right = -126.99997
-offset_bottom = 14.0
+offset_left = -805.0
+offset_top = -367.0
+offset_right = -805.0
+offset_bottom = -367.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Onion/HoverShow" unique_id=1075824996 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Onion/HoverShow" unique_id=43520492 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="Mayo" parent="." unique_id=1344460085 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
 position = Vector2(333.99997, 54)
 ingredient_scene = ExtResource("21_dtwf3")
 data = ExtResource("36_jc0yn")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 amount = 6
 capacity = 6
 
-[node name="HoverShow" parent="Mayo" unique_id=1213653312 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Mayo" unique_id=1213653312 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -166.99997
-offset_top = 14.0
-offset_right = -166.99997
-offset_bottom = 14.0
+offset_left = -896.0
+offset_top = -368.0
+offset_right = -896.0
+offset_bottom = -368.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="Mayo/HoverShow" unique_id=246582665 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="Mayo/HoverShow" unique_id=1052514653 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="HotSauce" type="Area2D" parent="." unique_id=1331350026 node_paths=PackedStringArray("tooltip")]
-position = Vector2(406, 56)
+position = Vector2(406, 104)
 script = ExtResource("28_n5f0a")
 ingredient_scene = ExtResource("21_dtwf3")
 data = ExtResource("38_6b2x5")
-tooltip = NodePath("HoverShow/TooltipIngredient")
+tooltip = NodePath("HoverShow/TooltipIngredientContainer")
 amount = 6
 capacity = 6
 id = "container"
 metadata/_custom_type_script = "uid://cgwon0x2yxwar"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HotSauce" unique_id=1170215392]
-position = Vector2(0, -2.000002)
+position = Vector2(-0.5, -2)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_pwp7i")
 
@@ -612,49 +637,49 @@ texture = SubResource("CanvasTexture_wbbka")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="HotSauce" unique_id=2130142318]
 stream = ExtResource("34_4khfn")
 
-[node name="HoverShow" parent="HotSauce" unique_id=2105283313 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="HotSauce" unique_id=2105283313 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -218.0
-offset_top = 52.0
-offset_right = -218.0
-offset_bottom = 52.0
+offset_left = -933.0
+offset_top = -214.0
+offset_right = -933.0
+offset_bottom = -214.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipIngredientContainer")]
 
-[node name="TooltipIngredient" parent="HotSauce/HoverShow" unique_id=1298286115 instance=ExtResource("29_dd4ty")]
+[node name="TooltipIngredientContainer" parent="HotSauce/HoverShow" unique_id=533478003 node_paths=PackedStringArray("container") instance=ExtResource("22_4khfn")]
 layout_mode = 0
+container = NodePath("../..")
 
 [node name="ButterContainer" parent="." unique_id=1206972042 instance=ExtResource("42_iw6wy")]
 position = Vector2(-250, 280)
 data = ExtResource("45_s7o8j")
 
-[node name="HoverShow" parent="ButterContainer" unique_id=1665678090 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="ButterContainer" unique_id=1665678090 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 34.0
-offset_top = -171.0
-offset_right = 34.0
-offset_bottom = -171.0
+offset_left = -308.0
+offset_top = -593.0
+offset_right = -308.0
+offset_bottom = -593.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipButter")]
 
-[node name="Tooltip" parent="ButterContainer/HoverShow" unique_id=998302650 instance=ExtResource("38_e5qi5")]
+[node name="TooltipButter" parent="ButterContainer/HoverShow" unique_id=396661902 instance=ExtResource("48_4khfn")]
 layout_mode = 0
-title = "Butter:"
-text = "Rub on stove before cooking certain foods."
 
 [node name="CuttingBoard" parent="." unique_id=2002262131 instance=ExtResource("32_ppkft")]
-position = Vector2(504, 162)
+position = Vector2(504, 173)
 
-[node name="HoverShow2" parent="CuttingBoard" unique_id=829939900 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow2" parent="CuttingBoard" unique_id=829939900 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -309.0
-offset_top = -68.0
-offset_right = -309.0
-offset_bottom = -68.0
+offset_left = -1060.0
+offset_top = -475.0
+offset_right = -1060.0
+offset_bottom = -475.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipKnife")]
 
-[node name="Tooltip" parent="CuttingBoard/HoverShow2" unique_id=1086410021 instance=ExtResource("38_e5qi5")]
+[node name="TooltipKnife" parent="CuttingBoard/HoverShow2" unique_id=1240964215 instance=ExtResource("50_rbfrq")]
 layout_mode = 0
-title = "Knife:"
-text = "Chop to prep certain ingredients."
 
 [node name="Fridge" type="Area2D" parent="." unique_id=845141967]
 position = Vector2(-385, 280)
@@ -664,15 +689,15 @@ highlight_sprite = ExtResource("31_iw6wy")
 open_sprite = ExtResource("32_c8lg5")
 item_scene = ExtResource("35_16ywg")
 
-[node name="HoverShow" parent="Fridge" unique_id=497148272 node_paths=PackedStringArray("area") groups=["tooltip"] instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Fridge" unique_id=497148272 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 49.0
-offset_top = -131.0
-offset_right = 49.0
-offset_bottom = -131.0
+offset_left = -182.0
+offset_top = -555.0
+offset_right = -182.0
+offset_bottom = -555.0
 area = NodePath("..")
 
-[node name="Tooltip" parent="Fridge/HoverShow" unique_id=1035931771 instance=ExtResource("38_e5qi5")]
+[node name="Tooltip" parent="Fridge/HoverShow" unique_id=1035931771 groups=["tooltip"] instance=ExtResource("38_e5qi5")]
 layout_mode = 0
 offset_left = 9.0
 offset_top = -38.0
@@ -786,15 +811,15 @@ highlight_sprite = ExtResource("31_iw6wy")
 open_sprite = ExtResource("32_c8lg5")
 item_scene = ExtResource("35_16ywg")
 
-[node name="HoverShow" parent="Fridge2" unique_id=1168820350 node_paths=PackedStringArray("area") groups=["tooltip"] instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Fridge2" unique_id=1168820350 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -330.0
-offset_top = -106.0
-offset_right = -330.0
-offset_bottom = -106.0
+offset_left = -1102.0
+offset_top = -548.0
+offset_right = -1102.0
+offset_bottom = -548.0
 area = NodePath("..")
 
-[node name="Tooltip" parent="Fridge2/HoverShow" unique_id=877122530 instance=ExtResource("38_e5qi5")]
+[node name="Tooltip" parent="Fridge2/HoverShow" unique_id=877122530 groups=["tooltip"] instance=ExtResource("38_e5qi5")]
 layout_mode = 0
 offset_left = 9.0
 offset_top = -38.0
@@ -896,17 +921,16 @@ data = ExtResource("38_6b2x5")
 position = Vector2(-160, 144)
 
 [node name="Area2D" type="Area2D" parent="Stove" unique_id=40989597]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stove/Area2D" unique_id=688469564]
 shape = SubResource("RectangleShape2D_l64r8")
 
-[node name="HoverShow" parent="Stove/Area2D" unique_id=1089574198 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Stove/Area2D" unique_id=1089574198 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 158.0
-offset_top = 45.0
-offset_right = 158.0
-offset_bottom = 45.0
+offset_left = -405.0
+offset_top = -457.0
+offset_right = -405.0
+offset_bottom = -457.0
 area = NodePath("..")
 
 [node name="TooltipStove" parent="Stove/Area2D/HoverShow" unique_id=287136099 instance=ExtResource("46_dd4ty")]
@@ -978,15 +1002,15 @@ position = Vector2(135, 45)
 [node name="Trash" parent="." unique_id=399260091 instance=ExtResource("31_6ba37")]
 position = Vector2(64, 279)
 
-[node name="HoverShow2" parent="Trash" unique_id=1985020668 node_paths=PackedStringArray("area") groups=["tooltip"] instance=ExtResource("37_ffiuj")]
+[node name="HoverShow2" parent="Trash" unique_id=1985020668 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 66.0
-offset_top = -108.0
-offset_right = 66.0
-offset_bottom = -108.0
+offset_left = -621.0
+offset_top = -594.0
+offset_right = -621.0
+offset_bottom = -594.0
 area = NodePath("..")
 
-[node name="Tooltip" parent="Trash/HoverShow2" unique_id=622600282 instance=ExtResource("38_e5qi5")]
+[node name="Tooltip" parent="Trash/HoverShow2" unique_id=622600282 groups=["tooltip"] instance=ExtResource("38_e5qi5")]
 layout_mode = 0
 title = "Trash:"
 text = "Throw away burnt ingredients and bad sandwiches."
@@ -996,21 +1020,20 @@ position = Vector2(-161, 279)
 _item_scene = ExtResource("44_hn3sa")
 texture = ExtResource("45_lhjoq")
 
-[node name="HoverShow2" parent="SpautlaZone" unique_id=1433411125 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow2" parent="SpautlaZone" unique_id=1433411125 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = 28.0
-offset_top = -180.0
-offset_right = 28.0
-offset_bottom = -180.0
+offset_left = -395.0
+offset_top = -591.0
+offset_right = -395.0
+offset_bottom = -591.0
 area = NodePath("..")
+persistent_children = [NodePath("TooltipSpatular")]
 
-[node name="Tooltip" parent="SpautlaZone/HoverShow2" unique_id=152631568 instance=ExtResource("38_e5qi5")]
+[node name="TooltipSpatular" parent="SpautlaZone/HoverShow2" unique_id=298710555 instance=ExtResource("69_ttyhf")]
 layout_mode = 0
-title = "Spatular:"
-text = "Flip certain ingredients and scrape stuck food."
 
 [node name="CustomerWindow" parent="." unique_id=759986310 node_paths=PackedStringArray("ticket_generator") instance=ExtResource("32_mx7y2")]
-position = Vector2(-440, -94)
+position = Vector2(-437, -48)
 ticket_generator = NodePath("../TicketGenerator")
 wait_time = 40.0
 
@@ -1030,16 +1053,43 @@ customers = Array[ExtResource("65_imbu8")]([ExtResource("66_6mohm"), ExtResource
 [node name="Timer" type="Timer" parent="CustomerGenerator" unique_id=290292201]
 autostart = true
 
+[node name="OrderWindow" parent="." unique_id=2129481675 instance=ExtResource("6_ggshf")]
+position = Vector2(475, -48)
+scale = Vector2(1, 1)
+
+[node name="Counter" parent="." unique_id=490754155 node_paths=PackedStringArray("hover") instance=ExtResource("7_m2k7s")]
+position = Vector2(475, 33.999992)
+hover = NodePath("HoverShow")
+
+[node name="Area2D" type="Area2D" parent="Counter" unique_id=927411278]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Counter/Area2D" unique_id=569188870]
+position = Vector2(0, -15.99999)
+shape = SubResource("RectangleShape2D_qi30j")
+
+[node name="HoverShow" parent="Counter" unique_id=859950005 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
+visible = false
+offset_left = -1027.0
+offset_top = -301.0
+offset_right = -1027.0
+offset_bottom = -301.0
+area = NodePath("../Area2D")
+
+[node name="Tooltip" parent="Counter/HoverShow" unique_id=1953257435 groups=["tooltip"] instance=ExtResource("38_e5qi5")]
+layout_mode = 0
+title = "Counter:"
+text = "Put sandwiches here when they are finished"
+
 [node name="Cashier" parent="." unique_id=1893743003 node_paths=PackedStringArray("counter") instance=ExtResource("42_4khfn")]
-position = Vector2(509, 46)
+position = Vector2(510, 72)
 counter = NodePath("../Counter")
 
-[node name="HoverShow" parent="Cashier" unique_id=1285044679 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Cashier" unique_id=1285044679 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -333.0
-offset_top = -123.0
-offset_right = -333.0
-offset_bottom = -123.0
+offset_left = -1066.0
+offset_top = -359.0
+offset_right = -1066.0
+offset_bottom = -359.0
 area = NodePath("..")
 
 [node name="Tooltip" parent="Cashier/HoverShow" unique_id=244127820 instance=ExtResource("38_e5qi5")]
@@ -1048,23 +1098,23 @@ title = "Cashier:"
 text = "Cash out when the customer is at the window."
 
 [node name="Comp" type="Area2D" parent="." unique_id=1413938012 node_paths=PackedStringArray("cashier")]
-position = Vector2(535, 57)
+position = Vector2(536, 83)
 script = ExtResource("81_n343i")
 cashier = NodePath("../Cashier")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Comp" unique_id=463920899]
-position = Vector2(0, 12)
+position = Vector2(-4, 10)
 shape = SubResource("RectangleShape2D_8rkis")
 
-[node name="HoverShow" parent="Comp" unique_id=1659136025 node_paths=PackedStringArray("area") instance=ExtResource("37_ffiuj")]
+[node name="HoverShow" parent="Comp" unique_id=1659136025 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
-offset_left = -278.0
-offset_top = -173.0
-offset_right = -278.0
-offset_bottom = -173.0
+offset_left = -1090.0
+offset_top = -368.0
+offset_right = -1090.0
+offset_bottom = -368.0
 area = NodePath("..")
 
-[node name="Tooltip" parent="Comp/HoverShow" unique_id=2133759949 instance=ExtResource("38_e5qi5")]
+[node name="Tooltip" parent="Comp/HoverShow" unique_id=2133759949 groups=["tooltip"] instance=ExtResource("38_e5qi5")]
 layout_mode = 0
 title = "Comp Button:"
 text = "Comp the current customer, give them the food for free."

@@ -45,7 +45,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oa8ao"]
-size = Vector2(64, 82)
+size = Vector2(64, 65)
 
 [node name="Cashier" unique_id=759986310 instance=ExtResource("1_qxk7m")]
 visible = true
@@ -67,7 +67,7 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_5yv1l")
 
 [node name="CollisionShape2D" parent="." index="3" unique_id=1733873659]
-position = Vector2(-43, 0)
+position = Vector2(-43, 8.5)
 shape = SubResource("RectangleShape2D_oa8ao")
 
 [node name="Highlight" parent="." index="4" unique_id=624597074]

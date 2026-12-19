@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bic51tonjr0o8"]
+
+[ext_resource type="Texture2D" uid="uid://dcpvbq2lpoupg" path="res://scenes/resources/ticket_nine_patch_texture.tres" id="1_ewl7t"]
+[ext_resource type="Script" uid="uid://jjcgywwi8026" path="res://scripts/utils/tooltip_ingredient_container.gd" id="2_3shin"]
+[ext_resource type="PackedScene" uid="uid://bl8n0paupnmp5" path="res://scenes/tooltips/raw_icon.tscn" id="3_pks4q"]
+[ext_resource type="PackedScene" uid="uid://bvtvcclepum4e" path="res://scenes/tooltips/sauce_icon.tscn" id="4_rbsfh"]
+[ext_resource type="PackedScene" uid="uid://cbcsh2bo8j68i" path="res://scenes/tooltips/stuck_icon.tscn" id="5_dg8gq"]
+[ext_resource type="PackedScene" uid="uid://ptktv6348yn0" path="res://scenes/tooltips/bread_icon.tscn" id="6_t5yg8"]
+[ext_resource type="PackedScene" uid="uid://g3kkqw0gg6c4" path="res://scenes/tooltips/tooltip_bowl_icon.tscn" id="7_1gb7w"]
+[ext_resource type="PackedScene" uid="uid://8xfxibg76nyu" path="res://scenes/tooltips/tooltip_bowl_icon_disabled.tscn" id="8_0okx6"]
+[ext_resource type="PackedScene" uid="uid://clet518eswh0q" path="res://scenes/tooltips/tooltip_bread_icon.tscn" id="9_xhx7q"]
+[ext_resource type="PackedScene" uid="uid://cjsxoytr6kdlp" path="res://scenes/tooltips/tooltip_bread_icon_disabled.tscn" id="10_0jw1i"]
+[ext_resource type="PackedScene" uid="uid://q71okuqnihwq" path="res://scenes/tooltips/tooltip_knife_icon.tscn" id="11_v5jf0"]
+[ext_resource type="PackedScene" uid="uid://cv7tf1y4le4p5" path="res://scenes/tooltips/tooltip_knife_icon_disabled.tscn" id="12_71kuh"]
+[ext_resource type="PackedScene" uid="uid://dwqsbj18imp0k" path="res://scenes/tooltips/tooltip_spatular_icon.tscn" id="13_mylbc"]
+[ext_resource type="PackedScene" uid="uid://dvofkerr4d7e0" path="res://scenes/tooltips/tooltip_spatular_icon_disabled.tscn" id="14_mlif4"]
+[ext_resource type="PackedScene" uid="uid://dnngw753lomru" path="res://scenes/tooltips/tooltip_stove_icon.tscn" id="15_cvihe"]
+[ext_resource type="PackedScene" uid="uid://0xoli5e13bbh" path="res://scenes/tooltips/tooltip_stove_icon_disabled.tscn" id="16_tx4mx"]
+[ext_resource type="PackedScene" uid="uid://ci4mlpvbshowx" path="res://scenes/tooltips/tooltip_butter_icon.tscn" id="17_tgo2e"]
+[ext_resource type="PackedScene" uid="uid://u54vnmix6kqt" path="res://scenes/tooltips/tooltip_butter_icon_disabled.tscn" id="18_18ml8"]
+[ext_resource type="Texture2D" uid="uid://gverx1r5lsc0" path="res://sprites/egg.png" id="19_53bxg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5yv1l"]
+texture = ExtResource("1_ewl7t")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[node name="TooltipIngredientContainer" type="PanelContainer" unique_id=451933825 node_paths=PackedStringArray("title_label", "text_label")]
+z_index = 10
+custom_minimum_size = Vector2(145, 0)
+offset_right = 258.0
+offset_bottom = 136.0
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_5yv1l")
+script = ExtResource("2_3shin")
+raw_scene = ExtResource("3_pks4q")
+sauce_scene = ExtResource("4_rbsfh")
+stuck_scene = ExtResource("5_dg8gq")
+bread_scene = ExtResource("6_t5yg8")
+method_scenes = Dictionary[String, PackedScene]({
+"bread": ExtResource("9_xhx7q"),
+"bread_disabled": ExtResource("10_0jw1i"),
+"buttered_stove": ExtResource("17_tgo2e"),
+"buttered_stove_disabled": ExtResource("18_18ml8"),
+"egg_bowl": ExtResource("7_1gb7w"),
+"egg_bowl_disabled": ExtResource("8_0okx6"),
+"knife": ExtResource("11_v5jf0"),
+"knife_disabled": ExtResource("12_71kuh"),
+"spatular": ExtResource("13_mylbc"),
+"spatular_disabled": ExtResource("14_mlif4"),
+"stove": ExtResource("15_cvihe"),
+"stove_disabled": ExtResource("16_tx4mx")
+})
+title_label = NodePath("MarginContainer2/VBoxContainer/HBoxContainer/Label")
+text_label = NodePath("MarginContainer2/VBoxContainer/Label")
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=815591588]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2" unique_id=2055755612]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=105399156]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1199536132]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("19_53bxg")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=368815965]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Egg"
+
+[node name="Label2" type="Label" parent="MarginContainer2/VBoxContainer/HBoxContainer" unique_id=1006056519]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "12 / 24"
+
+[node name="Label" type="Label" parent="MarginContainer2/VBoxContainer" unique_id=1518672821]
+custom_maximum_size = Vector2(218, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+text = "$2.00"
+autowrap_mode = 2
+
+[node name="Traits" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=1923659970]
+layout_mode = 2
+
+[node name="CookMethods" type="HBoxContainer" parent="MarginContainer2/VBoxContainer" unique_id=885376907]
+layout_mode = 2
+size_flags_vertical = 3

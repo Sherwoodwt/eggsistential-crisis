@@ -12,7 +12,7 @@ load_path = "res://.godot/imported/cutting-board_with_knife.png-90b285ed65c2626e
 load_path = "res://.godot/imported/cutting-board.png-9d2ef5d0e15bcdbab0fa2177071959b3.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n7k83"]
-size = Vector2(144, 144)
+size = Vector2(144, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_macbj"]
 size = Vector2(50.11, 20)

@@ -29,6 +29,7 @@ window/stretch/mode="canvas_items"
 [global_group]
 
 tooltip=""
+tooltip_hovers=""
 
 [input]
 
