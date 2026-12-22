@@ -69,7 +69,7 @@ func _abandon_line():
 		line.remove_at(0)
 		speech_spot.add_child(GuiLogger.print("$%@&!", Color.RED))
 		timer.wait_time = wait_time
+		SignalBus.customer_expired.emit(cust)
 		if line.size() == 0:
 			timer.stop()
 	_refresh()
-	SignalBus.customer_expired.emit()

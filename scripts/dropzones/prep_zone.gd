@@ -4,8 +4,9 @@ extends Dropzone
 @onready var ingredient_list: Ticket = $IngredientList
 
 func can_place(ing: Ingredient) -> bool:
+	if ing is Butter: return false
 	if !ingredient:
-		return !ing.data.is_sauce and ing is not Butter
+		return !ing.data.is_sauce
 	return ingredient is Bread and ing is not Bread
 
 func set_ingredient(ingredient: Ingredient):

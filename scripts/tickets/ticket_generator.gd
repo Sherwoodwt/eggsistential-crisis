@@ -31,6 +31,7 @@ func _ready():
 	streak_bar.hide()
 	SignalBus.sale_made.connect(_handle_sale)
 	SignalBus.ticket_expired.connect(_handle_expired)
+	SignalBus.customer_expired.connect(_handle_customer_expired)
 
 func _physics_process(delta: float) -> void:
 	if _paused:
@@ -91,6 +92,10 @@ func _handle_sale(ticket: Ticket):
 func _handle_expired(ticket: Ticket):
 	streak_amount = 0
 	remove_ticket(ticket)
+
+func _handle_customer_expired(customer: Customer):
+	streak_amount = 0
+	_update_streak()
 
 func _update_streak():
 	bonus = 1.0

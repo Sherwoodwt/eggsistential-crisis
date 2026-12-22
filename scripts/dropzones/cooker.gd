@@ -12,7 +12,7 @@ func can_place(ing: Ingredient) -> bool:
 	var index = ing.data.cook_methods.find_custom(func(m): return m.cooker == _get_cook_method())
 	if not ingredient and index >= 0:
 		return true
-	if ingredient is Butter:
+	if ing is Butter:
 		return false 
 	return ingredient is Bread and ing is not Bread
 

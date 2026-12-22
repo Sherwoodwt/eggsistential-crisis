@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://cc7cuvbkk5nhq"]
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://d0i6ckdnahby5"]
 
 [ext_resource type="Script" uid="uid://bhkki7l3h3npl" path="res://scripts/resources/inventory.gd" id="8_c7pss"]
 [ext_resource type="Script" uid="uid://1iosx5axrcqt" path="res://scripts/resources/bread_data.gd" id="9_q53cu"]

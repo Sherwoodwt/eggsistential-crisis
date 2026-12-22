@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dpylhrlflaatk" path="res://sprites/butter_flipped_last.png" id="5_y48w8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e4ogq"]
-size = Vector2(28, 26)
+size = Vector2(28, 33)
 
 [node name="Butter" unique_id=579245693 instance=ExtResource("1_teleq")]
 script = ExtResource("2_pn6vw")
@@ -19,5 +19,5 @@ last_sprite = ExtResource("5_y48w8")
 texture = ExtResource("3_um6kc")
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=288463560]
-position = Vector2(0, 11)
+position = Vector2(0, 12)
 shape = SubResource("RectangleShape2D_e4ogq")
