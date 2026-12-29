@@ -49,6 +49,16 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1285382769]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/HBoxContainer" unique_id=1446967720]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1835626592]
+layout_mode = 2
+text = "Tooltips"
+
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=963351453]
 layout_mode = 2
 text = "Continue"

@@ -14,10 +14,10 @@ func _ready():
 	SignalBus.send_ticket.connect(_ticket_sent)
 
 func can_place(ing: Ingredient) -> bool:
-	return ing is Bread and self.ingredient == null
+	return ing is Bread and ingredient == null
 
 func _on_placed():
-	var bread = self.ingredient as Bread
+	var bread = ingredient as Bread
 	bread.sprite.texture = wrapping
 	#bread.global_scale = global_scale
 	for ing in bread.ingredients:
@@ -27,7 +27,7 @@ func _on_moved():
 	ingredient = null
 
 func _on_dropped():
-	self.ingredient.sprite.texture = wrapping
+	ingredient.sprite.texture = wrapping
 
 func _on_highlight(ticket: Ticket):
 	if ticket.sandwich_match == ingredient:

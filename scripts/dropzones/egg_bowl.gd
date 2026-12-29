@@ -47,7 +47,7 @@ func _on_dropped():
 	ingredient.visible = false
 
 func can_place(ing: Ingredient) -> bool:
-	return ing.data.id == "egg" and self.ingredient == null
+	return ing.data.id == "egg" and ingredient == null
 
 # override for grabbing spoon
 func _input(event: InputEvent) -> void:

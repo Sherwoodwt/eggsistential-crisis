@@ -131,6 +131,7 @@ offset_left = -576.0
 offset_top = -324.0
 offset_right = -576.0
 offset_bottom = -324.0
+mouse_filter = 2
 
 [node name="Bump2" type="Control" parent="UI" unique_id=101029423]
 anchors_preset = 0
@@ -197,20 +198,6 @@ max_value = 10.0
 value = 10.0
 texture_under = ExtResource("4_lcc8y")
 texture_progress = ExtResource("5_ggshf")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=2046455351]
-layout_mode = 0
-offset_left = 1051.0
-offset_top = 53.0
-offset_right = 1141.0
-offset_bottom = 93.0
-
-[node name="CheckBox" type="CheckBox" parent="UI/HBoxContainer" unique_id=999848334]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/HBoxContainer" unique_id=407424005]
-layout_mode = 2
-text = "Tooltips"
 
 [node name="DayManager" type="Node2D" parent="." unique_id=1886334942]
 script = ExtResource("5_n343i")

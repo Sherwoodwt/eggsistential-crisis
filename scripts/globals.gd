@@ -6,10 +6,12 @@ var money: float = 20.0
 
 var reputation: float
 var served_count: int
+var tooltips_enabled: bool
 
 @export var high_scores: Array[HighScore]
 
 func _ready():
+	SignalBus.toggle_tooltip_setting.connect(_handle_toggle_tooltips)
 	var save := SaveFiles.get_memory("SaveData")
 	if save.keys().size() == 0:
 		# set default
@@ -44,3 +46,10 @@ func _save_score():
 	for h in high_scores:
 		dict[h.label] = h.score
 	SaveFiles.set_memory("SaveData", dict)
+
+func _handle_toggle_tooltips(on: bool) -> void:
+	tooltips_enabled = on
+	var nodes: Array[HoverShow]
+	nodes.assign(get_tree().get_nodes_in_group("tooltip_hovers"))
+	for node in nodes:
+		node.disabled = not tooltips_enabled

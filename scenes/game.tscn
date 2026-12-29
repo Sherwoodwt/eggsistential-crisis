@@ -43,6 +43,16 @@ offset_bottom = -36.0
 grow_horizontal = 2
 grow_vertical = 0
 
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MainMenu/VBoxContainer" unique_id=1739440173]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="CanvasLayer/MainMenu/VBoxContainer/HBoxContainer" unique_id=1984886447]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/MainMenu/VBoxContainer/HBoxContainer" unique_id=1446412853]
+layout_mode = 2
+text = "Tooltips"
+
 [node name="Button" type="Button" parent="CanvasLayer/MainMenu/VBoxContainer" unique_id=963351453]
 layout_mode = 2
 text = "New Game"

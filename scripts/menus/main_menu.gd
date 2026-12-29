@@ -5,6 +5,7 @@ extends Node2D
 @onready var high_score: Button = $CanvasLayer/MainMenu/VBoxContainer/Button3
 @onready var exit: Button = $CanvasLayer/MainMenu/VBoxContainer/Button2
 @onready var main_menu: Control = $CanvasLayer/MainMenu
+@onready var check_box: CheckBox = $CanvasLayer/MainMenu/VBoxContainer/HBoxContainer/CheckBox
 
 @onready var high_score_scene: PackedScene = preload("res://scenes/high_score_display.tscn") as PackedScene
 @onready var score_screen_button: Button = $CanvasLayer/ScoreScreen/VBoxContainer/Button
@@ -14,6 +15,7 @@ extends Node2D
 var game: Node
 
 func _ready():
+	check_box.toggled.connect(func(t): SignalBus.toggle_tooltip_setting.emit(t))
 	new_game.pressed.connect(_start_game)
 	high_score.pressed.connect(_open_score_screen)
 	exit.pressed.connect(_exit)

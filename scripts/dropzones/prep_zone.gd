@@ -10,12 +10,12 @@ func can_place(ing: Ingredient) -> bool:
 	return ingredient is Bread and ing is not Bread
 
 func set_ingredient(ing: Ingredient):
-	if self.ingredient is Bread:
-		(self.ingredient as Bread).add_ingredient(ing)
+	if ingredient is Bread:
+		(ingredient as Bread).add_ingredient(ing)
 	else:
 		audio.play()
-		self.ingredient = ingredient
-	ingredient.dropzone = self
+		ingredient = ing
+	ing.dropzone = self
 
 func _on_mouse_entered():
 	super()
@@ -37,9 +37,9 @@ func _ready():
 	moved.connect(func(_d): _on_moved())
 
 func _on_placed():
-	if self.ingredient is Bread:
-		for ing in (self.ingredient as Bread).ingredients:
+	if ingredient is Bread:
+		for ing in (ingredient as Bread).ingredients:
 			ing.visible = true
 
 func _on_moved():
-	self.ingredient = null
+	ingredient = null

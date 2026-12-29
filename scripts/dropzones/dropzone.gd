@@ -57,9 +57,8 @@ func has_ingredient() -> bool:
 	return ingredient != null
 
 func set_ingredient(ing: Ingredient):
-	self.ingredient = ing
+	ingredient = ing
 	ing.dropzone = self
-	#audio.play()
 
 # Determines if the point overlaps with a dropzone, used for placing
 func point_overlap(point: Vector2) -> Array[Dropzone]:
@@ -121,7 +120,7 @@ func handle_release():
 func place_ingredient(ing: Ingredient):
 	if not ing: return
 	ing.reparent(self)
-	#ing.scale = self.scale
+	#ing.scale = scale
 	ing.global_position = self.global_position
 	self.set_ingredient(ing)
 	self.placed.emit()

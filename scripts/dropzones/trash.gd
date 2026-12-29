@@ -15,8 +15,9 @@ func can_place(ing: Ingredient) -> bool:
 	return super(ing)
 
 func _trash():
-	if content > capacity:
-		return
-	
+	# TODO:
+	#if content >= capacity:
+		#return
+	audio.play()
 	content += 1
 	ingredient.queue_free.call_deferred()

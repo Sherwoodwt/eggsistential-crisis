@@ -79,10 +79,3 @@ func copy_ingredients(to: Bread) -> void:
 	to.ingredients[0] = to # reset this back
 	for child in self.ingredient_spot.get_children():
 		child.reparent(to.ingredient_spot)
-
-func _on_placed():
-	if self.ingredient is Bread:
-		var bread = self.ingredient as Bread
-		for ing in bread.ingredients:
-			ing.visible = ing == bread
-			ing.position = bread.ingredient_spot.position

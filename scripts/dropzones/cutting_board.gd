@@ -19,7 +19,7 @@ func can_place(_ing: Ingredient) -> bool:
 	return false
 
 func place_ingredient(ing: Ingredient):
-	if ing != self.ingredient:
+	if ing != ingredient:
 		_original_scale = ing.global_scale
 	super(ing)
 	ing.sprite.global_scale = 2.5 * _original_scale

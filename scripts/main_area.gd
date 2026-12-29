@@ -7,15 +7,13 @@ extends Node
 @onready var ui_score_debug: Label = $UI/Score_DEBUG
 @onready var ui_reputation: TextureProgressBar = $UI/Reputation
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
-@onready var check_box: CheckBox = $UI/HBoxContainer/CheckBox
 
 @export var game_lost_sound: AudioStream
 @export var fail_sound: AudioStream
 @export var purchase_sound: AudioStream
 
 func _ready():
-	_handle_toggle_tooltips(check_box.button_pressed)
-	check_box.toggled.connect(_handle_toggle_tooltips)
+	SignalBus.toggle_tooltip_setting.emit.call_deferred(Globals.tooltips_enabled)
 	Globals.reputation = ui_reputation.max_value
 	SignalBus.sale_made.connect(_refresh)
 	SignalBus.customer_expired.connect(func(_c): _handle_expire())
@@ -31,12 +29,6 @@ func _refresh(ticket: Ticket):
 		_change_reputation(1)
 	else:
 		_change_reputation(floor((score - 1) * .5))
-
-func _handle_toggle_tooltips(on: bool):
-	var nodes: Array[HoverShow]
-	nodes.assign(get_tree().get_nodes_in_group("tooltip_hovers"))
-	for node in nodes:
-		node.disabled = not on
 
 func _handle_expire():
 	audio.stream = fail_sound

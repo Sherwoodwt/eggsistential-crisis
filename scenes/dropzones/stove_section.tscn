@@ -9,12 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://mr00f6j2g0i0" path="res://sprites/smoke.png" id="7_27yhm"]
 [ext_resource type="PackedScene" uid="uid://cwtvcmbwx4waw" path="res://scenes/butter_squares.tscn" id="7_dh1sd"]
 
-[sub_resource type="Curve" id="Curve_ttyjo"]
-_data = [Vector2(0.13300493, 1), 0.0, 0.0, 0, 0, Vector2(0.50246304, 0.11235964), 0.0, 0.0, 0, 0, Vector2(0.99999994, 0.15730345), 0.0, 0.0, 0, 0]
-point_count = 3
+[sub_resource type="Gradient" id="Gradient_27yhm"]
+colors = PackedColorArray(1, 1, 1, 0.49019608, 1, 1, 1, 1)
 
-[sub_resource type="CurveTexture" id="CurveTexture_27yhm"]
-curve = SubResource("Curve_ttyjo")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_27yhm"]
+gradient = SubResource("Gradient_27yhm")
 
 [sub_resource type="Curve" id="Curve_dh1sd"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7919075, 0), 0.0, 0.0, 0, 0]
@@ -29,14 +28,15 @@ emission_shape_scale = Vector3(0.1, 0.02, 1)
 emission_shape = 1
 emission_sphere_radius = 1.0
 direction = Vector3(0, -1, 0)
-spread = 12.0
-initial_velocity_min = 0.19999999
-initial_velocity_max = 0.29999998
+spread = 10.5
+initial_velocity_min = 0.14999999
+initial_velocity_max = 0.25
 gravity = Vector3(0, 0, 0)
-scale_min = 0.099999994
-scale_max = 0.39999998
+scale_min = 0.5
+scale_max = 1.1999999
 scale_curve = SubResource("CurveTexture_gmac3")
-alpha_curve = SubResource("CurveTexture_27yhm")
+color = Color(0.86898494, 0.8689849, 0.8689849, 1)
+color_ramp = SubResource("GradientTexture1D_27yhm")
 
 [node name="StoveSection" unique_id=1394619472 instance=ExtResource("1_ki4sc")]
 script = ExtResource("1_cxvxy")
@@ -47,9 +47,9 @@ id = "stove"
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." index="3" unique_id=1704098720]
 z_index = 2
 position = Vector2(0, -20)
-scale = Vector2(90, 90)
+scale = Vector2(180, 180)
 emitting = false
-amount = 40
+amount = 30
 texture = ExtResource("7_27yhm")
 lifetime = 2.71
 process_material = SubResource("ParticleProcessMaterial_27yhm")
