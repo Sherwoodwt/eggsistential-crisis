@@ -17,6 +17,6 @@ func finish_cookin():
 	super()
 	progress.hide()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if progress.visible:
 		progress.value = timer.wait_time - timer.time_left

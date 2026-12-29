@@ -13,7 +13,7 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	entered = false
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if entered and Input.is_action_just_pressed("click"):
 		do_action()
 

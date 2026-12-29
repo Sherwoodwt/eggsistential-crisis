@@ -7,7 +7,7 @@ var counters: Array[CounterSection]
 var reserved_sandwiches: Array[Bread]
 
 func _ready():
-	SignalBus.ticket_created.connect(func(t): _update_counter())
+	SignalBus.ticket_created.connect(func(_t): _update_counter())
 	SignalBus.send_ticket.connect(_reserve_sandwiches)
 	SignalBus.sale_made.connect(_unreserve_sandwiches)
 	counters.assign(get_children().filter(func(c): return c is CounterSection))

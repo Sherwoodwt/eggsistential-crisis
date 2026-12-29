@@ -8,7 +8,7 @@ extends Control
 
 func _ready() -> void:
 	SignalBus.toggle_tooltips.connect(func(v): visible = v)
-	SignalBus.ingredient_grabbed.connect(func(i): visible = false)
+	SignalBus.ingredient_grabbed.connect(func(_i): visible = false)
 	SignalBus.ingredient_dropped.connect(func(): visible = true)
 	if title:
 		title_label.text = title

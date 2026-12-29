@@ -12,7 +12,7 @@ func _ready():
 	super()
 	sprite.texture = texture
 
-func can_place(ingredient: Ingredient) -> bool:
+func can_place(_ing: Ingredient) -> bool:
 	return false
 
 func _input(event: InputEvent) -> void:

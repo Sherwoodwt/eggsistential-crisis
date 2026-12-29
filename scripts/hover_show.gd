@@ -18,7 +18,7 @@ func _ready():
 	_collider = area.get_children().filter(func(c): return c is CollisionShape2D).pop_front()
 	area.mouse_entered.connect(_handle_entered)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if _entered:
 		if not _colliding_area() and not _colliding_persistent_child():
 			_entered = false

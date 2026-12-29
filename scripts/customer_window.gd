@@ -42,7 +42,7 @@ func do_action():
 		
 		_refresh()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if timer.time_left > 0:
 		ui_line_pressure.show()
 		ui_line_pressure.value = timer.time_left

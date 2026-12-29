@@ -12,7 +12,7 @@ extends Dropzone
 @export var custom_tooltip: bool
 @export var last_amount: int = 1
 
-func can_place(ing: Ingredient) -> bool:
+func can_place(_ing: Ingredient) -> bool:
 	return false
 
 # override
@@ -24,7 +24,7 @@ func _ready():
 	if tooltip:
 		tooltip.set_ingredient(data)
 	grabbed.connect(pickup_ingredient)
-	moved.connect(func(d): on_moved())
+	moved.connect(func(_d): on_moved())
 	dropped.connect(on_dropped)
 	refresh_textures()
 

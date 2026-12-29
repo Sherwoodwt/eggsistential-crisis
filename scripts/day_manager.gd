@@ -12,6 +12,6 @@ func _ready():
 	timer.wait_time = TIME_IN_DAY
 	timer.start()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var period = (timer.time_left / timer.wait_time) * TAU
 	business = 1 - (.5 + .5 * cos(period))

@@ -19,9 +19,9 @@ func _ready():
 	animator.visible = false
 	SignalBus.ticket_ready.connect(ticket_ready)
 
-func ticket_ready(ticket: Ticket):
+func ticket_ready(tick: Ticket):
 	animator.show()
-	self.ticket = ticket
+	self.ticket = tick
 
 # override
 func do_action():
@@ -59,11 +59,12 @@ func cash_out(comped: bool = false):
 			sound = fail_sound
 			price = 0 # override price to 0
 		
+		if comped:
+			price = 0
 		Globals.money += price
-		var log = "%s" % text
 		audio.stream = sound
 		audio.play()
-		speech_spot.add_child(GuiLogger.print(log, color))
+		speech_spot.add_child(GuiLogger.print(text, color))
 		SignalBus.sale_made.emit(ticket)
 		await get_tree().create_timer(2).timeout
 		animation.frame = 0

@@ -21,7 +21,7 @@ const STIRRING_WIDTH := 20.0
 func _ready():
 	super()
 	placed.connect(_add_egg)
-	moved.connect(func(d): _pour())
+	moved.connect(func(_d): _pour())
 	dropped.connect(_on_dropped)
 
 func _add_egg():
@@ -32,9 +32,9 @@ func _add_egg():
 		ingredient.done_cookin.disconnect(connection["callable"])
 	ingredient.done_cookin.connect(set_ingredient)
 
-func set_ingredient(ingredient: Ingredient):
-	audio.stream = crack_sound if ingredient.data.id == "egg" else null
-	super(ingredient)
+func set_ingredient(ing: Ingredient):
+	audio.stream = crack_sound if ing.data.id == "egg" else null
+	super(ing)
 
 func _pour():
 	sprite.texture = empty_bowl_sprite
@@ -46,8 +46,8 @@ func _pour():
 func _on_dropped():
 	ingredient.visible = false
 
-func can_place(ingredient: Ingredient) -> bool:
-	return ingredient.data.id == "egg" and self.ingredient == null
+func can_place(ing: Ingredient) -> bool:
+	return ing.data.id == "egg" and self.ingredient == null
 
 # override for grabbing spoon
 func _input(event: InputEvent) -> void:

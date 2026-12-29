@@ -9,10 +9,10 @@ func _ready():
 	super()
 	placed.connect(_trash)
 
-func can_place(ingredient: Ingredient) -> bool:
-	if ingredient is Butter:
+func can_place(ing: Ingredient) -> bool:
+	if ing is Butter:
 		return false
-	return super(ingredient)
+	return super(ing)
 
 func _trash():
 	if content > capacity:

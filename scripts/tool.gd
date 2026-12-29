@@ -9,7 +9,7 @@ var _toolzone: ToolZone
 var _doing: bool # lock x and allow up and down movement
 var _done: bool # hit bottom and are going back up
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	global_position = get_global_mouse_position()
 	var areas = get_overlapping_areas()
 	for a in areas:

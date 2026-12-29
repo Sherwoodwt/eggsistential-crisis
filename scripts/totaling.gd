@@ -51,7 +51,8 @@ func _ready():
 				color = Color.YELLOW
 				life.do_damage(1)
 		var item = items[items.find_custom(func(i): return i._ingredient.id == goal.id)]
-		attempt_copy.pop_at(best) if best >= 0 else null
+		if best >= 0:
+			attempt_copy.pop_at(best)
 		total_bump.global_position.y = item.global_position.y
 		audio.play()
 		# get hurt or not

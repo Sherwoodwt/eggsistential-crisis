@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bbiey0godthw7" path="res://scenes/counter.tscn" id="7_m2k7s"]
 [ext_resource type="Script" uid="uid://bkh3pltca8hmv" path="res://scripts/tickets/ticket_generator.gd" id="8_ppkft"]
 [ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/tickets/ticket.tscn" id="9_gsl5m"]
-[ext_resource type="Resource" uid="uid://d0i6ckdnahby5" path="res://scenes/resources/Toppings.tres" id="10_f56yk"]
+[ext_resource type="Resource" uid="uid://d0i6ckdnahby5" path="res://scenes/resources/toppings.tres" id="10_f56yk"]
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="20_n5f0a"]
 [ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/cheese.tscn" id="21_dtwf3"]
 [ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="21_w02cq"]

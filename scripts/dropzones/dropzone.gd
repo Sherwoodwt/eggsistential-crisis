@@ -50,15 +50,15 @@ func _on_mouse_exited():
 		currently_held.show()
 		hover_animation.hide()
 
-func can_place(ingredient: Ingredient) -> bool:
+func can_place(_ing: Ingredient) -> bool:
 	return true
 
 func has_ingredient() -> bool:
 	return ingredient != null
 
-func set_ingredient(ingredient: Ingredient):
-	self.ingredient = ingredient
-	ingredient.dropzone = self
+func set_ingredient(ing: Ingredient):
+	self.ingredient = ing
+	ing.dropzone = self
 	#audio.play()
 
 # Determines if the point overlaps with a dropzone, used for placing
@@ -73,11 +73,11 @@ func point_overlap(point: Vector2) -> Array[Dropzone]:
 		.filter(func(r): return r["collider"] is Dropzone) \
 		.map(func(r): return r["collider"] as Dropzone)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if dragging:
 		ingredient.global_position = get_global_mouse_position()
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if disabled: return
 	if Input.is_action_just_pressed("click") and entered and grabbable and not dragging and has_ingredient():
 		get_viewport().set_input_as_handled()
@@ -118,11 +118,11 @@ func handle_release():
 		dropped.emit()
 		SignalBus.ingredient_dropped.emit()
 
-func place_ingredient(ingredient: Ingredient):
-	if not ingredient: return
-	ingredient.reparent(self)
-	#ingredient.scale = self.scale
-	ingredient.global_position = self.global_position
-	self.set_ingredient(ingredient)
+func place_ingredient(ing: Ingredient):
+	if not ing: return
+	ing.reparent(self)
+	#ing.scale = self.scale
+	ing.global_position = self.global_position
+	self.set_ingredient(ing)
 	self.placed.emit()
 	SignalBus.ingredient_dropped.emit()

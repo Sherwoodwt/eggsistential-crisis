@@ -47,7 +47,7 @@ func _ready():
 	if sandwich:
 		set_sandwich(sandwich)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if for_order:
 		progress.value = timer.time_left
 
@@ -77,16 +77,16 @@ func set_time_multiplier(multiplier: float):
 	progress.max_value = max_time
 	timer.start(max_time * ratio)
 
-func set_sandwich(sandwich: Array[IngredientData]):
-	for i in range(sandwich.size()):
+func set_sandwich(sando: Array[IngredientData]):
+	for i in range(sando.size()):
 		var already_included := false
 		for ticket_item: TicketItem in items.get_children(): # increment if already exists
-			if ticket_item._ingredient.id == sandwich[i].id:
+			if ticket_item._ingredient.id == sando[i].id:
 				ticket_item._handle_click()
 				already_included = true
 		if not already_included:
 			var item := ticket_item_scene.instantiate() as TicketItem
-			item._ingredient = sandwich[i]
+			item._ingredient = sando[i]
 			items.add_child(item)
 
 # used for ingredient list

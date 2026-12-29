@@ -21,9 +21,9 @@ func _ready():
 	sprite.texture = closed_sprite
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
-	SignalBus.ingredient_used.connect(_check_empties)
-	SignalBus.ingredient_refilled.connect(_check_empties)
-	SignalBus.inventory_purchased.connect(_handle_purchase)
+	SignalBus.ingredient_used.connect(func(_i): _check_empties())
+	SignalBus.ingredient_refilled.connect(func(_i): _check_empties())
+	SignalBus.inventory_purchased.connect(func(_i): _check_empties())
 
 func _on_mouse_entered() -> void:
 	entered = true
@@ -35,19 +35,14 @@ func _on_mouse_exited() -> void:
 	if not opened:
 		sprite.texture = closed_sprite
 
-func _check_empties(c: IngredientContainer):
+func _check_empties():
 	for item in _items:
 		if item.container.amount == 0:
 			highlight.show()
 			return
 	highlight.hide()
 
-func _handle_purchase(_a: int):
-	for container in _items \
-		.map(func(i): return i.container):
-		_check_empties(container)
-
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if entered and Input.is_action_just_pressed("click"):
 		opened = true
 		sprite.texture = open_sprite

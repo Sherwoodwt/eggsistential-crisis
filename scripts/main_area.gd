@@ -18,9 +18,9 @@ func _ready():
 	check_box.toggled.connect(_handle_toggle_tooltips)
 	Globals.reputation = ui_reputation.max_value
 	SignalBus.sale_made.connect(_refresh)
-	SignalBus.customer_expired.connect(_handle_expire)
-	SignalBus.ticket_expired.connect(func(t): _handle_expire())
-	SignalBus.inventory_purchased.connect(_handle_purchase)
+	SignalBus.customer_expired.connect(func(_c): _handle_expire())
+	SignalBus.ticket_expired.connect(func(_t): _handle_expire())
+	SignalBus.inventory_purchased.connect(func(_a): _handle_purchase())
 
 func _refresh(ticket: Ticket):
 	Globals.served_count += 1
@@ -30,7 +30,7 @@ func _refresh(ticket: Ticket):
 	if score >= 2:
 		_change_reputation(1)
 	else:
-		_change_reputation((score - 1) * .5)
+		_change_reputation(floor((score - 1) * .5))
 
 func _handle_toggle_tooltips(on: bool):
 	var nodes: Array[HoverShow]
@@ -43,7 +43,7 @@ func _handle_expire():
 	audio.play()
 	_change_reputation(-4)
 
-func _handle_purchase(amount: float):
+func _handle_purchase():
 	audio.stream = purchase_sound
 	audio.play()
 	money_bump.trigger_bump()

@@ -7,14 +7,14 @@ extends Dropzone
 func _ready():
 	super()
 	placed.connect(_on_placed)
-	moved.connect(func(d): _on_moved())
+	moved.connect(func(_d): _on_moved())
 	dropped.connect(_on_dropped)
 	SignalBus.ticket_highlighted.connect(_on_highlight)
 	SignalBus.ticket_unhighlighted.connect(_on_unhighlight)
 	SignalBus.send_ticket.connect(_ticket_sent)
 
-func can_place(ingredient: Ingredient) -> bool:
-	return ingredient is Bread and self.ingredient == null
+func can_place(ing: Ingredient) -> bool:
+	return ing is Bread and self.ingredient == null
 
 func _on_placed():
 	var bread = self.ingredient as Bread

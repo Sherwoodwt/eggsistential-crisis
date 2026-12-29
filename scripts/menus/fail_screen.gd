@@ -9,7 +9,7 @@ func _ready():
 	button.disabled = true
 	SignalBus.lose.connect(_open)
 	button.pressed.connect(_close)
-	name_edit.text_changed.connect(func(t): _on_update())
+	name_edit.text_changed.connect(func(_t): _on_update())
 
 func _open():
 	show()

@@ -13,7 +13,7 @@ func _ready():
 	super()
 	container = get_parent() as IngredientContainer
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not container:
 		return
 	if visible:

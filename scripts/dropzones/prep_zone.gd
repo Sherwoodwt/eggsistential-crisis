@@ -9,9 +9,9 @@ func can_place(ing: Ingredient) -> bool:
 		return !ing.data.is_sauce
 	return ingredient is Bread and ing is not Bread
 
-func set_ingredient(ingredient: Ingredient):
+func set_ingredient(ing: Ingredient):
 	if self.ingredient is Bread:
-		(self.ingredient as Bread).add_ingredient(ingredient)
+		(self.ingredient as Bread).add_ingredient(ing)
 	else:
 		audio.play()
 		self.ingredient = ingredient
@@ -34,7 +34,7 @@ func _on_mouse_exited():
 func _ready():
 	super()
 	placed.connect(_on_placed)
-	moved.connect(func(d): _on_moved())
+	moved.connect(func(_d): _on_moved())
 
 func _on_placed():
 	if self.ingredient is Bread:

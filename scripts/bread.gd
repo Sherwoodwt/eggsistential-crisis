@@ -26,7 +26,7 @@ func cook(cook_method: String):
 		var i = ing.data.cook_methods.find_custom(func(c): return c.cooker == "bread")
 		if i >= 0:
 			ing.cook("bread")
-			ing.done_cookin.connect(func(i): add_ingredient(i))
+			ing.done_cookin.connect(func(r): add_ingredient(r))
 
 func stop_cookin():
 	super()

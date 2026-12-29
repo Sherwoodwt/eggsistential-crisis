@@ -15,16 +15,16 @@ func _ready():
 	super()
 	moved.connect(_on_moved)
 
-func can_place(ingredient: Ingredient) -> bool:
+func can_place(_ing: Ingredient) -> bool:
 	return false
 
-func place_ingredient(ingredient: Ingredient):
-	if ingredient != self.ingredient:
-		_original_scale = ingredient.global_scale
-	super(ingredient)
-	ingredient.sprite.global_scale = 2.5 * _original_scale
+func place_ingredient(ing: Ingredient):
+	if ing != self.ingredient:
+		_original_scale = ing.global_scale
+	super(ing)
+	ing.sprite.global_scale = 2.5 * _original_scale
 	disabled = true
-	if _knife and not ingredient.data.cook_methods.any(func(c): return c.cooker == _knife.id):
+	if _knife and not ing.data.cook_methods.any(func(c): return c.cooker == _knife.id):
 		audio.play()
 		container.refill()
 		SignalBus.ingredient_refilled.emit(container)

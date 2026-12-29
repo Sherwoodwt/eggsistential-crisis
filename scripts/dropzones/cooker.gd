@@ -29,7 +29,7 @@ func _on_ingredient_grabbed(ing: Ingredient):
 func _ready():
 	super()
 	grabbed.connect(_on_grabbed)
-	moved.connect(_on_moved)
+	moved.connect(func(_p): _on_moved())
 	dropped.connect(_on_dropped)
 	butter_squares.butter_removed.connect(func(): if ingredient: set_ingredient(ingredient))
 
@@ -46,12 +46,12 @@ func _on_grabbed():
 	progress.visible = false
 	smoke.emitting = false
 
-func _on_moved(previous: Dropzone):
+func _on_moved():
 	_reset_connection(ingredient.done_cookin)
 	ingredient = null
 	butter_squares.remove_butter()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if ingredient and ingredient.cooking:
 		progress.visible = true
 		progress.value = ingredient.timer.wait_time - ingredient.timer.time_left

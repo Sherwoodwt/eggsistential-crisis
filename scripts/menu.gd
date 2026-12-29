@@ -1,7 +1,7 @@
 class_name Menu
 extends Area2D
 
-@onready var path: String = "res://scenes/food/"
+@onready var food_dir: String = "res://scenes/food/"
 @onready var highlight_menu: Control = $HighlightMenu
 @onready var grid_container: GridContainer = $HighlightMenu/Ticket/MarginContainer/ScrollContainer/GridContainer
 @onready var tooltip_ingredient: TooltipIngredient = $TooltipIngredient
@@ -12,9 +12,9 @@ var ingredient_icons: Array[Control]
 
 func _ready():
 	ingredient_icons = []
-	_load_dir(path)
+	_load_dir(food_dir)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not highlight_menu.visible and tooltip_ingredient.visible:
 		tooltip_ingredient.hide()
 
