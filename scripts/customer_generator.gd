@@ -29,7 +29,6 @@ func _ready():
 	timer.start()
 	timer.timeout.connect(_handle_end_day)
 	make_customer() # first one
-	_random_timer()
 	# after end day need to check all these
 	SignalBus.customer_expired.connect(func(_c): _check_for_new_day())
 	SignalBus.ticket_expired.connect(func(_t): _check_for_new_day())
@@ -64,12 +63,15 @@ func _handle_end_day():
 func _check_for_new_day():
 	if timer.is_stopped() and not tickets.has_tickets() and window.line.size() == 0:
 		day += 1
-		# TODO: Add UI for day, and either signal trigger or reference here to trigger bump
 		cur_time_in_day = min(cur_time_in_day + time_in_day_inc, MAX_TIME_IN_DAY)
 		timer.wait_time = cur_time_in_day
+		tickets.pause_streak(true)
 		SignalBus.new_day.emit(day)
+		await get_tree().create_timer(2).timeout
+		tickets.pause_streak(false)
+		# make first customer of the day
 		timer.start()
-		_random_timer()
+		make_customer()
 
 func _random_timer():
 	var time_range = current_time_range()

@@ -42,9 +42,10 @@
 
 [resource]
 script = ExtResource("8_c7pss")
-breads = Array[ExtResource("9_q53cu")]([ExtResource("10_ekkdg"), ExtResource("11_q0bav"), ExtResource("12_6tu22"), ExtResource("13_nctdl"), ExtResource("14_gxmtw"), ExtResource("15_63n0q"), ExtResource("16_llsuo"), ExtResource("17_v73c7")])
-sauces = Array[ExtResource("24_ybcnd")]([ExtResource("27_q0bav"), ExtResource("28_6tu22")])
-eggs = Array[ExtResource("24_ybcnd")]([ExtResource("25_v73c7"), ExtResource("26_ybcnd"), ExtResource("27_owef3"), ExtResource("28_3urlm"), ExtResource("29_q2fcc"), ExtResource("30_fffs4")])
-toppings = Array[ExtResource("24_ybcnd")]([ExtResource("56_135o0"), ExtResource("57_oklnh"), ExtResource("58_s7efr"), ExtResource("59_64rc5"), ExtResource("60_iyhbp"), ExtResource("61_k62ka"), ExtResource("62_sp2hd"), ExtResource("63_s0pfr"), ExtResource("64_247ey"), ExtResource("65_l567o"), ExtResource("66_ckgvb"), ExtResource("67_o2j3o")])
+breads = Array[ExtResource("9_q53cu")]([ExtResource("10_ekkdg"), ExtResource("13_nctdl"), ExtResource("16_llsuo")])
+eggs = Array[ExtResource("24_ybcnd")]([ExtResource("25_v73c7")])
+toppings = Array[ExtResource("24_ybcnd")]([ExtResource("56_135o0"), ExtResource("58_s7efr"), ExtResource("60_iyhbp"), ExtResource("62_sp2hd"), ExtResource("27_q0bav")])
+remaining_ingredient_pool = Array[ExtResource("24_ybcnd")]([ExtResource("26_ybcnd"), ExtResource("28_3urlm"), ExtResource("64_247ey"), ExtResource("66_ckgvb"), ExtResource("67_o2j3o"), ExtResource("28_6tu22")])
+similar_ingredient_pool = Array[ExtResource("24_ybcnd")]([ExtResource("14_gxmtw"), ExtResource("15_63n0q"), ExtResource("12_6tu22"), ExtResource("11_q0bav"), ExtResource("17_v73c7"), ExtResource("27_owef3"), ExtResource("29_q2fcc"), ExtResource("30_fffs4"), ExtResource("61_k62ka"), ExtResource("59_64rc5"), ExtResource("57_oklnh"), ExtResource("63_s0pfr"), ExtResource("65_l567o")])
 stock = Array[ExtResource("24_ybcnd")]([ExtResource("10_ekkdg"), ExtResource("13_nctdl"), ExtResource("16_llsuo"), ExtResource("36_s7efr"), ExtResource("37_64rc5"), ExtResource("60_iyhbp"), ExtResource("39_247ey"), ExtResource("40_l567o"), ExtResource("41_ckgvb"), ExtResource("42_o2j3o"), ExtResource("43_0jf8k"), ExtResource("44_w2cru"), ExtResource("27_q0bav"), ExtResource("28_6tu22")])
 metadata/_custom_type_script = "uid://bhkki7l3h3npl"

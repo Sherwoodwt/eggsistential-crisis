@@ -43,6 +43,7 @@ cook_methods = Array[ExtResource("1_e3h7f")]([SubResource("Resource_l64r8"), Sub
 id = "egg"
 label = "Egg"
 full_name = "Raw Egg"
+is_egg = true
 base_price = 2.0
 cost = 0.5
 refill_amount = 12

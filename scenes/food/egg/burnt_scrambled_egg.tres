@@ -19,6 +19,7 @@ cook_methods = Array[ExtResource("1_5hwh8")]([SubResource("Resource_uyc1d")])
 id = "burnt_scrambled_egg"
 label = "Egg Scrm Brnt"
 full_name = "Burnt Scrambled Egg"
+is_egg = true
 is_stuck = true
 base_price = 2.0
 hover_sprite = ExtResource("4_187t7")

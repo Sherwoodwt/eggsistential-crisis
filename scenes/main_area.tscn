@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://bhpq88fh21aw7" path="res://sprites/hourglass_3.png" id="12_f3iw8"]
 [ext_resource type="Texture2D" uid="uid://qym2v3rmdy2d" path="res://sprites/hourglass_4.png" id="13_qmdoa"]
 [ext_resource type="Texture2D" uid="uid://foxrwjl7c1k2" path="res://sprites/hourglass_5.png" id="14_7dsve"]
+[ext_resource type="AudioStream" uid="uid://bbk86ivt3drxm" path="res://sounds/countdown.wav" id="15_j22dk"]
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="20_n5f0a"]
 [ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/cheese.tscn" id="21_dtwf3"]
 [ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="21_w02cq"]
@@ -271,11 +272,15 @@ offset_right = 20.0
 offset_bottom = 32.0
 texture = ExtResource("8_ttyhf")
 script = ExtResource("9_4bl4f")
+time_up_noise = ExtResource("15_j22dk")
+day_end_noise = ExtResource("4_16ywg")
 customer_generator = NodePath("../../../CustomerGenerator")
 textures = Array[Texture2D]([ExtResource("8_ttyhf"), ExtResource("10_il3ft"), ExtResource("11_j22dk"), ExtResource("12_f3iw8"), ExtResource("13_qmdoa"), ExtResource("14_7dsve")])
 pivot = NodePath("..")
 
 [node name="FlipTimer" type="Timer" parent="UI/Bump4/Hourglass" unique_id=1188624793]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="UI/Bump4/Hourglass" unique_id=460575539]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1309884900]
 stream = ExtResource("2_w1l53")
@@ -1091,7 +1096,8 @@ script = ExtResource("33_1lii2")
 window = NodePath("../CustomerWindow")
 tickets = NodePath("../TicketGenerator")
 cur_time_in_day = 10.0
-calmest_time_range = Vector2(17, 27)
+time_in_day_inc = 10.0
+calmest_time_range = Vector2(14, 19)
 busiest_time_range = Vector2(8, 13)
 customers = Array[ExtResource("65_imbu8")]([ExtResource("66_6mohm"), ExtResource("67_n5f0a"), ExtResource("68_w02cq"), ExtResource("69_n343i"), ExtResource("70_qp8qj"), ExtResource("71_4khfn"), ExtResource("72_rbfrq"), ExtResource("73_ttyhf"), ExtResource("74_4bl4f"), ExtResource("75_jc0yn")])
 

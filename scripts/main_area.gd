@@ -11,7 +11,7 @@ extends Node
 @onready var ui_score_debug: Label = $UI/DEBUG/Score_DEBUG
 @onready var day_length: Label = $UI/DEBUG/day_length
 @onready var business: Label = $UI/DEBUG/business
-@onready var range: Label = $UI/DEBUG/range
+@onready var ui_range: Label = $UI/DEBUG/range
 
 @export var game_lost_sound: AudioStream
 @export var fail_sound: AudioStream
@@ -35,7 +35,7 @@ func _refresh():
 	day_length.text = "day length: %f" % customer_generator.cur_time_in_day
 	business.text = "business: %f" % customer_generator.business
 	var r = customer_generator.current_time_range()
-	range.text = "range: [%f, %f]" % [r.x, r.y]
+	ui_range.text = "range: [%f, %f]" % [r.x, r.y]
 	
 
 func _handle_sale(ticket: Ticket):
