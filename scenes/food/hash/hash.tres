@@ -32,6 +32,7 @@ id = "hash"
 label = "Hash"
 full_name = "Hash"
 is_edible = true
+is_removable = true
 base_price = 1.0
 hover_sprite = ExtResource("6_j0epg")
 placed_sprite = ExtResource("6_j0epg")

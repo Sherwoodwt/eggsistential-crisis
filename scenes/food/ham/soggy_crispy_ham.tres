@@ -31,6 +31,7 @@ id = "soggy_crispy_ham"
 label = "Ham Crsp Sog"
 full_name = "Soggy Crispy Ham"
 is_edible = true
+is_removable = true
 base_price = 2.0
 hover_sprite = ExtResource("4_fj2t8")
 placed_sprite = ExtResource("4_fj2t8")

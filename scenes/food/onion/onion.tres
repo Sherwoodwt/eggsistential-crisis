@@ -35,6 +35,7 @@ id = "onion"
 label = "Onion"
 full_name = "Onion"
 is_edible = true
+is_removable = true
 base_price = 0.5
 refill_amount = 6
 hover_sprite = ExtResource("8_5qe4h")

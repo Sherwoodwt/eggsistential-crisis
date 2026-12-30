@@ -41,6 +41,7 @@ label = "Egg Frd"
 full_name = "Fried Egg"
 is_edible = true
 is_egg = true
+is_removable = true
 base_price = 2.0
 hover_sprite = ExtResource("6_qh0rd")
 placed_sprite = ExtResource("6_qh0rd")

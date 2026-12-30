@@ -8,6 +8,7 @@ extends Resource
 @export var is_edible: bool
 @export var is_sauce: bool
 @export var is_egg: bool
+@export var is_removable: bool # can be removed from a sandwich
 @export var is_stuck: bool # if stuck, can't be moved
 @export var base_price: float # amount you sell it for
 @export var cost: float # amount you pay for one of it to restock

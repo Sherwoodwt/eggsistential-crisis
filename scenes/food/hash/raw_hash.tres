@@ -35,6 +35,7 @@ cook_methods = Array[ExtResource("1_ekd04")]([SubResource("Resource_ko6j2"), Sub
 id = "raw_hash"
 label = "Hash Raw"
 full_name = "Raw Hash"
+is_removable = true
 base_price = 1.0
 cost = 0.2
 refill_amount = 6

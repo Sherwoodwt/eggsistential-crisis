@@ -31,6 +31,7 @@ id = "crispy_hash"
 label = "Hash Crsp"
 full_name = "Crispy Hash"
 is_edible = true
+is_removable = true
 base_price = 1.0
 hover_sprite = ExtResource("4_0xodp")
 placed_sprite = ExtResource("4_0xodp")

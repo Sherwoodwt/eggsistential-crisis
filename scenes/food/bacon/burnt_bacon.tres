@@ -19,6 +19,7 @@ cook_methods = Array[ExtResource("1_d4tqw")]([SubResource("Resource_2fbtf")])
 id = "burnt_bacon"
 label = "Bacon Brnt"
 full_name = "Burnt Bacon"
+is_removable = true
 is_stuck = true
 base_price = 2.0
 hover_sprite = ExtResource("4_ldvo7")

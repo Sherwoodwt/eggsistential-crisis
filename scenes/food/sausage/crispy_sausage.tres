@@ -31,6 +31,7 @@ id = "crispy_sausage"
 label = "Saus Crsp"
 full_name = "Crispy Sausage"
 is_edible = true
+is_removable = true
 base_price = 2.0
 hover_sprite = ExtResource("4_mmgp7")
 placed_sprite = ExtResource("4_mmgp7")

@@ -31,6 +31,7 @@ id = "crispy_onion"
 label = "Onion Crsp"
 full_name = "Crispy Onion"
 is_edible = true
+is_removable = true
 base_price = 0.5
 hover_sprite = ExtResource("4_dkbok")
 placed_sprite = ExtResource("4_dkbok")

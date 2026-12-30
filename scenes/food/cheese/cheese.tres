@@ -43,6 +43,7 @@ id = "cheese"
 label = "Cheese"
 full_name = "Cheese"
 is_edible = true
+is_removable = true
 base_price = 0.5
 refill_amount = 6
 hover_sprite = ExtResource("8_lctrt")
