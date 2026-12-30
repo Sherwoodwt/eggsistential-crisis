@@ -18,8 +18,9 @@ func call_customer(ticket: Ticket):
 	add_child(GuiLogger.print("Order up!"))
 	audio.play()
 	approaching.append(ticket)
-	get_tree().create_timer(randf_range(MIN_TIME, MAX_TIME)).timeout\
-		.connect(func(): approach_counter(ticket))
+	#get_tree().create_timer(randf_range(MIN_TIME, MAX_TIME)).timeout\
+		#.connect(func(): approach_counter(ticket))
+	approach_counter(ticket)
 
 func approach_counter(ticket: Ticket):
 	approaching.remove_at(approaching.find(ticket))

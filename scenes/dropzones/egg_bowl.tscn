@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bb7rxts0j2pfw" path="res://sprites/bowl_stir5.png" id="8_anw2p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n7fkb"]
-size = Vector2(90, 90)
+size = Vector2(90, 60)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ci120"]
 load_path = "res://.godot/imported/fried_egg.png-3ab098abf8f03f5de551dcdaa8ba54ff.ctex"
@@ -32,6 +32,7 @@ full_bowl_sprite = ExtResource("5_kogu8")
 id = "egg_bowl"
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1170215392]
+position = Vector2(0, 7.25)
 shape = SubResource("RectangleShape2D_n7fkb")
 
 [node name="Highlight" parent="." index="1" unique_id=624597074]

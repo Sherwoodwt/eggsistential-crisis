@@ -73,3 +73,9 @@ func _abandon_line():
 		if line.size() == 0:
 			timer.stop()
 	_refresh()
+
+func clear_line():
+	if line.size():
+		var front = line[0]
+		line.clear()
+		line.append(front)

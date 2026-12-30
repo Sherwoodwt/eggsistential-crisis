@@ -32,6 +32,7 @@ func _ready():
 	SignalBus.sale_made.connect(_handle_sale)
 	SignalBus.ticket_expired.connect(_handle_expired)
 	SignalBus.customer_expired.connect(func(_c): _handle_customer_expired())
+	SignalBus.new_day.connect(_increment_difficulty)
 
 func _physics_process(_delta: float) -> void:
 	if _paused:
@@ -108,14 +109,23 @@ func _update_streak():
 	bonus = 1 + (streak_amount * STREAK_MULTIPLIER)
 	streak_amount_label.text = "Streak: %d" % streak_amount
 	streak_mult_label.text = "X %.1f" % bonus
-	streak_progress.value = streak_progress.max_value
+	if streak_progress.value <= 0:
+		streak_progress.value = streak_progress.max_value
 	deplete_amount = STREAK_DEPLETE - (.01 * tickets.size())
+
+func _increment_difficulty(day: int):
+	# TODO: This is where the lists will update to add similar ingredient from pool or
+	# add new ingredient/increase topping_cap
+	pass
 
 func pause_streak(paused: bool):
 	_paused = paused
 
 func has_room() -> bool:
 	return tickets.size() < MAX_TICKETS
+
+func has_tickets() -> bool:
+	return tickets.size() > 0
 
 func remove_ticket(ticket: Ticket):
 	var i = tickets.find(ticket)

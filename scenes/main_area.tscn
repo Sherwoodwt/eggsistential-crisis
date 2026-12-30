@@ -8,12 +8,18 @@
 [ext_resource type="PackedScene" uid="uid://bqn7u1u5nqp5f" path="res://scenes/menus/pause_menu.tscn" id="4_rfkww"]
 [ext_resource type="Script" uid="uid://c0woveat4ed5d" path="res://scripts/utils/bump.gd" id="4_y8gw5"]
 [ext_resource type="Texture2D" uid="uid://c3qs5s5fnedhu" path="res://sprites/full_rating_horizontal.png" id="5_ggshf"]
-[ext_resource type="Script" uid="uid://sc7rh1edocvu" path="res://scripts/day_manager.gd" id="5_n343i"]
 [ext_resource type="PackedScene" uid="uid://cps5phybvh0hl" path="res://scenes/order_window.tscn" id="6_ggshf"]
 [ext_resource type="PackedScene" uid="uid://bbiey0godthw7" path="res://scenes/counter.tscn" id="7_m2k7s"]
 [ext_resource type="Script" uid="uid://bkh3pltca8hmv" path="res://scripts/tickets/ticket_generator.gd" id="8_ppkft"]
+[ext_resource type="Texture2D" uid="uid://cp03hskpap0ym" path="res://sprites/hourglass_0.png" id="8_ttyhf"]
+[ext_resource type="Script" uid="uid://cig0g8c5gonyg" path="res://scripts/hourglass.gd" id="9_4bl4f"]
 [ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/tickets/ticket.tscn" id="9_gsl5m"]
 [ext_resource type="Resource" uid="uid://d0i6ckdnahby5" path="res://scenes/resources/toppings.tres" id="10_f56yk"]
+[ext_resource type="Texture2D" uid="uid://pbkf8wo0ntk" path="res://sprites/hourglass_1.png" id="10_il3ft"]
+[ext_resource type="Texture2D" uid="uid://j3wn5iwjfqwh" path="res://sprites/hourglass_2.png" id="11_j22dk"]
+[ext_resource type="Texture2D" uid="uid://bhpq88fh21aw7" path="res://sprites/hourglass_3.png" id="12_f3iw8"]
+[ext_resource type="Texture2D" uid="uid://qym2v3rmdy2d" path="res://sprites/hourglass_4.png" id="13_qmdoa"]
+[ext_resource type="Texture2D" uid="uid://foxrwjl7c1k2" path="res://sprites/hourglass_5.png" id="14_7dsve"]
 [ext_resource type="PackedScene" uid="uid://crao1uw0nkyg4" path="res://scenes/ingredient.tscn" id="20_n5f0a"]
 [ext_resource type="PackedScene" uid="uid://b1sveluvvrxbe" path="res://scenes/cheese.tscn" id="21_dtwf3"]
 [ext_resource type="Resource" uid="uid://blo6kjr2ti3vv" path="res://scenes/food/bagel/bagel.tres" id="21_w02cq"]
@@ -117,11 +123,12 @@ size = Vector2(168, 42)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8rkis"]
 size = Vector2(64, 40)
 
-[node name="MainArea" type="Node2D" unique_id=1126588430]
+[node name="MainArea" type="Node2D" unique_id=1126588430 node_paths=PackedStringArray("customer_generator")]
 script = ExtResource("1_ws57a")
 game_lost_sound = ExtResource("2_m2k7s")
 fail_sound = ExtResource("2_w1l53")
 purchase_sound = ExtResource("4_16ywg")
+customer_generator = NodePath("CustomerGenerator")
 metadata/_edit_horizontal_guides_ = [-36.0]
 
 [node name="UI" type="Control" parent="." unique_id=2044118573]
@@ -172,7 +179,12 @@ offset_bottom = 23.0
 text = "$0"
 horizontal_alignment = 2
 
-[node name="Score_DEBUG" type="Label" parent="UI" unique_id=256397573]
+[node name="DEBUG" type="Control" parent="UI" unique_id=1330517194]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Score_DEBUG" type="Label" parent="UI/DEBUG" unique_id=256397573]
 visible = false
 layout_mode = 0
 offset_left = 1023.0
@@ -182,6 +194,36 @@ offset_bottom = 123.0
 text = "SCORE: 0123
 "
 horizontal_alignment = 2
+
+[node name="day_length" type="Label" parent="UI/DEBUG" unique_id=358168599]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 91.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 2
+text = "day length: "
+
+[node name="business" type="Label" parent="UI/DEBUG" unique_id=829689756]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 21.0
+offset_right = 92.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 2
+text = "business: "
+
+[node name="range" type="Label" parent="UI/DEBUG" unique_id=52753717]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 57.0
+offset_right = 92.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 2
+text = "timer: "
 
 [node name="Reputation" type="TextureProgressBar" parent="UI" unique_id=484231487]
 layout_mode = 1
@@ -199,10 +241,41 @@ value = 10.0
 texture_under = ExtResource("4_lcc8y")
 texture_progress = ExtResource("5_ggshf")
 
-[node name="DayManager" type="Node2D" parent="." unique_id=1886334942]
-script = ExtResource("5_n343i")
+[node name="Bump3" type="Control" parent="UI" unique_id=1079141565]
+anchors_preset = 0
+offset_left = 576.0
+offset_right = 576.0
+script = ExtResource("4_y8gw5")
+metadata/_custom_type_script = "uid://c0woveat4ed5d"
 
-[node name="Timer" type="Timer" parent="DayManager" unique_id=1521119548]
+[node name="Label" type="Label" parent="UI/Bump3" unique_id=720012951]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "DAYS: X"
+
+[node name="Bump4" type="Control" parent="UI" unique_id=820026897]
+anchors_preset = 0
+offset_left = 556.0
+offset_top = 34.0
+offset_right = 556.0
+offset_bottom = 34.0
+script = ExtResource("4_y8gw5")
+metadata/_custom_type_script = "uid://c0woveat4ed5d"
+
+[node name="Hourglass" type="TextureRect" parent="UI/Bump4" unique_id=1318856834 node_paths=PackedStringArray("customer_generator", "pivot")]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = 32.0
+texture = ExtResource("8_ttyhf")
+script = ExtResource("9_4bl4f")
+customer_generator = NodePath("../../../CustomerGenerator")
+textures = Array[Texture2D]([ExtResource("8_ttyhf"), ExtResource("10_il3ft"), ExtResource("11_j22dk"), ExtResource("12_f3iw8"), ExtResource("13_qmdoa"), ExtResource("14_7dsve")])
+pivot = NodePath("..")
+
+[node name="FlipTimer" type="Timer" parent="UI/Bump4/Hourglass" unique_id=1188624793]
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1309884900]
 stream = ExtResource("2_w1l53")
@@ -292,7 +365,7 @@ alignment = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Bread1" parent="." unique_id=1394619472 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
-position = Vector2(-385, 99)
+position = Vector2(-475, 99)
 ingredient_scene = ExtResource("53_ttyhf")
 data = ExtResource("21_w02cq")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -311,7 +384,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="Bread2" parent="." unique_id=1638330012 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
-position = Vector2(-385, 147)
+position = Vector2(-475, 147)
 ingredient_scene = ExtResource("53_ttyhf")
 data = ExtResource("23_w02cq")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -330,7 +403,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="Bread3" parent="." unique_id=904751094 node_paths=PackedStringArray("tooltip") instance=ExtResource("27_3d88f")]
-position = Vector2(-385, 195)
+position = Vector2(-475, 195)
 ingredient_scene = ExtResource("24_qp8qj")
 data = ExtResource("24_n343i")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -416,12 +489,19 @@ texture = SubResource("CanvasTexture_x0db1")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Countertop" unique_id=44269398]
 modulate = Color(0.34407577, 0.34407574, 0.34407574, 1)
-position = Vector2(-118.000015, -1.1324883e-06)
-scale = Vector2(145.99998, 180.00002)
+position = Vector2(-162.50002, -1.1324883e-06)
+scale = Vector2(56.999985, 180.00002)
+texture = SubResource("CanvasTexture_x0db1")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Countertop" unique_id=1440285797]
+modulate = Color(0.34407577, 0.34407574, 0.34407574, 1)
+position = Vector2(0.7499962, -1.1324883e-06)
+scale = Vector2(90.50004, 180.00002)
 texture = SubResource("CanvasTexture_x0db1")
 
 [node name="EggCarton" parent="." unique_id=1624508887 node_paths=PackedStringArray("tooltip") instance=ExtResource("26_m2k7s")]
-position = Vector2(-475, 99)
+z_index = 2
+position = Vector2(-385, 56)
 ingredient_scene = ExtResource("20_n5f0a")
 data = ExtResource("29_ttyhf")
 tooltip = NodePath("HoverShow/TooltipIngredientContainer")
@@ -440,7 +520,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="EggBowl" parent="." unique_id=831779814 instance=ExtResource("30_e5qi5")]
-position = Vector2(-475, 189)
+position = Vector2(-385, 123)
 
 [node name="HoverShow2" parent="EggBowl" unique_id=614992545 node_paths=PackedStringArray("area") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
 visible = false
@@ -614,7 +694,7 @@ layout_mode = 0
 container = NodePath("../..")
 
 [node name="ButterContainer" parent="." unique_id=1206972042 instance=ExtResource("42_iw6wy")]
-position = Vector2(-548, 202)
+position = Vector2(-369, 203)
 data = ExtResource("45_s7o8j")
 
 [node name="HoverShow" parent="ButterContainer" unique_id=1665678090 node_paths=PackedStringArray("area", "persistent_children") groups=["tooltip_hovers"] instance=ExtResource("37_ffiuj")]
@@ -979,7 +1059,7 @@ title = "Trash:"
 text = "Throw away burnt ingredients and bad sandwiches."
 
 [node name="SpautlaZone" parent="." unique_id=1664975067 instance=ExtResource("41_jfjvf")]
-position = Vector2(-385, 216)
+position = Vector2(-429, 220)
 _item_scene = ExtResource("44_hn3sa")
 texture = ExtResource("45_lhjoq")
 
@@ -1005,10 +1085,12 @@ visible = false
 z_index = 1
 position = Vector2(-485, -5)
 
-[node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632 node_paths=PackedStringArray("day_manager")]
+[node name="CustomerGenerator" type="Node2D" parent="." unique_id=1667417632 node_paths=PackedStringArray("window", "tickets")]
 position = Vector2(0, 81)
 script = ExtResource("33_1lii2")
-day_manager = NodePath("../DayManager")
+window = NodePath("../CustomerWindow")
+tickets = NodePath("../TicketGenerator")
+cur_time_in_day = 10.0
 calmest_time_range = Vector2(17, 27)
 busiest_time_range = Vector2(8, 13)
 customers = Array[ExtResource("65_imbu8")]([ExtResource("66_6mohm"), ExtResource("67_n5f0a"), ExtResource("68_w02cq"), ExtResource("69_n343i"), ExtResource("70_qp8qj"), ExtResource("71_4khfn"), ExtResource("72_rbfrq"), ExtResource("73_ttyhf"), ExtResource("74_4bl4f"), ExtResource("75_jc0yn")])
