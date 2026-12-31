@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bxr8gm7vogbyn" path="res://scenes/tickets/ticket.tscn" id="3_7qnf8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_071lp"]
-size = Vector2(41.92, 41.92)
+size = Vector2(41.92, 64)
 
 [node name="CounterSection" unique_id=1394619472 instance=ExtResource("1_071lp")]
 script = ExtResource("2_x6nun")

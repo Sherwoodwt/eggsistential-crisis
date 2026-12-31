@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c7pnm61nb7iga"]
+
+[ext_resource type="Texture2D" uid="uid://bowvo5an1dlwy" path="res://sprites/egg_icon.png" id="1_jvsrd"]
+[ext_resource type="PackedScene" uid="uid://clhubol321wva" path="res://scenes/hover_show.tscn" id="2_op77o"]
+[ext_resource type="PackedScene" uid="uid://7hq3ko577vj5" path="res://scenes/tooltips/tooltip.tscn" id="3_8rlof"]
+
+[node name="EggIcon" type="TextureRect" unique_id=1355613588]
+mouse_filter = 0
+texture = ExtResource("1_jvsrd")
+
+[node name="HoverShow" parent="." unique_id=859950005 node_paths=PackedStringArray("area") instance=ExtResource("2_op77o")]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+area = NodePath("..")
+
+[node name="Tooltip" parent="HoverShow" unique_id=367528924 instance=ExtResource("3_8rlof")]
+layout_mode = 0
+title = "Egg:"
+text = "Don't think too much about it"

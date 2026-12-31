@@ -9,6 +9,7 @@ extends TooltipIngredient
 @export var sauce_scene: PackedScene
 @export var stuck_scene: PackedScene
 @export var bread_scene: PackedScene
+@export var egg_scene: PackedScene
 
 # cooker or cooker_disabled
 @export var method_scenes: Dictionary[String, PackedScene]
@@ -25,6 +26,8 @@ func set_ingredient(ing: IngredientData):
 		traits.add_child(sauce_scene.instantiate())
 	if ingredient.is_stuck:
 		traits.add_child(stuck_scene.instantiate())
+	if ingredient.is_egg:
+		traits.add_child(egg_scene.instantiate())
 	if ingredient is BreadData:
 		traits.add_child(bread_scene.instantiate())
 	# methods

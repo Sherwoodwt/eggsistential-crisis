@@ -22,6 +22,7 @@ func _ready():
 	timer.timeout.connect(_abandon_line)
 	ui_line_pressure.max_value = timer.wait_time
 	SignalBus.new_customer.connect(_add_to_line)
+	SignalBus.sale_made.connect(func(_t): _refresh())
 
 func do_action():
 	if line.size() and ticket_generator.has_room() and not timer.paused:
@@ -33,13 +34,11 @@ func do_action():
 		ticket_generator.take_order(line[0])
 		line.remove_at(0)
 		await get_tree().create_timer(2).timeout
-		
 		timer.paused = false
 		if line.size():
 			timer.start(timer.time_left + LINE_MOVED_AMOUNT)
 		else:
 			timer.stop()
-		
 		_refresh()
 
 func _process(_delta: float) -> void:

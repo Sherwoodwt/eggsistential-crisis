@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bvtvcclepum4e" path="res://scenes/tooltips/sauce_icon.tscn" id="4_p8n4k"]
 [ext_resource type="PackedScene" uid="uid://cbcsh2bo8j68i" path="res://scenes/tooltips/stuck_icon.tscn" id="5_kfdft"]
 [ext_resource type="PackedScene" uid="uid://ptktv6348yn0" path="res://scenes/tooltips/bread_icon.tscn" id="6_vafts"]
+[ext_resource type="PackedScene" uid="uid://c7pnm61nb7iga" path="res://scenes/tooltips/egg_icon.tscn" id="7_0dewb"]
 [ext_resource type="PackedScene" uid="uid://g3kkqw0gg6c4" path="res://scenes/tooltips/tooltip_bowl_icon.tscn" id="7_kfdft"]
 [ext_resource type="PackedScene" uid="uid://8xfxibg76nyu" path="res://scenes/tooltips/tooltip_bowl_icon_disabled.tscn" id="8_vafts"]
 [ext_resource type="PackedScene" uid="uid://clet518eswh0q" path="res://scenes/tooltips/tooltip_bread_icon.tscn" id="9_uusaa"]
@@ -40,6 +41,7 @@ raw_scene = ExtResource("3_w0arv")
 sauce_scene = ExtResource("4_p8n4k")
 stuck_scene = ExtResource("5_kfdft")
 bread_scene = ExtResource("6_vafts")
+egg_scene = ExtResource("7_0dewb")
 method_scenes = Dictionary[String, PackedScene]({
 "bread": ExtResource("9_uusaa"),
 "bread_disabled": ExtResource("10_it288"),

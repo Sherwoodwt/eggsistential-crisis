@@ -19,7 +19,6 @@ func can_place(ing: Ingredient) -> bool:
 func _on_placed():
 	var bread = ingredient as Bread
 	bread.sprite.texture = wrapping
-	#bread.global_scale = global_scale
 	for ing in bread.ingredients:
 		ing.visible = ing == bread
 
@@ -45,6 +44,7 @@ func _ticket_sent(ticket: Ticket):
 func _on_mouse_entered():
 	super()
 	if hover_animation.visible:
+		currently_held.hide()
 		hover_animation.texture = wrapping
 	if ingredient and ingredient is Bread:
 		ingredient_list.show()
@@ -56,3 +56,5 @@ func _on_mouse_exited():
 	super()
 	ingredient_list.hide()
 	ingredient_list.clear_sandwich()
+	if currently_held:
+		currently_held.hide()

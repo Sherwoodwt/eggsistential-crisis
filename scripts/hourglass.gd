@@ -19,10 +19,11 @@ func _physics_process(_delta: float) -> void:
 		var percent = smoothstep(timer.wait_time, 0.0, timer.time_left)
 		pivot.rotation = percent * PI
 	elif customer_generator.timer.is_stopped():
+		texture = textures[textures.size()-1]
 		return
 	else:
 		pivot.rotation = 0.0
-		var index = floori(lerp(0, textures.size(), customer_generator.day_time()))
+		var index = floori(lerp(0, textures.size()-1, customer_generator.day_time()))
 		texture = textures[index]
 
 func _flip():

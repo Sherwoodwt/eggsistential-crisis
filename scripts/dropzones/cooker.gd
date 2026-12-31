@@ -8,6 +8,8 @@ extends ToolZone
 @export var cook_sound: AudioStream
 @export var stack_sound: AudioStream
 
+var _tooltip: TooltipIngredientComplex
+
 func can_place(ing: Ingredient) -> bool:
 	var index = ing.data.cook_methods.find_custom(func(m): return m.cooker == _get_cook_method())
 	if not ingredient and index >= 0:
@@ -32,6 +34,7 @@ func _ready():
 	moved.connect(func(_p): _on_moved())
 	dropped.connect(_on_dropped)
 	butter_squares.butter_removed.connect(func(): if ingredient: set_ingredient(ingredient))
+	_tooltip = find_child("TooltipIngredientComplex") as TooltipIngredientComplex
 
 func _on_dropped():
 	smoke.emitting = true
@@ -50,6 +53,8 @@ func _on_moved():
 	_reset_connection(ingredient.done_cookin)
 	ingredient = null
 	butter_squares.remove_butter()
+	if _tooltip:
+		_tooltip.hide()
 
 func _process(_delta: float) -> void:
 	if ingredient and ingredient.cooking:
@@ -85,6 +90,9 @@ func set_ingredient(ing: Ingredient):
 		audio.stream = cook_sound
 	ing.dropzone = self
 	smoke.emitting = true
+	if _tooltip:
+		_tooltip.set_ingredient(ing.data)
+		_tooltip.show()
 	if ingredient is Bread:
 		(ingredient as Bread).add_ingredient(ing)
 	else:

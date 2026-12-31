@@ -74,6 +74,7 @@ func _input(_event: InputEvent) -> void:
 		else:
 			currently_held.global_position = global_position
 			currently_held.z_index = 0
+			(ingredient as Bread).add_ingredient(currently_held)
 			dropped.emit()
 			SignalBus.ingredient_dropped.emit()
 

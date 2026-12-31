@@ -5,7 +5,7 @@ extends Control
 
 @export var area: CanvasItem
 @export var persistent_children: Array[Control]
-@export var wait_time: float
+@export var wait_time: float = 0.1
 
 var disabled: bool
 var _entered: bool

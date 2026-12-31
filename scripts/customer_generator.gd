@@ -2,7 +2,7 @@ class_name CustomerGenerator
 extends Node
 
 const RECENT_POOL_SIZE := 4
-const MAX_TIME_IN_DAY: float = 300.0
+const MAX_TIME_IN_DAY: float = 120.0
 
 @onready var timer: Timer = $Timer
 
