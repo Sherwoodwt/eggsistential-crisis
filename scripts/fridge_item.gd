@@ -80,7 +80,7 @@ func _update_text():
 		if diff >= data.refill_amount:
 			will_take_amount.text = "-%d" % data.refill_amount
 	# disable if container not empty enough, or if too poor to buy 
-	disabled = diff < container.data.refill_amount or Globals.money < data.cost * data.refill_amount
+	disabled = container.amount == container.capacity or Globals.money < data.cost * data.refill_amount
 	if disabled:
 		modulate = Color(modulate, .5)
 		_set_highlight(false)
