@@ -7,7 +7,6 @@ const LINE_MOVED_AMOUNT := 10.0
 @onready var timer: Timer = $Timer
 @onready var speech_spot: Node2D = $SpeechSpot
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var highlight: AnimatedSprite2D = $Highlight
 @onready var ui_linecount = $LineCount
 @onready var ui_line_pressure: TextureProgressBar = $TextureProgressBar
 
@@ -25,6 +24,7 @@ func _ready():
 	SignalBus.sale_made.connect(func(_t): _refresh())
 
 func do_action():
+	super()
 	if line.size() and ticket_generator.has_room() and not timer.paused:
 		timer.paused = true
 		speech_spot.add_child(GuiLogger.print(line[0].text_options.pick_random()))

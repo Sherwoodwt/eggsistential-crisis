@@ -31,7 +31,6 @@ shape = SubResource("RectangleShape2D_ga0vh")
 [node name="Highlight" parent="." unique_id=624597074 instance=ExtResource("3_ki0er")]
 visible = false
 scale = Vector2(3, 3)
-autoplay = ""
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1352951151]
 scale = Vector2(2, 2)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2bfqcejxiqir"]
+
+[ext_resource type="Script" uid="uid://daxmxhptuwqby" path="res://scripts/instruction.gd" id="1_maccc"]
+
+[node name="Instruction" type="Node" unique_id=599705294]
+script = ExtResource("1_maccc")

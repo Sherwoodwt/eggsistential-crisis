@@ -32,6 +32,7 @@ animations = [{
 }]
 
 [node name="Highlight" type="AnimatedSprite2D" unique_id=624597074]
+z_index = 5
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_qxk7m")
 autoplay = "default"

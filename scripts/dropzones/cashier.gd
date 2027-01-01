@@ -25,6 +25,7 @@ func ticket_ready(tick: Ticket):
 
 # override
 func do_action():
+	super()
 	cash_out()
 
 func cash_out(comped: bool = false):

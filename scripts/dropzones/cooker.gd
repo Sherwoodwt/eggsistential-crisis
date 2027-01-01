@@ -77,7 +77,7 @@ func done_cookin(result: Ingredient):
 		return
 	grabbable = not ingredient.data.is_stuck
 	progress.hide()
-	highlight.visible = ingredient.data.is_edible
+	#highlight.visible = ingredient.data.is_edible
 	ingredient.cook(_get_cook_method())
 	butter_squares.start_cooking(ingredient.data)
 	progress.max_value = ingredient.timer.wait_time

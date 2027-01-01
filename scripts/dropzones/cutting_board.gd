@@ -19,6 +19,7 @@ func can_place(_ing: Ingredient) -> bool:
 	return false
 
 func place_ingredient(ing: Ingredient):
+	SignalBus.put_on_cutting_board.emit()
 	if ing != ingredient:
 		_original_scale = ing.global_scale
 	super(ing)
@@ -29,6 +30,7 @@ func place_ingredient(ing: Ingredient):
 		container.refill()
 		SignalBus.ingredient_refilled.emit(container)
 		SignalBus.inventory_purchased.emit(container.data.refill_amount)
+		SignalBus.take_off_cutting_board.emit()
 		ingredient.queue_free()
 		_knife.queue_free()
 		_sprite.texture = with_knife_sprite

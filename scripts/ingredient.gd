@@ -35,6 +35,7 @@ func cook(cook_method: String) -> void:
 func stop_cookin():
 	timer.paused = true
 	cooking = false
+	SignalBus.stopped_cookin.emit(method.cooker)
 
 func finish_cookin():
 	timer.stop()
@@ -46,7 +47,11 @@ func finish_cookin():
 	if data:
 		sprite.texture = data.placed_sprite
 		done_cookin.emit(self)
+		SignalBus.done_cookin.emit(self)
+		SignalBus.done_cookin_id.emit(data.id)
 	else:
 		sprite.texture = null
 		done_cookin.emit(null)
+		SignalBus.done_cookin.emit(null)
+		SignalBus.done_cookin_id.emit("")
 		queue_free()

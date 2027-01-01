@@ -16,7 +16,7 @@ const STREAK_DEPLETE := .05
 @export var toppings: Inventory
 @export var ticket_prefab: PackedScene
 @export var debug_mode: bool
-@export var demo_sandwich: PackedScene
+@export var demo_sandwich: Array[IngredientData]
 
 var unlocked_ingredient_flat_list: Array[IngredientData]
 var tickets: Array[Ticket]
@@ -66,6 +66,8 @@ func take_order(customer: Customer):
 	SignalBus.ticket_created.emit(ticket)
 
 func random_sandwich() -> Array[IngredientData]:
+	if debug_mode:
+		return demo_sandwich
 	var sandwich: Array[IngredientData] = []
 	# always at least bread and eggs
 	sandwich.append(toppings.breads.pick_random())

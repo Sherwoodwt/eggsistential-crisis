@@ -29,6 +29,7 @@ func _handle_buttered():
 	audio.play()
 	if quads.all(func(q): return q.is_buttered):
 		fully_buttered = true
+		SignalBus.fully_buttered.emit()
 
 func remove_butter():
 	if quads.all(func(q): return q.is_buttered):

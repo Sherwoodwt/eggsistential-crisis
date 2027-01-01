@@ -1,12 +1,11 @@
 class_name Dropzone
-extends Area2D
+extends Zone
 
 signal grabbed # item picked up off of this zone
 signal dropped # item that was grabbed was let go and not moved
 signal placed # item moved to this zone
 signal moved(previous: Dropzone) # item moved away from this zone, includes reference to self
 
-@onready var highlight: AnimatedSprite2D = $Highlight
 @onready var hover_animation: Sprite2D = $HoverAnimation
 @onready var dull: Node2D = $Dull
 @onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
@@ -16,16 +15,14 @@ signal moved(previous: Dropzone) # item moved away from this zone, includes refe
 
 var disabled: bool
 var dragging: bool # dropzone's ingredient being moved
-var entered: bool # cursor overlapping area
 var ingredient: Ingredient
 
 var currently_held: Ingredient
 
 func _ready():
+	super()
 	SignalBus.ingredient_grabbed.connect(_on_ingredient_grabbed)
 	SignalBus.ingredient_dropped.connect(_on_ingredient_dropped)
-	mouse_entered.connect(_on_mouse_entered)
-	mouse_exited.connect(_on_mouse_exited)
 
 func _on_ingredient_grabbed(ing: Ingredient):
 	currently_held = ing
@@ -37,15 +34,17 @@ func _on_ingredient_dropped():
 	hover_animation.hide()
 	dull.hide()
 
+# override
 func _on_mouse_entered():
-	entered = true
+	super()
 	if currently_held != null and can_place(currently_held):
 		currently_held.hide()
 		hover_animation.texture = currently_held.data.placed_sprite
 		hover_animation.show()
 
+# override
 func _on_mouse_exited():
-	entered = false
+	super()
 	if currently_held:
 		currently_held.show()
 		hover_animation.hide()
@@ -88,6 +87,7 @@ func _input(_event: InputEvent) -> void:
 		ingredient.z_index = 10
 		ingredient.sprite.texture = ingredient.data.hover_sprite
 		SignalBus.ingredient_grabbed.emit(ingredient)
+		SignalBus.ingredient_grabbed_id.emit(ingredient.data.id)
 	elif Input.is_action_just_released("click") and dragging:
 		handle_release()
 	# obsolete deselect logic
@@ -123,5 +123,6 @@ func place_ingredient(ing: Ingredient):
 	#ing.scale = scale
 	ing.global_position = self.global_position
 	self.set_ingredient(ing)
+	SignalBus.ingredient_placed.emit(ingredient.data.id)
 	self.placed.emit()
 	SignalBus.ingredient_dropped.emit()

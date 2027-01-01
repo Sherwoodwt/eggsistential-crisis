@@ -1,5 +1,7 @@
-class_name Clickzone
+class_name Zone
 extends Area2D
+
+@onready var highlight: AnimatedSprite2D = $Highlight
 
 var entered: bool
 
@@ -12,10 +14,3 @@ func _on_mouse_entered() -> void:
 
 func _on_mouse_exited() -> void:
 	entered = false
-
-func _input(_event: InputEvent) -> void:
-	if entered and Input.is_action_just_pressed("click"):
-		do_action()
-
-func do_action():
-	pass

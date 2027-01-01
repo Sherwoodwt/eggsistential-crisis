@@ -23,6 +23,7 @@ func _input(event: InputEvent) -> void:
 		_item = _item_scene.instantiate()
 		add_child(_item)
 		sprite.hide()
+		SignalBus.grab_spatular.emit()
 	elif _item and Input.is_action_just_released("click"):
 		_item.queue_free()
 		sprite.show()

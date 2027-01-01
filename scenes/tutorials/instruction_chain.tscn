@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bpcbeulsu8eax"]
+
+[ext_resource type="Script" uid="uid://sy2qhxue31ig" path="res://scripts/instruction_chain.gd" id="1_ht7a8"]
+
+[node name="InstructionChain" type="Node" unique_id=2081226286]
+script = ExtResource("1_ht7a8")
