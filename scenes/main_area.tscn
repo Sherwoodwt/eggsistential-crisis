@@ -1532,9 +1532,8 @@ autostart = true
 position = Vector2(475, -88)
 scale = Vector2(1, 1)
 
-[node name="Counter" parent="." unique_id=490754155 node_paths=PackedStringArray("hover") instance=ExtResource("7_m2k7s")]
+[node name="Counter" parent="." unique_id=490754155 instance=ExtResource("7_m2k7s")]
 position = Vector2(475, -6.0000076)
-hover = NodePath("HoverShow")
 
 [node name="Area2D" type="Area2D" parent="Counter" unique_id=927411278]
 

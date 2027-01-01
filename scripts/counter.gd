@@ -1,8 +1,6 @@
 class_name Counter
 extends Node
 
-@export var hover: HoverShow
-
 var counters: Array[CounterSection]
 var reserved_sandwiches: Array[Bread]
 
@@ -20,8 +18,6 @@ func _update_counter():
 		.filter(func(c: CounterSection): return c.ingredient != null) \
 		.map(func(c: CounterSection): return c.ingredient as Bread)
 	sandwiches.assign(s)
-	if hover:
-		hover.disabled = sandwiches.size() != 0
 	SignalBus.counter_updated.emit(sandwiches)
 
 func _reserve_sandwiches(ticket: Ticket):
